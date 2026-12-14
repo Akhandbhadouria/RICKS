@@ -1,17 +1,22 @@
 # Production sheet: sentence → image → transition
 
 Purpose: the ONLY planning document of a video, one row per script sentence; it comes after the voice and before any code, and every beat, shot, cast position, camera move and sound cue comes from it.
+**The camera is ONE continuous take (the approved benchmark, `kit/film/direct.ts`): wherever an older rule below says "cut" or
+"transition", read "a camera move on that word" (a flight, a pull-back, a crane, a whip declared as a sweep).** Every row also
+carries its story beat and what it hides (`references/storytelling.md` §4): the story beats become `STORY`, the hidden things
+`SECRETS` / `WITHHELD` in `layout.ts`.
 
 ## 1. Columns (one row per sentence of the script)
 | Column | Rule |
 |---|---|
-| # and function | hook, context ("You see"), mockery, turn, bet, false alarm, question, mechanism, climax, ending |
+| # and function | the story beat: hook, context ("You see"), stakes, attempt, mock, headfake, rehook, question, reveal, mechanism, payoff (`kit/film/story.ts`) |
+| Hides | what this row must NOT show yet (the answer, the cutaway, the real side); becomes a `SECRETS` / `WITHHELD` entry |
 | Anchor word | the word of `words_<lang>.json` where the beat lands |
 | What is seen | who does what with which object; if the voice names an action, it is seen whole on its word (±1 f); hook visible within ≤ 1.3 s |
 | Images (1-3) and scale | three scales per beat (medium/full, object macro, huge view); another scale before f40; never 6 s the same |
 | Camera | `fov` (74-113, base 87.7), height, move (smooth, whip, push, cut), pushes in the stretch |
 | Place and hero object | 4-6 places per video; one with the object that tells the joke (2-4 × the character) |
-| Transition and reason | hard cut (the main one, also inside a place), 6 f cross-fade (jump in time or light) or shape cross-fade; lands on the word that opens the clause (−2 to +8 f) |
+| Camera move and reason | the move that lands on the word that opens the clause (−2 to +8 f): push, pull-back reveal, crane, flight to the next place, a whip (sweep) for a head fake; never a cut |
 | Pose and face | per word, from those the character kit already has (`kit/character/`); anything missing → "New" column |
 | Reaction and world | who reacts (+2..+6 f) and what moves in the world (−4..+8 f from the verb); ≥ 2 living things per shot |
 | Sound | one effect per movement, with its frame (becomes a cue of `audio/sound.py`) |
@@ -39,7 +44,8 @@ Purpose: the ONLY planning document of a video, one row per script sentence; it 
 - [ ] Every sentence has a row and every named action is seen on its word.
 - [ ] A close-up face in the first second; f0 already moving; a sound hit on f0.
 - [ ] Another scale before f40; three scales per beat; no 6 s stretch the same.
-- [ ] 10-18 transitions per minute; camera still ≤ 8 % of the time; 25-45 pushes per minute.
+- [ ] 0 cuts; camera still ≤ 8 % of the time; a camera key on every story beat's word (`storyChecks` SYNC).
+- [ ] Stakes and hero in one frame before 30 %; the answer hidden until its word; the payoff completes on the last word.
 - [ ] 1 top-down or cross-section on the mechanism; ≥ 2 object macros; 1 shot through something.
 - [ ] 4-7 emotion hits with a chain reaction; 9 or more emotion changes with something in the world.
 - [ ] One big exaggeration, with the ground and the sky reacting.

@@ -1,6 +1,7 @@
 // character · paint: materials with a soft gradient that follows the light, clothes and bandana textures, and the face drawing.
 // Colours from the character sheet §8. Colours are computed and written in sRGB as they are (no tone mapping).
 import * as THREE from "three";
+import { REF_FACE, refHeadPath } from "./head_ref";
 import type { Face } from "./skeleton";
 
 export const INK = "#321D26"; // sheet §3
@@ -220,13 +221,13 @@ function cigarGeo(face: Face, dx: number, dy: number, comp: number) {
 export function cigarTip(face: Face, dx: number, dy: number, comp: number): [number, number] { const q = cigarGeo(face, dx, dy, comp); return [q.bx + Math.cos(q.ang) * q.L, q.by + Math.sin(q.ang) * q.L]; }
 
 /** The face: few ink features, thin and clean (sheet §6). The canvas covers 1.05 D; dx, dy = eye slide in D; comp = compression when turning. */
-export function drawFace(face: Face, dx: number, dy: number, comp: number, skin: string, mark?: Mark): HTMLCanvasElement {
+export function drawFace(face: Face, dx: number, dy: number, comp: number, skin: string, mark?: Mark, head: "ref" | "classic" = "ref"): HTMLCanvasElement {
   const N = 512, c = canvas2d(N, N), x = c.getContext("2d")!;
   const k = N / 1.05; // px per D
   x.translate(N / 2, N / 2); x.scale(k, k);
-  x.save(); x.beginPath(); x.ellipse(0, 0, 0.488, 0.488 * 0.93, 0, 0, Math.PI * 2); x.clip();
+  x.save(); if (head === "ref") refHeadPath(x, 0.985); else { x.beginPath(); x.ellipse(0, 0, 0.488, 0.488 * 0.93, 0, 0, Math.PI * 2); } x.clip();
   x.lineCap = "round"; x.lineJoin = "round"; x.strokeStyle = FACE_INK; x.fillStyle = FACE_INK;
-  const ey = (face.eyesY ?? 0.0) + dy, sep = 0.285 * comp, blink = Math.min(1, Math.max(0, face.blink ?? 0));
+  const RF = face.eyes === "ref", ey = (face.eyesY ?? (RF ? REF_FACE.eyeY : 0.0)) + dy, sep = (RF ? REF_FACE.eyeSep : 0.285) * comp, blink = Math.min(1, Math.max(0, face.blink ?? 0));
   if (mark && mark.t === "patch") { // the patch strap crosses the head
     const ex = dx + (mark.side * sep) / 2; x.lineWidth = 0.02; x.beginPath(); x.moveTo(ex - mark.side * 0.8, ey - 0.3); x.lineTo(ex + mark.side * 0.4, ey + 0.15); x.stroke();
   }
@@ -238,8 +239,10 @@ export function drawFace(face: Face, dx: number, dy: number, comp: number, skin:
     const ab = 1 - blink;
     if (m === "slashV") { slashEye(x, face, side); x.restore(); continue; }
     if (face.brows && m !== "slash") { // no brow over the slash: brow + lid + scar read as a double cross
-      x.save(); x.translate(0, -0.118 - face.brows.height); x.rotate(side * face.brows.ang);
-      penStroke(x, -0.085, 0.004, 0, -0.014, 0.085, 0.004, 0.027); x.restore();
+      if (RF) { const R = REF_FACE; x.save(); x.translate(0, R.browDY - R.eyeY - face.brows.height); x.rotate(side * face.brows.ang);
+        penStroke(x, -R.browHalf, R.browArc * 0.5, 0, -R.browArc * 1.5, R.browHalf, R.browArc * 0.5, R.browInk); x.restore(); }
+      else { x.save(); x.translate(0, -0.118 - face.brows.height); x.rotate(side * face.brows.ang);
+      penStroke(x, -0.085, 0.004, 0, -0.014, 0.085, 0.004, 0.027); x.restore(); }
     }
     const kind = m === "slash" ? "slash" : blink > 0.92 ? "line" : face.eyes;
     if (kind === "slash") {
@@ -247,11 +250,20 @@ export function drawFace(face: Face, dx: number, dy: number, comp: number, skin:
       penStroke(x, -0.092, -0.012, 0, 0.034, 0.092, -0.004, 0.03);
       x.save(); x.lineWidth = 0.008; penStroke(x, side * 0.085, -0.25, side * 0.045, -0.02, side * 0.035, 0.215, 0.011); x.restore();
     } else if (kind === "moon" || kind === "line") {
-      penStroke(x, -0.096, 0, 0, -0.006, 0.096, 0, 0.033);
+      if (RF) penStroke(x, -REF_FACE.eyeRX, 0.01, 0, 0.05, REF_FACE.eyeRX, 0.01, REF_FACE.eyeInk * 1.2);   // a closed reference eye: a lid curve as wide as the eye
+      else penStroke(x, -0.096, 0, 0, -0.006, 0.096, 0, 0.033);
       if (kind === "moon") { x.beginPath(); x.ellipse(0, 0.004, 0.068, 0.1 * (face.lid ?? 0.75) * ab, 0, 0, Math.PI); x.fill(); }
     } else if (kind === "chevron") {
       // the vertex points at the centre of the face: > <
       penStroke(x, side * 0.085, -0.075 * ab, side * 0.005, -0.0375 * ab, -side * 0.075, 0, 0.03); penStroke(x, -side * 0.075, 0, side * 0.005, 0.0375 * ab, side * 0.085, 0.075 * ab, 0.03);
+    } else if (kind === "ref") {
+      // the reference eye: a big tall white oval, thick ink ring, a large dark pupil looking where face.look says; lids close from the top, tilted with the brows
+      const R = REF_FACE, ry = R.eyeRY * Math.max(ab, 0.06), lk = face.look ?? [0.8, 0.7], lid = Math.min(0.95, face.lid ?? 0);
+      x.save(); x.fillStyle = "#ffffff"; x.beginPath(); x.ellipse(0, 0, R.eyeRX, ry, 0, 0, Math.PI * 2); x.fill(); x.save(); x.clip();
+      x.fillStyle = FACE_INK; x.beginPath(); x.ellipse(0.0625 * lk[0], 0.047 * lk[1] * ab, R.pupilR * (face.pupil ?? 1), R.pupilR * (face.pupil ?? 1) * Math.max(ab, 0.3), 0, 0, Math.PI * 2); x.fill();
+      if (lid > 0.01) { const tilt = side * (face.brows?.ang ?? 0) * 0.9, yl = -ry + 2 * ry * lid; x.save(); x.rotate(tilt); x.fillStyle = skin; x.fillRect(-0.3, -0.4, 0.6, 0.4 + yl);
+        x.strokeStyle = FACE_INK; x.lineWidth = R.eyeInk * 1.1; x.beginPath(); x.moveTo(-0.3, yl); x.lineTo(0.3, yl); x.stroke(); x.restore(); }
+      x.restore(); x.strokeStyle = FACE_INK; x.lineWidth = R.eyeInk; x.beginPath(); x.ellipse(0, 0, R.eyeRX, ry, 0, 0, Math.PI * 2); x.stroke(); x.restore();
     } else if (kind === "O") {
       // wide-open eyes: tall narrow oval with a thin stroke and a big low pupil (round thick rings read as glasses)
       x.lineWidth = 0.015; x.fillStyle = skin; x.beginPath(); x.ellipse(0, 0, 0.068, 0.098 * Math.max(ab, 0.1), 0, 0, Math.PI * 2); x.fill(); x.stroke();
@@ -312,14 +324,18 @@ export function drawFace(face: Face, dx: number, dy: number, comp: number, skin:
     x.restore();
   }
   // mouth: slides 1.43 times as far as the eyes
-  const w0: Record<string, number> = { smirk: 0.07, line: 0.1, wavy: 0.2, teeth: 0.25, o: 0.07, laugh: 0.24, smile: 0.2, talk: 1 };
+  const w0: Record<string, number> = { smirk: 0.07, line: 0.1, wavy: 0.2, teeth: 0.25, o: 0.07, laugh: 0.24, smile: 0.2, talk: 1, dsmile: 2 * REF_FACE.mouthHalf, dfrown: 0.28, dopen: 0.17 };
   const w = w0[face.mouth] * (face.mouthScale ?? 1), open = face.mouthOpen ?? 1;
-  x.save(); x.translate(1.43 * dx + (face.mouthX ?? 0) * comp, 0.158 + dy * 1.1); x.rotate(face.mouthTilt ?? 0); x.scale(comp, 1);
+  x.save(); x.translate(1.43 * dx + (face.mouthX ?? 0) * comp, (RF || face.mouth.startsWith("d") ? REF_FACE.mouthY : 0.158) + dy * 1.1); x.rotate(face.mouthTilt ?? 0); x.scale(comp, 1);
   if (mark && mark.t === "mustache") for (const sg of [-1, 1]) { // handlebar mustache: works as the nose (sheet §6)
     x.beginPath(); x.moveTo(0, -0.08); x.bezierCurveTo(sg * 0.06, -0.105, sg * 0.15, -0.06, sg * 0.2, -0.112); x.bezierCurveTo(sg * 0.19, -0.03, sg * 0.08, -0.022, 0, -0.048); x.closePath(); x.fill();
   }
   x.fillStyle = "#5C2027"; x.lineWidth = 0.024;
-  if (face.mouth === "smirk") { x.fillStyle = FACE_INK; penStroke(x, -w / 2, 0.008, 0, -0.018, w / 2, 0.01, 0.028); }
+  if (face.mouth === "dsmile") { const d = REF_FACE.mouthDepth * open; x.fillStyle = FACE_INK; x.beginPath(); x.moveTo(-w / 2, 0); x.lineTo(w / 2, -0.012); x.bezierCurveTo(w / 2, d * 1.33, -w / 2, d * 1.33, -w / 2, 0); x.closePath(); x.fill();
+    if (open > 1.15) { x.fillStyle = "#E58A8E"; x.beginPath(); x.ellipse(0, d * 0.78, w * 0.22, d * 0.22, 0, 0, Math.PI * 2); x.fill(); } }
+  else if (face.mouth === "dfrown") { const d = 0.075 * open; x.fillStyle = FACE_INK; x.beginPath(); x.moveTo(-w / 2, 0.02); x.bezierCurveTo(-w / 2, 0.02 - d * 1.33, w / 2, 0.02 - d * 1.33, w / 2, 0.02); x.closePath(); x.fill(); }
+  else if (face.mouth === "dopen") { x.fillStyle = FACE_INK; x.beginPath(); x.ellipse(0, 0.025, w / 2, 0.085 * open, 0, 0, Math.PI * 2); x.fill(); }
+  else if (face.mouth === "smirk") { x.fillStyle = FACE_INK; penStroke(x, -w / 2, 0.008, 0, -0.018, w / 2, 0.01, 0.028); }
   else if (face.mouth === "line") { x.fillStyle = FACE_INK; penStroke(x, -w / 2, 0, 0, 0.003, w / 2, 0, 0.026); }
   else if (face.mouth === "smile") { x.fillStyle = FACE_INK; penStroke(x, -w / 2, -0.01, 0, 0.07, w / 2, -0.02, 0.026); }
   else if (face.mouth === "wavy") {
@@ -404,8 +420,8 @@ export function drawFace(face: Face, dx: number, dy: number, comp: number, skin:
   }
   return c;
 }
-export function faceTex(face: Face, dx: number, dy: number, comp: number, skin: string, mark?: Mark): THREE.Texture {
-  const t = new THREE.CanvasTexture(drawFace(face, dx, dy, comp, skin, mark));
+export function faceTex(face: Face, dx: number, dy: number, comp: number, skin: string, mark?: Mark, head: "ref" | "classic" = "ref"): THREE.Texture {
+  const t = new THREE.CanvasTexture(drawFace(face, dx, dy, comp, skin, mark, head));
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 

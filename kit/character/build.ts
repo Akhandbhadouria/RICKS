@@ -3,6 +3,7 @@
 // (the outline does not change when turning and the drawing slides); arms and legs = curved ink strokes through the IK joints;
 // hands = small dark balls; feet = a hook of the same stroke; bandana and knot = volumes; face = a layer that slides inside the circle (k = 0.5).
 import * as THREE from "three";
+import { refHeadR, refInkWidth } from "./head_ref";
 import { DIM, solvePose, type Joints, type Pose3, type V3 } from "./skeleton";
 import { HAND_INK, applySiteLight, paintMat, inkMat, cigarTip, faceTex, bandanaTex, stripesTex, clothesTex, blobTex, INK, type Layer, type SiteLight, type Mark } from "./paint";
 import { backness, edgeGeo, capGeo, makeHat, makeHair, type Hat, type Hair } from "./hats";
@@ -21,6 +22,7 @@ export interface Style3 {
   hat?: Hat | null;                    // when missing: polka-dot bandana; null = no hat
   hair?: Hair;
   mark?: Mark;
+  head?: "ref" | "classic";            // head outline: "ref" (default) = docs/face_reference.png, measured; "classic" = the older oval
   seed?: number;                       // "hand-drawn" shape of head and torso; when missing it comes from the style itself
                         // at most one mark on the face
   hangings?: Hanging[];
@@ -133,17 +135,20 @@ const headInkWidth = (a: number, s: number) => {
   return 0.039 + 0.016 * Math.cos(a - 0.3 * (randS(s, 3) - 0.5)) + 0.036 * below * (1 + 0.45 * Math.cos(a)) + 0.003 * Math.sin(3 * a + 0.7) + 0.002 * Math.sin(5 * a + 2.1);
 };
 /** Head skin: a ball with the irregular shape, facing the camera. */
-function skinGeo(s: number): THREE.BufferGeometry {
-  const g = new THREE.SphereGeometry(1, 48, 32), q = g.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), m = headShape(Math.atan2(y, x), s); q.setXYZ(i, x * m * DIM.headR, y * m * DIM.headR * DIM.headH, q.getZ(i) * DIM.headR); }
+function skinGeo(s: number, hk: "ref" | "classic" = "ref"): THREE.BufferGeometry {
+  const g = new THREE.SphereGeometry(1, 64, 40), q = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), a = Math.atan2(y, x);
+    if (hk === "ref") { const m = refHeadR(a); q.setXYZ(i, x * m * DIM.headR, y * m * DIM.headR, q.getZ(i) * DIM.headR); continue; }
+    const m = headShape(a, s); q.setXYZ(i, x * m * DIM.headR, y * m * DIM.headR * DIM.headH, q.getZ(i) * DIM.headR); }
   g.computeVertexNormals(); return g;
 }
 /** Ink ring of the head: follows the irregular shape and its thickness is asymmetric (fatter on the right of the image and at the bottom). */
-function ringGeo(s = 0): THREE.BufferGeometry {
-  const N = 96, pos: number[] = [0, 0, 0], idx: number[] = [];
+function ringGeo(s = 0, hk: "ref" | "classic" = "ref"): THREE.BufferGeometry {
+  const N = 128, pos: number[] = [0, 0, 0], idx: number[] = [];
   for (let i = 0; i <= N; i++) {
-    const a = (i / N) * Math.PI * 2, t = headInkWidth(a, s), f = headShape(a, s);
-    pos.push((DIM.headR * f + t) * Math.cos(a), (DIM.headR * DIM.headH * f + t) * Math.sin(a), 0);
+    const a = (i / N) * Math.PI * 2;
+    if (hk === "ref") { const f = refHeadR(a), t = refInkWidth(a); pos.push((DIM.headR * f + t) * Math.cos(a), (DIM.headR * f + t) * Math.sin(a), 0); }
+    else { const t = headInkWidth(a, s), f = headShape(a, s); pos.push((DIM.headR * f + t) * Math.cos(a), (DIM.headR * DIM.headH * f + t) * Math.sin(a), 0); }
     if (i > 0) idx.push(0, i, i + 1);
   }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g;
@@ -243,11 +248,11 @@ export function buildCharacter(pose: Pose3, sty: Style3, env: Env): THREE.Group 
   // ink ring: a disc facing the camera in the plane of the head centre, in front of the torso (closed ring, sheet §1);
   // it sits 0.013 D lower: the line is 1.5 times thicker at the chin (sheet §3)
   const yf0 = jt.headAxis.clone().addScaledVector(toCam, -jt.headAxis.dot(toCam)).normalize(), xf0 = new THREE.Vector3().crossVectors(yf0, toCam);
-  const ring = new THREE.Mesh(once(`gRing3|${seed}`, () => ringGeo(seed)), ink);
+  const ring = new THREE.Mesh(once(`gRing3|${seed}|${sty.head ?? "ref"}`, () => ringGeo(seed, sty.head ?? "ref")), ink);
   ring.position.copy(head.position); ring.scale.setScalar(kc);
   ring.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xf0, yf0, toCam)); g.add(ring);
   // skin: irregular ball facing the camera (the head outline does not turn with the body)
-  const skin = new THREE.Mesh(once(`gSkin|${seed}`, () => skinGeo(seed)), skinMat); skin.position.copy(head.position); skin.scale.setScalar(kc); skin.quaternion.copy(ring.quaternion); g.add(skin);
+  const skin = new THREE.Mesh(once(`gSkin|${seed}|${sty.head ?? "ref"}`, () => skinGeo(seed, sty.head ?? "ref")), skinMat); skin.position.copy(head.position); skin.scale.setScalar(kc); skin.quaternion.copy(ring.quaternion); g.add(skin);
   // bandana: cap with polka dots, gradient and a sheen patch; ink edge; knot at the back
   if (sty.hair) head.add(makeHair(sty.hair, env.light));
   if (sty.hat) { const o = makeHat(sty.hat, env.light); o.position.y += pose.head?.hatY ?? 0; o.rotation.x += pose.head?.hatTilt ?? 0; head.add(o); }
@@ -318,7 +323,7 @@ export function buildCharacter(pose: Pose3, sty: Style3, env: Env): THREE.Group 
     const G60 = Math.PI / 3, G90 = Math.PI / 2;
     const slide = a <= G60 ? K * Math.sin(a) : a <= G90 ? 0.433 + 0.42 * ((a - G60) / (G90 - G60)) : 0.853 + 0.17 * ((a - G90) / (Math.PI / 4)); // in R: k·sin up to 60°, then to the edge
     const comp = Math.max(0.3, 1 - K * Math.min(1, a <= Math.PI / 2 ? Math.sin(a) : 1 + (a - Math.PI / 2)));
-    const tex = faceTex(pose.face, (sg * slide) / 2, pose.head?.faceY ?? 0, comp, sty.skin, sty.mark); trash.push(tex);
+    const tex = faceTex(pose.face, (sg * slide) / 2, pose.head?.faceY ?? 0, comp, sty.skin, sty.mark, sty.head ?? "ref"); trash.push(tex);
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false }); trash.push(mat);
     // with the camera closer than ~1.2 D to the head the face layer sat <0.05 m from the lens and the near plane clipped it:
     //  the face vanished. Now the layer never comes closer than 0.2 D (0.1 m) to the camera, without going behind the front of the head (≈ kc·(dist − 0.52)); the size on screen does not change.

@@ -1,0 +1,448 @@
+[
+ {
+  "f": 0,
+  "sound": "wind/trees",
+  "dur": 65.46666666666667,
+  "db": -29,
+  "fade_in": 0.2,
+  "fade_out": 1.5,
+  "note": "the square's air"
+ },
+ {
+  "f": 0,
+  "sound": "cafe/busy",
+  "dur": 10.866666666666667,
+  "db": -31,
+  "fade_in": 0.2,
+  "fade_out": 1.2,
+  "note": "the town around the square (murmur, no words)"
+ },
+ {
+  "f": 0,
+  "sound": "land/dirt",
+  "db": -12,
+  "note": "frame 0 lands with a sound"
+ },
+ {
+  "f": 30,
+  "sound": "door/creak",
+  "db": -18,
+  "rate": 0.6,
+  "note": "the tower groans as the camera looks up"
+ },
+ {
+  "f": 55,
+  "sound": "land/dirt",
+  "db": -11,
+  "seed": 2,
+  "note": "the shovel drives in on 'digging'"
+ },
+ {
+  "f": 85,
+  "sound": "land/dirt",
+  "db": -12,
+  "seed": 3,
+  "note": "second strike"
+ },
+ {
+  "f": 88,
+  "sound": "whoosh/soft",
+  "dur": 1.2,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 119,
+  "sound": "whoosh/soft",
+  "dur": 0.87,
+  "db": -20,
+  "note": "pull back to the side view"
+ },
+ {
+  "f": 206,
+  "sound": "whoosh/soft",
+  "dur": 0.45,
+  "db": -19,
+  "note": "the dive to the top"
+ },
+ {
+  "f": 230,
+  "sound": "rumble/quake",
+  "dur": 1.4,
+  "db": -14,
+  "fade_out": 0.6,
+  "note": "the shudder (stakes)"
+ },
+ {
+  "f": 232,
+  "sound": "break/rock",
+  "db": -17,
+  "note": "grit falls"
+ },
+ {
+  "f": 260,
+  "sound": "camera/shutter",
+  "db": -22,
+  "note": "a tourist's photo before the fear"
+ },
+ {
+  "f": 283,
+  "sound": "whoosh/soft",
+  "dur": 1.65,
+  "db": -19,
+  "note": "the drop to the square"
+ },
+ {
+  "f": 342,
+  "sound": "lock/latch",
+  "db": -13
+ },
+ {
+  "f": 345,
+  "sound": "gate/metal",
+  "db": -15
+ },
+ {
+  "f": 375,
+  "sound": "pop/soft",
+  "db": -20,
+  "note": "the plans change hands"
+ },
+ {
+  "f": 444,
+  "sound": "whoosh/soft",
+  "dur": 1.35,
+  "db": -20,
+  "note": "flight to the north lawn"
+ },
+ {
+  "f": 479,
+  "sound": "metal/drop",
+  "db": -16,
+  "seed": 0,
+  "note": "an ingot row lands"
+ },
+ {
+  "f": 490,
+  "sound": "metal/drop",
+  "db": -17,
+  "seed": 1,
+  "note": "an ingot row lands"
+ },
+ {
+  "f": 501,
+  "sound": "metal/drop",
+  "db": -16,
+  "seed": 2,
+  "note": "an ingot row lands"
+ },
+ {
+  "f": 512,
+  "sound": "metal/drop",
+  "db": -17,
+  "seed": 3,
+  "note": "an ingot row lands"
+ },
+ {
+  "f": 522,
+  "sound": "metal/drop",
+  "db": -16,
+  "seed": 4,
+  "note": "an ingot row lands"
+ },
+ {
+  "f": 533,
+  "sound": "metal/drop",
+  "db": -17,
+  "seed": 5,
+  "note": "an ingot row lands"
+ },
+ {
+  "f": 544,
+  "sound": "metal/drop",
+  "db": -16,
+  "seed": 6,
+  "note": "an ingot row lands"
+ },
+ {
+  "f": 594,
+  "sound": "door/creak",
+  "db": -17,
+  "rate": 0.5,
+  "note": "the tower eases back"
+ },
+ {
+  "f": 659,
+  "sound": "tock/wood",
+  "db": -19,
+  "note": "the sneer accent"
+ },
+ {
+  "f": 694,
+  "sound": "night/crickets",
+  "dur": 5.2,
+  "db": -27,
+  "fade_in": 0.5,
+  "fade_out": 0.8
+ },
+ {
+  "f": 709,
+  "sound": "bottle/open",
+  "db": -15,
+  "rate": 0.6,
+  "note": "nitrogen hiss"
+ },
+ {
+  "f": 719,
+  "sound": "fall/air",
+  "db": -18,
+  "note": "frost spreads"
+ },
+ {
+  "f": 787,
+  "sound": "keys/jingle",
+  "db": -18,
+  "rate": 0.7,
+  "note": "cables run up"
+ },
+ {
+  "f": 799,
+  "sound": "hit/metal",
+  "db": -17
+ },
+ {
+  "f": 837,
+  "sound": "rise/air",
+  "db": -18,
+  "note": "tension before the lurch"
+ },
+ {
+  "f": 875,
+  "sound": "rumble/quake",
+  "dur": 2,
+  "db": -11,
+  "fade_out": 0.8,
+  "note": "the lurch"
+ },
+ {
+  "f": 877,
+  "sound": "door/creak",
+  "db": -14,
+  "rate": 0.45
+ },
+ {
+  "f": 879,
+  "sound": "break/rock",
+  "db": -15,
+  "seed": 4
+ },
+ {
+  "f": 990,
+  "sound": "drill/electric",
+  "dur": 0.8,
+  "db": -16,
+  "fade_out": 0.3,
+  "note": "a test squeeze of the drill"
+ },
+ {
+  "f": 1062,
+  "sound": "tock/wood",
+  "db": -20
+ },
+ {
+  "f": 1097,
+  "sound": "step/stone",
+  "seed": 0,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1108,
+  "sound": "step/stone",
+  "seed": 1,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1118,
+  "sound": "whoosh/soft",
+  "dur": 1.41,
+  "db": -17,
+  "note": "the whip to the north lawn (head fake turns)"
+ },
+ {
+  "f": 1119,
+  "sound": "step/stone",
+  "seed": 2,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1129,
+  "sound": "step/stone",
+  "seed": 3,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1140,
+  "sound": "step/stone",
+  "seed": 4,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1150,
+  "sound": "step/stone",
+  "seed": 5,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1161,
+  "sound": "step/stone",
+  "seed": 6,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1161,
+  "sound": "sting/reveal",
+  "db": -14,
+  "note": "the rigs rise"
+ },
+ {
+  "f": 1165,
+  "sound": "drill/electric",
+  "dur": 3.5,
+  "db": -19,
+  "fade_in": 0.2,
+  "fade_out": 0.5
+ },
+ {
+  "f": 1172,
+  "sound": "step/stone",
+  "seed": 7,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1182,
+  "sound": "step/stone",
+  "seed": 8,
+  "db": -20,
+  "note": "his steps past the low side"
+ },
+ {
+  "f": 1255,
+  "sound": "pop/soft",
+  "db": -19,
+  "note": "the '?' above the mayor"
+ },
+ {
+  "f": 1278,
+  "sound": "break/rock",
+  "db": -12,
+  "seed": 5,
+  "note": "the lawn opens"
+ },
+ {
+  "f": 1286,
+  "sound": "downlifter/sub_sink",
+  "db": -15,
+  "note": "dropping into the section"
+ },
+ {
+  "f": 1340,
+  "sound": "thump/soft",
+  "db": -14
+ },
+ {
+  "f": 1405,
+  "sound": "drill/electric",
+  "dur": 4,
+  "db": -18,
+  "fade_in": 0.3,
+  "fade_out": 0.6,
+  "note": "the augers turn underground"
+ },
+ {
+  "f": 1436,
+  "sound": "land/dirt",
+  "db": -19,
+  "seed": 6,
+  "note": "clay comes up"
+ },
+ {
+  "f": 1454,
+  "sound": "land/dirt",
+  "db": -19,
+  "seed": 7,
+  "note": "clay comes up"
+ },
+ {
+  "f": 1472,
+  "sound": "land/dirt",
+  "db": -19,
+  "seed": 8,
+  "note": "clay comes up"
+ },
+ {
+  "f": 1543,
+  "sound": "thump/soft",
+  "db": -13,
+  "note": "a hole closes"
+ },
+ {
+  "f": 1580,
+  "sound": "door/creak",
+  "db": -15,
+  "rate": 0.5,
+  "note": "the tower settles back"
+ },
+ {
+  "f": 1584,
+  "sound": "whoosh/soft",
+  "dur": 1.23,
+  "db": -20,
+  "note": "pull back to the side view"
+ },
+ {
+  "f": 1779,
+  "sound": "success/rise",
+  "db": -16
+ },
+ {
+  "f": 1839,
+  "sound": "switch/industrial",
+  "db": -14,
+  "note": "he stops the rig"
+ },
+ {
+  "f": 1860,
+  "sound": "whoosh/soft",
+  "dur": 1.3800000000000001,
+  "db": -21,
+  "note": "to the square"
+ },
+ {
+  "f": 1878,
+  "sound": "cafe/busy",
+  "dur": 2.8666666666666667,
+  "db": -30,
+  "fade_in": 0.8,
+  "fade_out": 0.3,
+  "note": "the tourists are back"
+ },
+ {
+  "f": 1942,
+  "sound": "camera/shutter",
+  "db": -14,
+  "note": "the photo of the pose"
+ },
+ {
+  "f": 1954,
+  "sound": "shutter/dslr",
+  "db": -16
+ }
+]

@@ -77,8 +77,20 @@ def transcribe(y, lang, model_name, prompt):
                          "(or run with --no-words to skip this step)")
     a16 = signal.resample_poly(y.astype(np.float32), 1, 3)  # 48 kHz -> 16 kHz
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(a16, word_timestamps=True, initial_prompt=prompt or None, language=lang)
-    return [{"w": w.word.strip(), "a": round(w.start, 3), "b": round(w.end, 3)} for s in segs for w in s.words]
+    run = lambda x, p, t0: [{"w": w.word.strip(), "a": round(w.start + t0, 3), "b": round(w.end + t0, 3)}
+                            for s in model.transcribe(x, word_timestamps=True, initial_prompt=p or None, language=lang)[0] for w in s.words]
+    words = run(a16, prompt, 0.0)
+    # Whisper sometimes skips whole stretches of speech (seen: the first 18.6 s of a one-take Gemini read). Find every gap of
+    # more than 2 s with no word that still has voice in it, transcribe that stretch alone (no prompt) and merge the words.
+    env = np.abs(a16); sr = 16000; t_end = len(a16) / sr
+    edges = [0.0] + [x for w in words for x in (w["a"], w["b"])] + [t_end]
+    for g0, g1 in [(edges[i], edges[i + 1]) for i in range(0, len(edges) - 1, 2)]:
+        if g1 - g0 < 2.0 or env[int(g0 * sr):int(g1 * sr)].max(initial=0) < 0.02: continue
+        a, b = max(0.0, g0 - 0.15), min(t_end, g1 + 0.15)
+        extra = [w for w in run(a16[int(a * sr):int(b * sr)], None, a) if w["a"] >= g0 - 0.1 and w["b"] <= g1 + 0.1]
+        print(f"whisper skipped {g0:.1f}-{g1:.1f} s: re-transcribed alone, {len(extra)} words", file=sys.stderr)
+        words += extra
+    return sorted(words, key=lambda w: w["a"])
 
 
 def main():
@@ -110,7 +122,7 @@ requires: ffmpeg on the PATH; pip install numpy scipy   (optional: faster-whispe
     ap.add_argument("--no-words", action="store_true", help="skip the faster-whisper word timestamps")
     ap.add_argument("--words-out", help="word timestamps JSON (default: words_<lang>.json next to --out)")
     ap.add_argument("--model", help="faster-whisper model (default small.en for English, small otherwise)")
-    ap.add_argument("--prompt", help="whisper initial prompt (default: the start of --text, helps spelling)")
+    ap.add_argument("--prompt", help="whisper initial prompt (default: a glossary of the longer words of --text; never the opening, Whisper would skip it)")
     a = ap.parse_args()
 
     if not shutil.which("ffmpeg"):
@@ -159,7 +171,10 @@ requires: ffmpeg on the PATH; pip install numpy scipy   (optional: faster-whispe
     if a.no_words:
         return
     model = a.model or ("small.en" if a.lang == "en" else "small")
-    prompt = a.prompt or " ".join(text.split()[:60])
+    # NOT the script's opening: Whisper takes a prompt as text already said and then skips those words (seen: the first
+    # 18.6 s of a take vanished). A glossary of the script's longer words still helps the spelling.
+    vocab = list(dict.fromkeys(w.strip(".,!?;:\"'").lower() for w in text.split() if len(w.strip(".,!?;:\"'")) >= 7))
+    prompt = a.prompt or ("Glossary: " + ", ".join(vocab[:40]) if vocab else None)
     words = transcribe(y, a.lang, model, prompt)
     wp = a.words_out or os.path.join(out_dir, f"words_{a.lang}.json")
     with open(wp, "w", encoding="utf-8") as fh:

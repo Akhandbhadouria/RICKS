@@ -1,0 +1,550 @@
+[
+ {
+  "f": 0,
+  "sound": "lock/latch",
+  "db": -11,
+  "note": "frame 0 lands with a sound: the padlock"
+ },
+ {
+  "f": 0,
+  "sound": "wind/trees",
+  "dur": 15.666666666666666,
+  "db": -27,
+  "fade_in": 0.3,
+  "fade_out": 2.5,
+  "note": "land ambience until we go inside the block"
+ },
+ {
+  "f": 8,
+  "sound": "lock/key",
+  "db": -14,
+  "note": "\"lock\""
+ },
+ {
+  "f": 40,
+  "sound": "chirp/robin",
+  "db": -24,
+  "pan": -0.4
+ },
+ {
+  "f": 91,
+  "sound": "whoosh/fast",
+  "dur": 0.4,
+  "db": -17,
+  "note": "the leg winds up and kicks"
+ },
+ {
+  "f": 100,
+  "sound": "hit/wood",
+  "db": -10,
+  "note": "foot hits the wall"
+ },
+ {
+  "f": 117,
+  "sound": "slam/title",
+  "db": -7,
+  "note": "the wall slaps flat on the ground"
+ },
+ {
+  "f": 117,
+  "sound": "hit/wood",
+  "seed": 2,
+  "db": -12,
+  "rate": 0.8
+ },
+ {
+  "f": 122,
+  "sound": "tock/wood",
+  "db": -18,
+  "note": "the bounce"
+ },
+ {
+  "f": 132,
+  "sound": "whoosh/soft",
+  "dur": 1.02,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 161,
+  "sound": "break/rock",
+  "db": -15,
+  "rate": 0.85,
+  "note": "\"stone\""
+ },
+ {
+  "f": 190,
+  "sound": "chirp/robin",
+  "seed": 1,
+  "db": -25,
+  "pan": 0.5
+ },
+ {
+  "f": 193,
+  "sound": "gate/metal",
+  "db": -13,
+  "max": 1.2,
+  "note": "\"iron bars\""
+ },
+ {
+  "f": 262,
+  "sound": "saw/wood",
+  "dur": 0.7666666666666667,
+  "rate": 1.35,
+  "db": -15,
+  "note": "the smuggled blade on an iron bar (pitched up: metal)"
+ },
+ {
+  "f": 295,
+  "sound": "hit/metal",
+  "db": -10,
+  "note": "the cut bar drops on the stone floor"
+ },
+ {
+  "f": 299,
+  "sound": "chain/rattle",
+  "db": -19,
+  "max": 0.6
+ },
+ {
+  "f": 329,
+  "sound": "gate/metal",
+  "seed": 1,
+  "db": -9,
+  "rate": 0.8,
+  "note": "the steel bars slam in"
+ },
+ {
+  "f": 384,
+  "sound": "shine/blade",
+  "db": -16,
+  "note": "\"super hard steel\": a gleam"
+ },
+ {
+  "f": 386,
+  "sound": "step/stone",
+  "events": 2,
+  "dur": 0.75,
+  "db": -19,
+  "note": "two steps to the back wall"
+ },
+ {
+  "f": 410,
+  "sound": "land/dirt",
+  "events": 6,
+  "dur": 1.6,
+  "db": -15,
+  "note": "scraping through the wall with a spoon"
+ },
+ {
+  "f": 412,
+  "sound": "break/rock",
+  "seed": 1,
+  "db": -18,
+  "rate": 1.2
+ },
+ {
+  "f": 469,
+  "sound": "step/stone",
+  "events": 10,
+  "dur": 3.533333333333333,
+  "db": -20,
+  "seed": 1,
+  "note": "the guard's 10 steps (stepWalk: ~10.6 f a step)"
+ },
+ {
+  "f": 477,
+  "sound": "room_tone/quiet",
+  "dur": 8.3,
+  "db": -30,
+  "fade_in": 1,
+  "fade_out": 1,
+  "note": "inside the hall"
+ },
+ {
+  "f": 478,
+  "sound": "whoosh/long",
+  "dur": 0.8400000000000001,
+  "db": -19,
+  "note": "rise out of the cell and over to the hall"
+ },
+ {
+  "f": 550,
+  "sound": "door/close",
+  "db": -22,
+  "pan": 0.6,
+  "note": "a far door echoes in the huge hall"
+ },
+ {
+  "f": 585,
+  "sound": "keys/jingle",
+  "db": -21,
+  "pan": -0.3,
+  "note": "the walking guard's keys"
+ },
+ {
+  "f": 634,
+  "sound": "break/rock",
+  "seed": 2,
+  "db": -12,
+  "note": "he bursts out of the wall"
+ },
+ {
+  "f": 637,
+  "sound": "pop/soft",
+  "db": -18
+ },
+ {
+  "f": 661,
+  "sound": "hurt/thud",
+  "db": -17,
+  "note": "the neighbour's shock"
+ },
+ {
+  "f": 718,
+  "sound": "step/gravel",
+  "events": 14,
+  "dur": 2.5,
+  "db": -15,
+  "note": "six runners"
+ },
+ {
+  "f": 722,
+  "sound": "whoosh/fast",
+  "dur": 1.53,
+  "db": -18,
+  "note": "whip out to the yard"
+ },
+ {
+  "f": 736,
+  "sound": "crowd/cheer",
+  "dur": 2.6,
+  "db": -15,
+  "fade_out": 0.6,
+  "note": "the charge"
+ },
+ {
+  "f": 746,
+  "sound": "hurt/thud",
+  "seed": 1,
+  "db": -16,
+  "note": "the guard flinches"
+ },
+ {
+  "f": 814,
+  "sound": "whoosh/soft",
+  "dur": 1.71,
+  "db": -19,
+  "note": "back into the hall, up over the cells"
+ },
+ {
+  "f": 818,
+  "sound": "step/metal",
+  "events": 6,
+  "dur": 2.1333333333333333,
+  "db": -18,
+  "note": "guard on the steel catwalk"
+ },
+ {
+  "f": 856,
+  "sound": "gate/metal",
+  "seed": 2,
+  "db": -15,
+  "rate": 1.1,
+  "max": 1,
+  "note": "\"steel cage\""
+ },
+ {
+  "f": 903,
+  "sound": "gun/reload",
+  "db": -11,
+  "note": "\"with rifles\""
+ },
+ {
+  "f": 991,
+  "sound": "whoosh/soft",
+  "dur": 1.02,
+  "db": -20,
+  "note": "out and into the mess hall"
+ },
+ {
+  "f": 1010,
+  "sound": "cafe/busy",
+  "dur": 7.066666666666666,
+  "db": -26,
+  "fade_in": 0.6,
+  "fade_out": 1.2,
+  "note": "dinner murmur"
+ },
+ {
+  "f": 1016,
+  "sound": "cutlery/plate",
+  "db": -18
+ },
+ {
+  "f": 1069,
+  "sound": "swing/blade",
+  "seed": 0,
+  "db": -18,
+  "pan": -0.5,
+  "note": "knives come up one after another"
+ },
+ {
+  "f": 1071,
+  "sound": "swing/blade",
+  "seed": 1,
+  "db": -19,
+  "pan": -0.3,
+  "note": "knives come up one after another"
+ },
+ {
+  "f": 1073,
+  "sound": "swing/blade",
+  "seed": 2,
+  "db": -20,
+  "pan": -0.09999999999999998,
+  "note": "knives come up one after another"
+ },
+ {
+  "f": 1075,
+  "sound": "swing/blade",
+  "seed": 3,
+  "db": -21,
+  "pan": 0.10000000000000009,
+  "note": "knives come up one after another"
+ },
+ {
+  "f": 1077,
+  "sound": "swing/blade",
+  "seed": 4,
+  "db": -22,
+  "pan": 0.30000000000000004,
+  "note": "knives come up one after another"
+ },
+ {
+  "f": 1079,
+  "sound": "swing/blade",
+  "seed": 5,
+  "db": -23,
+  "pan": 0.5,
+  "note": "knives come up one after another"
+ },
+ {
+  "f": 1079,
+  "sound": "shine/blade",
+  "seed": 1,
+  "db": -15
+ },
+ {
+  "f": 1092,
+  "sound": "cutlery/plate",
+  "seed": 1,
+  "max": 0.35,
+  "rate": 1.25,
+  "db": -19,
+  "pan": 0.35,
+  "note": "a spoon counted"
+ },
+ {
+  "f": 1106,
+  "sound": "riser/dark",
+  "dur": 1.6,
+  "db": -20,
+  "note": "\"tear gas\": a low threat"
+ },
+ {
+  "f": 1116,
+  "sound": "cutlery/plate",
+  "seed": 2,
+  "max": 0.35,
+  "rate": 1.25,
+  "db": -19,
+  "pan": 0.35,
+  "note": "a spoon counted"
+ },
+ {
+  "f": 1140,
+  "sound": "cutlery/plate",
+  "seed": 3,
+  "max": 0.35,
+  "rate": 1.25,
+  "db": -19,
+  "pan": 0.35,
+  "note": "a spoon counted"
+ },
+ {
+  "f": 1144,
+  "sound": "spray_can/spray",
+  "dur": 0.6,
+  "db": -22,
+  "pan": 0.3
+ },
+ {
+  "f": 1164,
+  "sound": "cutlery/plate",
+  "seed": 4,
+  "max": 0.35,
+  "rate": 1.25,
+  "db": -19,
+  "pan": 0.35,
+  "note": "a spoon counted"
+ },
+ {
+  "f": 1188,
+  "sound": "cutlery/plate",
+  "seed": 5,
+  "max": 0.35,
+  "rate": 1.25,
+  "db": -19,
+  "pan": 0.35,
+  "note": "a spoon counted"
+ },
+ {
+  "f": 1212,
+  "sound": "cutlery/plate",
+  "seed": 6,
+  "max": 0.35,
+  "rate": 1.25,
+  "db": -19,
+  "pan": 0.35,
+  "note": "a spoon counted"
+ },
+ {
+  "f": 1227,
+  "sound": "step/stone",
+  "events": 9,
+  "dur": 3.1666666666666665,
+  "db": -17,
+  "seed": 2,
+  "note": "running along the wall top"
+ },
+ {
+  "f": 1228,
+  "sound": "whoosh/fast",
+  "dur": 0.9,
+  "db": -18,
+  "note": "whip out to the yard wall"
+ },
+ {
+  "f": 1280,
+  "sound": "whoosh/pass",
+  "db": -17
+ },
+ {
+  "f": 1306,
+  "sound": "wind/gale",
+  "dur": 3,
+  "db": -18,
+  "fade_in": 0.5,
+  "fade_out": 1.2,
+  "note": "the flight over the bay"
+ },
+ {
+  "f": 1341,
+  "sound": "waves/rocks",
+  "dur": 18.9,
+  "db": -23,
+  "fade_in": 1.5,
+  "fade_out": 2,
+  "note": "sea bed to the end"
+ },
+ {
+  "f": 1369,
+  "sound": "wind/mountain",
+  "dur": 2.2,
+  "db": -21,
+  "fade_out": 0.8,
+  "note": "\"freezing\""
+ },
+ {
+  "f": 1443,
+  "sound": "ship_horn/blast",
+  "db": -21,
+  "max": 1.6,
+  "fade_out": 0.4,
+  "note": "\"boats\", far off"
+ },
+ {
+  "f": 1513,
+  "sound": "splash/small",
+  "db": -14,
+  "note": "he hits the water"
+ },
+ {
+  "f": 1519,
+  "sound": "splash/small",
+  "events": 8,
+  "dur": 4.533333333333333,
+  "seed": 1,
+  "db": -17,
+  "note": "arm strokes (~20 f each)"
+ },
+ {
+  "f": 1632,
+  "sound": "underwater/deep",
+  "dur": 1.8,
+  "db": -18,
+  "fade_out": 0.6,
+  "note": "dragged out"
+ },
+ {
+  "f": 1656,
+  "sound": "downlifter/sub_sink",
+  "db": -20
+ },
+ {
+  "f": 1660,
+  "sound": "whoosh/long",
+  "dur": 1.74,
+  "db": -20,
+  "note": "rise over the island as night falls"
+ },
+ {
+  "f": 1672,
+  "sound": "night/crickets",
+  "dur": 7.7,
+  "db": -29,
+  "fade_in": 2,
+  "fade_out": 1.5
+ },
+ {
+  "f": 1673,
+  "sound": "countdown/beep",
+  "db": -19,
+  "note": "\"metal detectors\""
+ },
+ {
+  "f": 1712,
+  "sound": "switch/industrial",
+  "db": -13,
+  "note": "the searchlight comes on"
+ },
+ {
+  "f": 1714,
+  "sound": "space_hum/ship",
+  "dur": 3.2,
+  "db": -25,
+  "fade_in": 0.3,
+  "fade_out": 1,
+  "note": "its hum while it sweeps"
+ },
+ {
+  "f": 1776,
+  "sound": "city/distant",
+  "dur": 3.5,
+  "db": -25,
+  "fade_in": 0.6,
+  "fade_out": 1
+ },
+ {
+  "f": 1843,
+  "sound": "success/rise",
+  "db": -16
+ },
+ {
+  "f": 1873,
+  "sound": "boom/deep",
+  "db": -10,
+  "note": "\"Alcatraz\": the title hit"
+ }
+]

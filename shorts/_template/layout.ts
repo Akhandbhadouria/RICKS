@@ -1,0 +1,68 @@
+// _template · LAYOUT: the clock (timing.ts), the places on one world map, and the camera keys (one key per thing the narration
+// names, on that word). Everything else in the short reads these numbers.
+import { WORDS, SENT, TOTAL } from "./timing";
+import { shot, follow, tidy, filmCamera, clock } from "../../kit/film/direct";
+import { STEP_F } from "../../kit/character/motion";
+import type { CamKey } from "../../kit/camera_path";
+import type { Beat, Secret, Withheld } from "../../kit/film/story";
+export { WORDS, SENT };
+
+/** D_SCALE 0.6: the toon characters (≈ 2.4 heads) stand ≈ 1.45 m tall */
+export const FPS = 30, FRAMES = TOTAL, WIDTH = 1080, HEIGHT = 1920, D_SCALE = 0.6;
+export type V3 = [number, number, number];
+/** the land's height above the sea (m), and its extent */
+export const LAND = 1.6;
+export const MAINLAND = { x: [-120, 160] as [number, number], z: [-260, 40] as [number, number] };
+/** the places: each set stands at its place (metres, world) */
+export const PLACES = { lot: [0, LAND, 0], tower: [20, LAND, -14] } as const;
+export type Place = keyof typeof PLACES;
+export const BAKERY = { w: 4, d: 3.4, h: 3 };
+export const TOWER = { r: 3.2, h: 18 };
+export const { wordOf, wordF } = clock(WORDS);
+
+/** the walk from the lot to the tower (shared by the acting AND the camera's follow keys) */
+//  (the walker takes one step per STEP_F frames at an even pace, so walkAt is linear over steps × STEP_F)
+const W0 = wordOf(2, "followed");
+export const WALK = { f0: W0, steps: Math.round((wordOf(3, "there") - 6 - W0) / STEP_F), from: [PLACES.lot[0], LAND, PLACES.lot[2] + 1] as V3, to: [PLACES.tower[0] - 7, LAND, PLACES.tower[2] + 6] as V3, f1: 0 };
+WALK.f1 = WALK.f0 + WALK.steps * STEP_F;
+export const walkAt = (F: number): V3 => { const k = Math.min(1, Math.max(0, (F - WALK.f0) / (WALK.f1 - WALK.f0))), a = WALK.from, b = WALK.to;
+  return [a[0] + (b[0] - a[0]) * k, LAND, a[2] + (b[2] - a[2]) * k]; };
+
+const P = (p: Place, x: number, y: number, z: number): V3 => [PLACES[p][0] + x, PLACES[p][1] + y, PLACES[p][2] + z];
+const face = P("lot", 0, 1.37, 1.4), lot = P("lot", 0, 1, 0), top = P("tower", 0, TOWER.h + BAKERY.h / 2, 0);
+
+export const CAM_KEYS: CamKey[] = tidy([
+  // 0 hook: a close-up of the face on frame 0, pull back to the empty lot on "gone"
+  shot.closeUp(0, face, { yaw: 0.3 }),
+  shot.medium(wordOf(0, "found"), face, { yaw: 0.45, dist: 3.4 }),
+  shot.wide(wordOf(0, "gone"), lot, { yaw: 0.5, dist: 9 }),
+  // 1 the bare square of dirt, seen from above
+  shot.crane(wordOf(1, "square"), lot, { yaw: 0.7, dist: 7, h: 9 }),
+  // 2 the walk: follow keys from the same function that moves him, then rise over the field to the tower on "hill"
+  ...follow(WALK.f0, WALK.f0 + 75, (f) => { const p = walkAt(f); return [p[0], p[1] + 1, p[2]]; }, [3, 3.5, 7], 54),
+  (() => { const f = wordOf(2, "hill"), w = walkAt(f), t = P("tower", 0, 6, 0); // between Tom and the tower: both in frame
+    return shot.aerial(f, [(w[0] + t[0]) / 2, (w[1] + t[1]) / 2, (w[2] + t[2]) / 2], { yaw: 0.8, dist: 34, h: 14 }); })(),
+  // 3 the reveal: far behind Tom (he is in the foreground), the bakery on the roof in the same frame on "roof"
+  shot.at(wordOf(3, "roof"), P("tower", -21, 4.5, 23), P("tower", -4, 8, 4), 56),
+  shot.wide(wordOf(3, "air"), top, { yaw: 0.9, dist: 14, h: 1 }),
+  // 4 the storm: a slow orbit round the top
+  shot.wide(wordOf(4, "wind"), top, { yaw: 1.6, dist: 13, h: 3 }),
+  shot.wide(wordOf(4, "kite"), top, { yaw: 1.2, dist: 12, h: 2 }),
+  // 5 he climbs, the door, the warm bread; end on an aerial pull-back (the last word on the widest view)
+  shot.medium(wordOf(5, "door"), P("tower", 0, TOWER.h + 1.4, BAKERY.d / 2 + 0.6), { yaw: 0.4, dist: 3.8 }),
+  shot.closeUp(wordOf(5, "bread"), P("tower", 0, TOWER.h + 1.75, BAKERY.d / 2 + 0.7), { yaw: 0.3 }),
+  shot.aerial(FRAMES - 1, P("tower", 0, 8, 0), { yaw: 0.6, dist: 90, h: 40 }),
+]);
+/** fast flights the checker allows */
+export const SWEEPS: { f0: number; f1: number }[] = [];
+export const camAt = filmCamera(CAM_KEYS, FPS);
+/** afternoon all the way (0); return a 0..1 ramp to go to night */
+export const nightAt = (_F: number) => 0;
+
+/** THE STORY (references/storytelling.md): one beat per turn on the word where it lands, e.g.
+ *    export const STORY = storyBeats(wordOf, [{ kind: "hook", s: 0, word: "found", note: "…" }, …]);   (kit/film/story.ts)
+ *  SECRETS: where the answer sits in the world (not framed before its word); WITHHELD: states the animation may not show early.
+ *  The template's toy story declares none; every real short declares them and checks.ts must say ALL STORY CHECKS PASS. */
+export const STORY: Beat[] = [];
+export const SECRETS: Secret[] = [];
+export const WITHHELD: Withheld[] = [];

@@ -1,0 +1,492 @@
+[
+ {
+  "f": 0,
+  "db": -11,
+  "file": "sfx_cache/c3f66ce095eb8d.wav"
+ },
+ {
+  "f": 0,
+  "db": -29,
+  "file": "sfx_cache/fa17addd8d9853_f0.2_2.wav"
+ },
+ {
+  "f": 0,
+  "db": -31,
+  "file": "sfx_cache/a2aab5ab2c8b57_f0.5_2.wav"
+ },
+ {
+  "f": 58,
+  "db": -13,
+  "file": "sfx_cache/6856160202f5b2.wav"
+ },
+ {
+  "f": 135,
+  "db": -14,
+  "file": "sfx_cache/72ed0ef407b5c4.wav"
+ },
+ {
+  "f": 157,
+  "db": -14,
+  "file": "sfx_cache/f0f1204943b5f2.wav"
+ },
+ {
+  "f": 179,
+  "db": -14,
+  "file": "sfx_cache/c89e2fd0b82b72.wav"
+ },
+ {
+  "f": 201,
+  "db": -14,
+  "file": "sfx_cache/72f77dce343854.wav"
+ },
+ {
+  "f": 206,
+  "db": -14,
+  "file": "sfx_cache/5849afe44dcf14.wav"
+ },
+ {
+  "f": 229,
+  "db": -18,
+  "file": "sfx_cache/62ec7b21139cdf.wav"
+ },
+ {
+  "f": 238,
+  "db": -18,
+  "file": "sfx_cache/cc0690bd40e776.wav"
+ },
+ {
+  "f": 247,
+  "db": -18,
+  "file": "sfx_cache/86c34f14ffd96c.wav"
+ },
+ {
+  "f": 256,
+  "db": -18,
+  "file": "sfx_cache/a5c7c6dc1e4712.wav"
+ },
+ {
+  "f": 292,
+  "db": -20,
+  "file": "sfx_cache/36eee8be47caeb.wav"
+ },
+ {
+  "f": 323,
+  "db": -19,
+  "file": "sfx_cache/d23823b308edd7.wav"
+ },
+ {
+  "f": 334,
+  "db": -19,
+  "file": "sfx_cache/ed71cf12938b03.wav"
+ },
+ {
+  "f": 345,
+  "db": -19,
+  "file": "sfx_cache/880faeed81cad9.wav"
+ },
+ {
+  "f": 355,
+  "db": -19,
+  "file": "sfx_cache/5e67540137d7c7.wav"
+ },
+ {
+  "f": 366,
+  "db": -19,
+  "file": "sfx_cache/a10ef33371db6f.wav"
+ },
+ {
+  "f": 376,
+  "db": -19,
+  "file": "sfx_cache/ecc82795b35633.wav"
+ },
+ {
+  "f": 387,
+  "db": -19,
+  "file": "sfx_cache/8c4ac8c85bb7fc.wav"
+ },
+ {
+  "f": 390,
+  "db": -11,
+  "file": "sfx_cache/e628c050152a1f.wav"
+ },
+ {
+  "f": 393,
+  "db": -14,
+  "file": "sfx_cache/9627bdd87c120a.wav"
+ },
+ {
+  "f": 409,
+  "db": -10,
+  "file": "sfx_cache/5849afe44dcf14.wav"
+ },
+ {
+  "f": 438,
+  "db": -21,
+  "file": "sfx_cache/349a85fd18f2fd.wav"
+ },
+ {
+  "f": 449,
+  "db": -14,
+  "file": "sfx_cache/0c7be36a284c2d_f0_0.6.wav"
+ },
+ {
+  "f": 456,
+  "db": -13,
+  "file": "sfx_cache/7f1284a9ef5dde.wav"
+ },
+ {
+  "f": 470,
+  "db": -13,
+  "file": "sfx_cache/e33e6e3ddb8f93.wav"
+ },
+ {
+  "f": 484,
+  "db": -13,
+  "file": "sfx_cache/cdfc8cfa5a4d92.wav"
+ },
+ {
+  "f": 498,
+  "db": -15,
+  "file": "sfx_cache/51b781c0c898df.wav"
+ },
+ {
+  "f": 508,
+  "db": -15,
+  "file": "sfx_cache/a19090cf549fb5.wav"
+ },
+ {
+  "f": 518,
+  "db": -15,
+  "file": "sfx_cache/406fbf93ef0739.wav"
+ },
+ {
+  "f": 528,
+  "db": -15,
+  "file": "sfx_cache/4b73884519f7d1.wav"
+ },
+ {
+  "f": 538,
+  "db": -15,
+  "file": "sfx_cache/969d92666abd79.wav"
+ },
+ {
+  "f": 548,
+  "db": -15,
+  "file": "sfx_cache/e74c0cd487813a.wav"
+ },
+ {
+  "f": 561,
+  "db": -16,
+  "file": "sfx_cache/72ed0ef407b5c4.wav"
+ },
+ {
+  "f": 579,
+  "db": -16,
+  "file": "sfx_cache/f0f1204943b5f2.wav"
+ },
+ {
+  "f": 597,
+  "db": -16,
+  "file": "sfx_cache/c89e2fd0b82b72.wav"
+ },
+ {
+  "f": 615,
+  "db": -16,
+  "file": "sfx_cache/72f77dce343854.wav"
+ },
+ {
+  "f": 633,
+  "db": -16,
+  "file": "sfx_cache/f9a1c8d0d62634.wav"
+ },
+ {
+  "f": 651,
+  "db": -16,
+  "file": "sfx_cache/31fafcf339acc4.wav"
+ },
+ {
+  "f": 669,
+  "db": -16,
+  "file": "sfx_cache/b6d27275551467.wav"
+ },
+ {
+  "f": 669,
+  "db": -15,
+  "file": "sfx_cache/0bad151061bd94.wav"
+ },
+ {
+  "f": 687,
+  "db": -16,
+  "file": "sfx_cache/43a48c66491e3f.wav"
+ },
+ {
+  "f": 705,
+  "db": -18,
+  "file": "sfx_cache/eb90019fa37610.wav"
+ },
+ {
+  "f": 716,
+  "db": -18,
+  "file": "sfx_cache/a894f0c211d74d.wav"
+ },
+ {
+  "f": 727,
+  "db": -18,
+  "file": "sfx_cache/4573011b708db0.wav"
+ },
+ {
+  "f": 737,
+  "db": -18,
+  "file": "sfx_cache/673caa2bf1d66a.wav"
+ },
+ {
+  "f": 748,
+  "db": -18,
+  "file": "sfx_cache/ac75145f06656c.wav"
+ },
+ {
+  "f": 758,
+  "db": -18,
+  "file": "sfx_cache/4455a8e71d042a.wav"
+ },
+ {
+  "f": 769,
+  "db": -18,
+  "file": "sfx_cache/5463116721b15e.wav"
+ },
+ {
+  "f": 792,
+  "db": -19,
+  "file": "sfx_cache/349a85fd18f2fd.wav"
+ },
+ {
+  "f": 800,
+  "db": -18,
+  "file": "sfx_cache/ede3fbc156455f.wav"
+ },
+ {
+  "f": 814,
+  "db": -17,
+  "file": "sfx_cache/4b73884519f7d1.wav"
+ },
+ {
+  "f": 831,
+  "db": -25,
+  "file": "sfx_cache/85de715934f29e_f0.3_0.6.wav"
+ },
+ {
+  "f": 931,
+  "db": -17,
+  "rate": 1.2,
+  "file": "sfx_cache/aeb6e7d8e5cdab.wav"
+ },
+ {
+  "f": 959,
+  "db": -19,
+  "file": "sfx_cache/a8b7b1ee87c5bb.wav"
+ },
+ {
+  "f": 979,
+  "db": -22,
+  "file": "sfx_cache/e3c8c55127cadf.wav"
+ },
+ {
+  "f": 1014,
+  "db": -15,
+  "file": "sfx_cache/151b5a89fe1339.wav"
+ },
+ {
+  "f": 1020,
+  "db": -26,
+  "file": "sfx_cache/66b8bc2d7f598d_f0_0.8.wav"
+ },
+ {
+  "f": 1032,
+  "db": -20,
+  "file": "sfx_cache/335844500a5310.wav"
+ },
+ {
+  "f": 1059,
+  "db": -13,
+  "rate": 0.85,
+  "file": "sfx_cache/9373a3b24870e8.wav"
+ },
+ {
+  "f": 1065,
+  "db": -15,
+  "file": "sfx_cache/6c52cae29dd6ea.wav"
+ },
+ {
+  "f": 1171,
+  "db": -20,
+  "file": "sfx_cache/b819dde8fd89cd.wav"
+ },
+ {
+  "f": 1203,
+  "db": -16,
+  "file": "sfx_cache/21d2625eba7161.wav"
+ },
+ {
+  "f": 1229,
+  "db": -15,
+  "file": "sfx_cache/73a0b85ec27dd5.wav"
+ },
+ {
+  "f": 1275,
+  "db": -18,
+  "rate": 1.3,
+  "file": "sfx_cache/c300345f0e5b06.wav"
+ },
+ {
+  "f": 1305,
+  "db": -17,
+  "file": "sfx_cache/f7f80aa27252c5.wav"
+ },
+ {
+  "f": 1364,
+  "db": -14,
+  "file": "sfx_cache/85520e08d6096c.wav"
+ },
+ {
+  "f": 1400,
+  "db": -16,
+  "file": "sfx_cache/bbf1628fea6333.wav"
+ },
+ {
+  "f": 1403,
+  "db": -20,
+  "file": "sfx_cache/62ec7b21139cdf.wav"
+ },
+ {
+  "f": 1414,
+  "db": -20,
+  "file": "sfx_cache/cc0690bd40e776.wav"
+ },
+ {
+  "f": 1425,
+  "db": -20,
+  "file": "sfx_cache/86c34f14ffd96c.wav"
+ },
+ {
+  "f": 1435,
+  "db": -20,
+  "file": "sfx_cache/a5c7c6dc1e4712.wav"
+ },
+ {
+  "f": 1441,
+  "db": -17,
+  "file": "sfx_cache/bcc3b0d3aa0b79.wav"
+ },
+ {
+  "f": 1458,
+  "db": -19,
+  "file": "sfx_cache/335844500a5310.wav"
+ },
+ {
+  "f": 1466,
+  "db": -19,
+  "file": "sfx_cache/9d2d6a38ee5b8b.wav"
+ },
+ {
+  "f": 1474,
+  "db": -19,
+  "file": "sfx_cache/1b5183d6ace2da.wav"
+ },
+ {
+  "f": 1482,
+  "db": -19,
+  "file": "sfx_cache/f585515be9fcf1.wav"
+ },
+ {
+  "f": 1490,
+  "db": -19,
+  "file": "sfx_cache/326321a8e72451.wav"
+ },
+ {
+  "f": 1502,
+  "db": -15,
+  "file": "sfx_cache/e99ec82bc47202.wav"
+ },
+ {
+  "f": 1509,
+  "db": -14,
+  "rate": 0.6,
+  "file": "sfx_cache/f5f3461918f3e4.wav"
+ },
+ {
+  "f": 1513,
+  "db": -15,
+  "file": "sfx_cache/7fd08b3df483e3_f0_0.2.wav"
+ },
+ {
+  "f": 1517,
+  "db": -24,
+  "file": "sfx_cache/acbd86cfce77e5_f1.5_1.5.wav"
+ },
+ {
+  "f": 1568,
+  "db": -16,
+  "file": "sfx_cache/ac1ed909da7ed6.wav"
+ },
+ {
+  "f": 1657,
+  "db": -14,
+  "file": "sfx_cache/1b8f0aaebc67c8.wav"
+ },
+ {
+  "f": 1667,
+  "db": -16,
+  "file": "sfx_cache/5849afe44dcf14.wav"
+ },
+ {
+  "f": 1696,
+  "db": -17,
+  "file": "sfx_cache/3125680b2dc335.wav"
+ },
+ {
+  "f": 1710,
+  "db": -17,
+  "file": "sfx_cache/49732605ee81e6.wav"
+ },
+ {
+  "f": 1724,
+  "db": -17,
+  "file": "sfx_cache/b1c60b04a36742.wav"
+ },
+ {
+  "f": 1738,
+  "db": -17,
+  "file": "sfx_cache/c6f954c587389a.wav"
+ },
+ {
+  "f": 1740,
+  "db": -15,
+  "file": "sfx_cache/f56171e81673f4.wav"
+ },
+ {
+  "f": 1787,
+  "db": -17,
+  "file": "sfx_cache/fed2bc0fb3586a.wav"
+ },
+ {
+  "f": 1821,
+  "db": -17,
+  "rate": 0.55,
+  "file": "sfx_cache/3e40cb2bdb9bcc_f0.4_0.wav"
+ },
+ {
+  "f": 1901,
+  "db": -10,
+  "file": "sfx_cache/62e5b9e0c185f9.wav"
+ },
+ {
+  "f": 1940,
+  "db": -15,
+  "file": "sfx_cache/41d8de4686a665.wav"
+ },
+ {
+  "f": 1962,
+  "db": -21,
+  "file": "sfx_cache/36eee8be47caeb.wav"
+ }
+]

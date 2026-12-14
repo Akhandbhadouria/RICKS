@@ -8,8 +8,8 @@ export type V3 = [number, number, number];
 /** Foot: p = ankle (end of the leg stroke), heading = where the hook points (rad, 0 = +z), toe = hook pitch (rad, + = toe down). */
 export interface Foot { p: V3; heading: number; toe?: number }
 
-export type Eyes = "moon" | "line" | "chevron" | "O" | "arc" | "blank" | "ring" | "big";   // big: huge shiny eyes (creature)   // blank / ring: the "power glare" gag
-export type Mouth = "smirk" | "line" | "wavy" | "teeth" | "o" | "laugh" | "smile" | "talk";
+export type Eyes = "moon" | "line" | "chevron" | "O" | "arc" | "blank" | "ring" | "big" | "ref";   // ref: the reference design (docs/face_reference.png): big tall white ovals with large pupils   // big: huge shiny eyes (creature)   // blank / ring: the "power glare" gag
+export type Mouth = "smirk" | "line" | "wavy" | "teeth" | "o" | "laugh" | "smile" | "talk" | "dsmile" | "dfrown" | "dopen";   // d*: the reference mouths (filled half-disc smile, its frown, a round shout)
 /** Mouth shape while talking (sheet §6): width and height in D; teeth, tongue, round = flags. */
 export interface MouthShape { w: number; h: number; teeth?: number; tongue?: number; round?: number }
 export interface Face {
@@ -31,7 +31,8 @@ export interface Face {
   // eye of the "slashV" mark: open 0-1, red glow 0-1, scale = size
   cigar?: { t: number; side?: 1 | -1; ang?: number; smoke?: number; ember?: number; nose?: number; kind?: "cigar" | "cigarette"; unlit?: boolean };   // ember 0-1 = glows (a puff); nose 0-1 = smoke out of the nose
   // cigar in the corner of the mouth: t = frame (moves the smoke), ang = pitch (rad), smoke = 0-1
-  look?: [number, number];                                    // "big" eyes: pupil offset (−1..1)
+  look?: [number, number];
+  pupil?: number;      // "ref" eyes: pupil size (1 = as drawn on the reference; 0.6 = shocked pin pupils)                                    // "big" eyes: pupil offset (−1..1)
 }
 
 export interface Pose3 {

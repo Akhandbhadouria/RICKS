@@ -2,6 +2,11 @@
 
 Purpose: the measured numbers for drawing a 2D card character in the target style; the character code cites it as "sheet §N".
 
+> **Default since 2026-12-13: the 3D toon characters** (`kit/character/toon`, board `docs/toon_reference.webp`, demo
+> `shorts/toon_demo/`). Their sheet is the section "THE TOON CHARACTER (default)" at the end. The measured card numbers below
+> are for the flat card characters (the Alcatraz short), used only when the user asks for that look.
+
+
 - **D** = width of the head skin (the white disc without the ink). Every size is in D.
 - Measured on 1080x1920 video at 30 fps (every frame is a distinct drawing). f = frame.
 
@@ -151,3 +156,38 @@ Ordered by how much they show.
 ## 14. Head outline
 - The head is **not a perfect circle and not symmetric**: a slightly irregular, hand-drawn shape.
 - Its outline has uneven thickness: **thicker on one side and at the chin, thinner on the other side.**
+
+## The reference head (default since the Alcatraz short)
+`kit/character/head_ref.ts` traces `docs/face_reference.png`: a slightly squarish head, flatter on top, fuller at the lower
+right, heavier ink on that side (Fourier outline, 7 terms). Face layout in `REF_FACE`: big ringed eyes (`eyes: "ref"`),
+pupils that `look`, arched heavy brows, D-shaped mouths (`dsmile`, `dfrown`, `dopen`). The face layer sits at ~0.75 of the
+outline's scale, so the constants are the measured fractions divided by 0.75. Check with the `CastSheet` composition
+beside the reference image (eyes 0.28 of head width each, centres 0.365 apart, mouth 0.34 wide).
+
+## The default cast (benchmark, kit/character/expressions.ts)
+- Every character is `{ ...REF_BASE, … }`: the reference head (`head: "ref"`), skin `#F5EFE2` with a cool shade, then its own
+  `width`, clothes layers, hair or hat and at most one mark. Vary width 0.98-1.12, hair colour/spikes and clothes for a crowd.
+- Faces: `NEUTRAL` (the reference: sly look to the side), `SMUG`, `GRIN`, `EFFORT`, `SHOCK`, `SAD`, `ANGRY`, `SCHEMING`,
+  `LOOK_UP`, `STERN`, `BORED`; `faceChange(a, b, ramp(...))` between them, `looking(face, x, y)` to aim the pupils.
+- Check a new cast on `kit/film/CastSheet.tsx` next to `docs/face_reference.png` before animating.
+
+
+## THE TOON CHARACTER (default) — measured on docs/toon_reference.webp, approved in the 20 s demo
+- **Proportions** (D = skeleton unit; head 1.12 D wide): ≈ 2.4 heads tall with hair. Torso 0.95 D (jacket ≈ 0.85 D wide, jeans the
+  bottom quarter), legs 0.92 D, sneakers ≈ 0.7 D long. Shoulders 0.37 D out. `D_SCALE` 0.6 → ≈ 1.45 m.
+- **Head**: a sphere, peach `#F2C9A6`, thick ink outline (≈ 0.024 m in view space on every part). Ears small. The face is a decal on
+  the front of the head, so it turns with the head (3/4, side and back views exist).
+- **Face** (fractions of the head diameter): eyes black ovals 0.16 wide, 0.19 tall, centres ±0.16 from the middle and 0.035 above
+  it, a white highlight; the resting look is half-lidded (lid 0.36) with a flat lid line — the board's smug neutral. Brows heavy
+  (0.06 thick, 0.17 long, dark brown `#33241c`) at +0.195. Mouth small, low (−0.17): a smirk line, an open D (dark red, pink
+  tongue, white teeth band), an O, a frown, a wavy line. Laughing = closed ∩ arcs. Effects: yellow pop lines, a "?".
+- **Hair**: a cap tilted back (hairline high at the front, low at the nape) + pointed locks: the front ones rise off the forehead and
+  sweep to the character's left, the crown ones lie back toward the nape. Dark brown `#2B211D` with a warmer highlight on a few locks.
+- **Clothes**: painted around the torso (u 0.5 = front) plus 3D collar, sleeves to near the elbow, coat tails, cape, hood, backpack,
+  tool pouches, hard hat, goggles, glasses, visor. Gloves black mittens (fist, point, open). Limbs black sticks unless the outfit
+  has trousers.
+- **Expressions**: `T_NEUTRAL, T_HAPPY, T_EXCITED, T_THINKING, T_SURPRISED, T_ANGRY, T_CONFUSED, T_LAUGHING, T_SERIOUS` (+ `T_SAD`,
+  `T_LOOK_UP`); pair each with a body gesture (thinking: hand to the chin; confused: scratch the head; laughing: hands on the belly;
+  excited: fists up; surprised: open hands up).
+- **Movement**: the kit's `stance` / `walker` drive the toon unchanged; runs pump the arms against the legs and lean 0.2 rad; a push
+  leans 0.55 rad with hands on the object; every switch between pose kinds blends over 6-8 frames.

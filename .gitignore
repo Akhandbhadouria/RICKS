@@ -4,3 +4,27 @@ public/tex/
 public/sky/
 __pycache__/
 *.pyc
+
+# YouTube upload secrets never live in the project
+client_secret*.json
+youtube_token.json
+
+# Gemini voice takes (regenerable, cached per line)
+shorts/*/dub_*/
+shorts/*/takes_*/
+
+# other creators' videos and words: never published
+teardowns/*/work/
+
+# local environments, logs, OS files
+.venv/
+.venv312/
+logs/
+.DS_Store
+.claude/settings.local.json
+
+# other people's images (reference characters, frames from studied videos): kept locally, never published
+docs/char_refs/*.webp
+docs/char_refs/*.png
+docs/char_refs/*.jpg
+teardowns/*/img/

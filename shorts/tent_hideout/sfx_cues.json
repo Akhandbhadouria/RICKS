@@ -1,0 +1,684 @@
+[
+ {
+  "f": 0,
+  "sound": "knock/soft",
+  "db": -11,
+  "note": "frame 0: her head pokes through the tent flap"
+ },
+ {
+  "f": 0,
+  "sound": "wind/trees",
+  "dur": 50.7,
+  "db": -29,
+  "fade_in": 0.2,
+  "fade_out": 2,
+  "note": "camp ambience"
+ },
+ {
+  "f": 0,
+  "sound": "forest/morning",
+  "dur": 67.96666666666667,
+  "db": -31,
+  "fade_in": 0.5,
+  "fade_out": 2,
+  "note": "birds"
+ },
+ {
+  "f": 58,
+  "sound": "knock/soft",
+  "db": -13,
+  "seed": 1,
+  "note": "she pokes in again"
+ },
+ {
+  "sound": "step/gravel",
+  "db": -14,
+  "note": "the shovel bites the dirt",
+  "f": 135,
+  "seed": 0
+ },
+ {
+  "sound": "step/gravel",
+  "db": -14,
+  "note": "the shovel bites the dirt",
+  "f": 157,
+  "seed": 1
+ },
+ {
+  "sound": "step/gravel",
+  "db": -14,
+  "note": "the shovel bites the dirt",
+  "f": 179,
+  "seed": 2
+ },
+ {
+  "sound": "step/gravel",
+  "db": -14,
+  "note": "the shovel bites the dirt",
+  "f": 201,
+  "seed": 3
+ },
+ {
+  "f": 206,
+  "sound": "land/heavy",
+  "db": -14,
+  "note": "the tent drops into the pit"
+ },
+ {
+  "sound": "step/leaves",
+  "db": -18,
+  "note": "branches laid over",
+  "f": 229,
+  "seed": 0
+ },
+ {
+  "sound": "step/leaves",
+  "db": -18,
+  "note": "branches laid over",
+  "f": 238,
+  "seed": 1
+ },
+ {
+  "sound": "step/leaves",
+  "db": -18,
+  "note": "branches laid over",
+  "f": 247,
+  "seed": 2
+ },
+ {
+  "sound": "step/leaves",
+  "db": -18,
+  "note": "branches laid over",
+  "f": 256,
+  "seed": 3
+ },
+ {
+  "f": 292,
+  "sound": "sting/soft",
+  "db": -20,
+  "note": "the hideout"
+ },
+ {
+  "f": 323,
+  "sound": "step/grass",
+  "seed": 0,
+  "db": -19,
+  "note": "her steps to the branches"
+ },
+ {
+  "f": 334,
+  "sound": "step/grass",
+  "seed": 1,
+  "db": -19,
+  "note": "her steps to the branches"
+ },
+ {
+  "f": 345,
+  "sound": "step/grass",
+  "seed": 2,
+  "db": -19,
+  "note": "her steps to the branches"
+ },
+ {
+  "f": 355,
+  "sound": "step/grass",
+  "seed": 3,
+  "db": -19,
+  "note": "her steps to the branches"
+ },
+ {
+  "f": 366,
+  "sound": "step/grass",
+  "seed": 4,
+  "db": -19,
+  "note": "her steps to the branches"
+ },
+ {
+  "f": 376,
+  "sound": "step/grass",
+  "seed": 5,
+  "db": -19,
+  "note": "her steps to the branches"
+ },
+ {
+  "f": 387,
+  "sound": "step/grass",
+  "seed": 6,
+  "db": -19,
+  "note": "her steps to the branches"
+ },
+ {
+  "f": 390,
+  "sound": "slapstick/crack",
+  "db": -11,
+  "note": "the branches snap"
+ },
+ {
+  "f": 393,
+  "sound": "step/leaves",
+  "db": -14,
+  "seed": 9,
+  "note": "branches give way"
+ },
+ {
+  "f": 409,
+  "sound": "land/heavy",
+  "db": -10,
+  "note": "she lands on top of them"
+ },
+ {
+  "f": 438,
+  "sound": "whoosh/soft",
+  "dur": 1.08,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 449,
+  "sound": "tree/fall",
+  "dur": 2.6,
+  "db": -14,
+  "fade_out": 0.6,
+  "note": "the trees come down"
+ },
+ {
+  "sound": "knock/door",
+  "dur": 0.25,
+  "db": -13,
+  "note": "axe chops",
+  "f": 456,
+  "seed": 0
+ },
+ {
+  "sound": "knock/door",
+  "dur": 0.25,
+  "db": -13,
+  "note": "axe chops",
+  "f": 470,
+  "seed": 1
+ },
+ {
+  "sound": "knock/door",
+  "dur": 0.25,
+  "db": -13,
+  "note": "axe chops",
+  "f": 484,
+  "seed": 2
+ },
+ {
+  "sound": "thump/door",
+  "db": -15,
+  "note": "each log laid across the hole",
+  "f": 498,
+  "seed": 0
+ },
+ {
+  "sound": "thump/door",
+  "db": -15,
+  "note": "each log laid across the hole",
+  "f": 508,
+  "seed": 1
+ },
+ {
+  "sound": "thump/door",
+  "db": -15,
+  "note": "each log laid across the hole",
+  "f": 518,
+  "seed": 2
+ },
+ {
+  "sound": "thump/door",
+  "db": -15,
+  "note": "each log laid across the hole",
+  "f": 528,
+  "seed": 3
+ },
+ {
+  "sound": "thump/door",
+  "db": -15,
+  "note": "each log laid across the hole",
+  "f": 538,
+  "seed": 4
+ },
+ {
+  "sound": "thump/door",
+  "db": -15,
+  "note": "each log laid across the hole",
+  "f": 548,
+  "seed": 5
+ },
+ {
+  "sound": "step/gravel",
+  "db": -16,
+  "note": "dirt shovelled on top",
+  "f": 561,
+  "seed": 0
+ },
+ {
+  "sound": "step/gravel",
+  "db": -16,
+  "note": "dirt shovelled on top",
+  "f": 579,
+  "seed": 1
+ },
+ {
+  "sound": "step/gravel",
+  "db": -16,
+  "note": "dirt shovelled on top",
+  "f": 597,
+  "seed": 2
+ },
+ {
+  "sound": "step/gravel",
+  "db": -16,
+  "note": "dirt shovelled on top",
+  "f": 615,
+  "seed": 3
+ },
+ {
+  "sound": "step/gravel",
+  "db": -16,
+  "note": "dirt shovelled on top",
+  "f": 633,
+  "seed": 4
+ },
+ {
+  "sound": "step/gravel",
+  "db": -16,
+  "note": "dirt shovelled on top",
+  "f": 651,
+  "seed": 5
+ },
+ {
+  "sound": "step/gravel",
+  "db": -16,
+  "note": "dirt shovelled on top",
+  "f": 669,
+  "seed": 6
+ },
+ {
+  "f": 669,
+  "sound": "door/open",
+  "db": -15,
+  "note": "the trap door opens"
+ },
+ {
+  "sound": "step/gravel",
+  "db": -16,
+  "note": "dirt shovelled on top",
+  "f": 687,
+  "seed": 7
+ },
+ {
+  "f": 705,
+  "sound": "step/lawn",
+  "seed": 0,
+  "db": -18,
+  "note": "her steps over the moss roof"
+ },
+ {
+  "f": 716,
+  "sound": "step/lawn",
+  "seed": 1,
+  "db": -18,
+  "note": "her steps over the moss roof"
+ },
+ {
+  "f": 727,
+  "sound": "step/lawn",
+  "seed": 2,
+  "db": -18,
+  "note": "her steps over the moss roof"
+ },
+ {
+  "f": 737,
+  "sound": "step/lawn",
+  "seed": 3,
+  "db": -18,
+  "note": "her steps over the moss roof"
+ },
+ {
+  "f": 748,
+  "sound": "step/lawn",
+  "seed": 4,
+  "db": -18,
+  "note": "her steps over the moss roof"
+ },
+ {
+  "f": 758,
+  "sound": "step/lawn",
+  "seed": 5,
+  "db": -18,
+  "note": "her steps over the moss roof"
+ },
+ {
+  "f": 769,
+  "sound": "step/lawn",
+  "seed": 6,
+  "db": -18,
+  "note": "her steps over the moss roof"
+ },
+ {
+  "f": 792,
+  "sound": "whoosh/soft",
+  "dur": 1.08,
+  "db": -19,
+  "note": "down through the trap door"
+ },
+ {
+  "f": 800,
+  "sound": "door/creak",
+  "db": -18,
+  "note": "the hatch overhead"
+ },
+ {
+  "f": 814,
+  "sound": "thump/door",
+  "db": -17,
+  "seed": 3,
+  "note": "the hatch drops shut over them"
+ },
+ {
+  "f": 831,
+  "sound": "mosquito/buzz",
+  "dur": 2.4,
+  "db": -25,
+  "fade_in": 0.3,
+  "fade_out": 0.6,
+  "note": "a mosquito in the stuffy cabin"
+ },
+ {
+  "f": 931,
+  "sound": "metal/drop",
+  "dur": 0.6,
+  "db": -17,
+  "rate": 1.2,
+  "note": "the pipe pushed up through the moss"
+ },
+ {
+  "f": 959,
+  "sound": "step/leaves",
+  "db": -19,
+  "seed": 4,
+  "note": "it breaks through the moss"
+ },
+ {
+  "f": 979,
+  "sound": "whoosh/deep",
+  "db": -22,
+  "note": "fresh air"
+ },
+ {
+  "f": 1014,
+  "sound": "match/strike",
+  "db": -15,
+  "note": "the lantern lit"
+ },
+ {
+  "f": 1020,
+  "sound": "fire/camp",
+  "dur": 1.6,
+  "db": -26,
+  "fade_out": 0.8,
+  "note": "lantern flame"
+ },
+ {
+  "f": 1032,
+  "sound": "whoosh/soft",
+  "dur": 0.6900000000000001,
+  "db": -20,
+  "note": "up out of the hatch"
+ },
+ {
+  "f": 1059,
+  "sound": "hit/metal",
+  "db": -13,
+  "rate": 0.85,
+  "note": "her foot hits the pipe"
+ },
+ {
+  "f": 1065,
+  "sound": "hurt/thud",
+  "db": -15,
+  "note": "she stumbles"
+ },
+ {
+  "f": 1171,
+  "sound": "whoosh/soft",
+  "dur": 1.53,
+  "db": -20,
+  "note": "camera move"
+ },
+ {
+  "f": 1203,
+  "sound": "step/gravel",
+  "db": -16,
+  "seed": 11,
+  "note": "moss over the old trap door"
+ },
+ {
+  "f": 1229,
+  "sound": "door/creak",
+  "db": -15,
+  "seed": 2,
+  "note": "the bark door swings"
+ },
+ {
+  "f": 1275,
+  "sound": "metal/drop",
+  "dur": 0.5,
+  "db": -18,
+  "rate": 1.3,
+  "seed": 2,
+  "note": "the pipe slid down inside the trunk"
+ },
+ {
+  "f": 1305,
+  "sound": "tock/wood",
+  "db": -17,
+  "note": "it settles"
+ },
+ {
+  "f": 1364,
+  "sound": "thump/door",
+  "db": -14,
+  "note": "the bark door shuts"
+ },
+ {
+  "f": 1400,
+  "sound": "sting/reveal",
+  "db": -16,
+  "note": "spotted"
+ },
+ {
+  "f": 1403,
+  "sound": "step/leaves",
+  "seed": 0,
+  "db": -20,
+  "note": "their tiptoe steps"
+ },
+ {
+  "f": 1414,
+  "sound": "step/leaves",
+  "seed": 1,
+  "db": -20,
+  "note": "their tiptoe steps"
+ },
+ {
+  "f": 1425,
+  "sound": "step/leaves",
+  "seed": 2,
+  "db": -20,
+  "note": "their tiptoe steps"
+ },
+ {
+  "f": 1435,
+  "sound": "step/leaves",
+  "seed": 3,
+  "db": -20,
+  "note": "their tiptoe steps"
+ },
+ {
+  "f": 1441,
+  "sound": "door/creak",
+  "db": -17,
+  "seed": 3
+ },
+ {
+  "f": 1458,
+  "sound": "whoosh/soft",
+  "dur": 0.6900000000000001,
+  "db": -19,
+  "note": "up the trunk"
+ },
+ {
+  "sound": "step/wood",
+  "db": -19,
+  "note": "climbing inside the trunk",
+  "f": 1466,
+  "seed": 0
+ },
+ {
+  "sound": "step/wood",
+  "db": -19,
+  "note": "climbing inside the trunk",
+  "f": 1474,
+  "seed": 1
+ },
+ {
+  "sound": "step/wood",
+  "db": -19,
+  "note": "climbing inside the trunk",
+  "f": 1482,
+  "seed": 2
+ },
+ {
+  "sound": "step/wood",
+  "db": -19,
+  "note": "climbing inside the trunk",
+  "f": 1490,
+  "seed": 3
+ },
+ {
+  "f": 1502,
+  "sound": "whoosh/rope",
+  "db": -15,
+  "note": "the line thrown to the cliff"
+ },
+ {
+  "f": 1509,
+  "sound": "zipper/pull",
+  "dur": 0.6,
+  "db": -14,
+  "rate": 0.6,
+  "note": "the pulley bites"
+ },
+ {
+  "f": 1513,
+  "sound": "rise/air",
+  "dur": 4.866666666666666,
+  "db": -15,
+  "fade_out": 0.2,
+  "note": "the zip ride"
+ },
+ {
+  "f": 1517,
+  "sound": "stream/river",
+  "dur": 17.4,
+  "db": -24,
+  "fade_in": 1.5,
+  "fade_out": 1.5,
+  "note": "the waterfall"
+ },
+ {
+  "f": 1568,
+  "sound": "knock/soft",
+  "db": -16,
+  "seed": 5,
+  "note": "it catches on the cliff"
+ },
+ {
+  "f": 1657,
+  "sound": "splash/small",
+  "db": -14,
+  "note": "through the water curtain"
+ },
+ {
+  "f": 1667,
+  "sound": "land/heavy",
+  "db": -16,
+  "note": "into the room"
+ },
+ {
+  "sound": "zipper/pull",
+  "dur": 0.5,
+  "db": -17,
+  "note": "hand over hand",
+  "f": 1696,
+  "seed": 0
+ },
+ {
+  "sound": "zipper/pull",
+  "dur": 0.5,
+  "db": -17,
+  "note": "hand over hand",
+  "f": 1710,
+  "seed": 1
+ },
+ {
+  "sound": "zipper/pull",
+  "dur": 0.5,
+  "db": -17,
+  "note": "hand over hand",
+  "f": 1724,
+  "seed": 2
+ },
+ {
+  "sound": "zipper/pull",
+  "dur": 0.5,
+  "db": -17,
+  "note": "hand over hand",
+  "f": 1738,
+  "seed": 3
+ },
+ {
+  "f": 1740,
+  "sound": "hurt/thud",
+  "db": -15,
+  "seed": 2,
+  "note": "she stamps at the pool"
+ },
+ {
+  "f": 1787,
+  "sound": "thump/soft",
+  "db": -17,
+  "note": "they sit on the bench"
+ },
+ {
+  "f": 1821,
+  "sound": "mosquito/buzz",
+  "dur": 2.7333333333333334,
+  "db": -17,
+  "rate": 0.55,
+  "fade_in": 0.4,
+  "note": "the drone's rotors"
+ },
+ {
+  "f": 1901,
+  "sound": "splash/big",
+  "db": -10,
+  "note": "the drone hits the waterfall"
+ },
+ {
+  "f": 1940,
+  "sound": "splash/plunge",
+  "db": -15,
+  "note": "into the pool"
+ },
+ {
+  "f": 1962,
+  "sound": "sting/soft",
+  "db": -21,
+  "note": "the sunrise, at last"
+ }
+]

@@ -3,7 +3,7 @@
 Purpose: the measured timing rules for poses, faces, emotions and contact with the world. f = frame at 30 fps; D = head width. If an older rule disagrees, this one wins.
 
 ## 1. The character
-- A 2D card inside the 3D world; **never a volumetric 3D puppet**. Shapes and proportions: `character_sheet.md`.
+- The default characters are 3D toons (`kit/character/toon`, see the end of `character_sheet.md`); the flat-card rule below applies only to the card characters (Alcatraz). A 2D card inside the 3D world; never a volumetric 3D puppet. Shapes and proportions: `character_sheet.md`.
 - White bean head with plum ink; small black eyes with lids; thick brows that act; minimal mouth; no nose, iris or ears. Who is who comes from hat, hair, moustache or colour.
 - **Face always to camera** with both eyes. Back view only for an instant while turning.
 - Scale: character 1.5 m tall; door 1.1-1.2 × the character; table 0.45 ×; seat 0.30 ×.

@@ -51,3 +51,10 @@ Poly Haven HDRI above (CC0).
 ## What is NOT in the kit
 - No voices, no sound effects and no music: bring your own (your voice or a voice tool you have the rights to use; a CC0 sound library).
 - No frames, images or audio from any other channel. Characters, stories and designs in the example are invented.
+
+## kit/anime/
+`paintTree2.ts`, `species.ts`, `clouds.ts`, `grass.ts`, `wind.ts` are copied unchanged from the anime-scenes engine
+(MIT License, Copyright (c) 2026 Code Frames; see `kit/anime/LICENSE`).
+
+## Sound effects
+Effects are generated with earshot (https://github.com/Leonxlnx/earshot), installed separately; no earshot code is bundled here.

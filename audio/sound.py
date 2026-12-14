@@ -184,6 +184,7 @@ required pip packages: numpy scipy   (optional: soundfile; non-WAV inputs otherw
     tp = true_peak(mix)
     if tp > a.ceiling:  # last resort: lower the whole mix (loudness ends a little under target)
         mix = mix * db_to_gain(a.ceiling - tp - 0.05)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     write_wav(a.out, mix)
 
     # report

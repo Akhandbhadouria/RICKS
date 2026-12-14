@@ -13,7 +13,13 @@
     "render:clean": "remotion render examples/pirate_ship/index.ts PirateShipNoCaptions out/clean.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
     "render": "remotion render examples/pirate_ship/index.ts PirateShip out/pirate_ship.mp4 --gl=angle --concurrency=2 --timeout=120000",
     "check": "esbuild examples/pirate_ship/checks.ts --bundle --platform=node --outfile=out/checks.cjs --log-level=error && node out/checks.cjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "new": "node scripts/new_short.mjs",
+    "checks": "node -e \"require('child_process').execFileSync('npx',['tsx','shorts/'+process.argv[1]+'/checks.ts'],{stdio:'inherit'})\"",
+    "stills": "node scripts/stills.mjs",
+    "cues": "npx tsx scripts/export_cues.ts",
+    "benchmark:checks": "npx tsx shorts/alcatraz/checks.ts",
+    "studio:alcatraz": "remotion studio shorts/alcatraz/index.ts"
   },
   "dependencies": {
     "@react-three/fiber": "8.17.10",

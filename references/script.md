@@ -1,6 +1,9 @@
 # Idea and script
 
-Purpose: the recipe, structure and countable checklist (G list) for a 55-65 s narrated short, measured on the target style (min-max range and median). If an older rule disagrees, these numbers win.
+Purpose: the recipe, structure and countable checklist (G list) for a 55-65 s narrated short, measured on the target style (min-max range and median).
+**First read `references/storytelling.md`**: the four retention techniques (Stakes, the Big Question, the Head Fake, the Re-Hook),
+the three story shapes, the visual rules and the checks, measured on six Rick's Clips Shorts. Where the two files disagree,
+storytelling.md wins (it is newer and measured on more videos); this file keeps the idea test, the G list and the writing rules.
 
 ## 1. The idea
 **Recipe "done wrong, wins by physics"** (the family that gets the most views):
@@ -34,8 +37,8 @@ Purpose: the recipe, structure and countable checklist (G list) for a 55-65 s na
 | Number | Target |
 |---|---|
 | Duration | 55-65 s |
-| Words | 205-235 (median 217; ceiling 245) |
-| Words per second | 3.4-4.0 (median 3.65) |
+| Words | 205-235 (median 217; ceiling 245; reference six: 204-245) |
+| Words per second | 3.4-4.0 (median 3.65; reference six: 206-239 wpm while talking, no pause over 0.5 s) |
 | Sentences | 14-21; median 10-16 words; longest ≤ 31 |
 | Hook sentence | 14-15 words; ends by ≤ 4.2 s |
 | Sentences starting with So/But/Then/And/Yet/Still | 4-9 |
@@ -105,7 +108,8 @@ Fails if any required item fails.
 | G23 | Visual gags | ≥ 2 |
 | G24 | A real mechanism that can be named | YES |
 
-Count words with `wc -w` on the text, never by eye. Report the G list as one line per failure, not the whole table.
+Count words with `wc -w` on the text, never by eye. `python3 -I checkers/script_check.py shorts/<name>` counts most of the G list
+and the four techniques from `story.json` (the beat sheet) before any voice exists. Report the G list as one line per failure, not the whole table.
 
 ## 4. Second-language version
 - Written after the English one is approved, beat by beat, with the same jokes and ≤ +25 % syllables per beat.
@@ -114,5 +118,7 @@ Count words with `wc -w` on the text, never by eye. Report the G list as one lin
 
 ## 5. What is handed to the user
 - `voice_<lang>.txt` per language: one sentence per line, no stage directions.
+- `story.json`: the beat sheet (stakes, big question, head fake, re-hooks, mechanism, mocker, facts with 2 sources each, beats with
+  show / camera / hide). Template: `shorts/_template/story.json`.
 - A note for the user: record or generate the voices (male narrator, any TTS or a real voice) at speed 1.1-1.2 and drop them in as `voice_<lang>.mp3`.
 - Title per language and a pinned comment with a dividing question ("Who was right…?").

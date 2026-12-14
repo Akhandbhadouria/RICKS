@@ -1,0 +1,20 @@
+[
+  {"f": 0, "sfx": "needle jab", "db": -9},
+  {"f": 131, "sfx": "wood stamp thud", "db": -8},
+  {"f": 215, "sfx": "metal clink", "db": -12},
+  {"f": 320, "sfx": "door slam", "db": -8},
+  {"f": 385, "sfx": "footstep creak", "db": -16},
+  {"f": 555, "sfx": "cloth pierce", "db": -10},
+  {"f": 605, "sfx": "glass clink", "db": -12},
+  {"f": 755, "sfx": "crate thud", "db": -10},
+  {"f": 865, "sfx": "wood pat", "db": -14},
+  {"f": 914, "sfx": "glass chime", "db": -10},
+  {"f": 1023, "sfx": "acid fizz", "db": -11},
+  {"f": 1163, "sfx": "water drop", "db": -12},
+  {"f": 1272, "sfx": "fire roar", "db": -10},
+  {"f": 1418, "sfx": "wax crack", "db": -10},
+  {"f": 1453, "sfx": "metal ding", "db": -9},
+  {"f": 1499, "sfx": "bell ding", "db": -6},
+  {"f": 1546, "sfx": "heavy thud", "db": -8},
+  {"f": 1622, "sfx": "coin jingle", "db": -10}
+]

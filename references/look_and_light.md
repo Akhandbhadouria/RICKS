@@ -71,3 +71,17 @@ Measure **one frame of every place** and the lead's face in one of them; one lin
 - Repeated pieces with variation: ±5 % value, ±3° hue, rotation and scale from a fixed seed.
 - Closed set: no cut wall and no sky inside an interior along the whole camera path.
 - External `.glb` models are optional; the scene must still build without them.
+
+## Painted vegetation and sky (kit/anime3d.ts)
+`Vegetation` stands anime-scenes trees (`tree(species, seed, at, height)`), bushes (`bush`) and cumulus (`cloud`) in the 3D
+world as cards that turn to the camera about their vertical axis and sway from the base; `update(F, camera, { tint })`
+every frame (tint them blue at night). Cards cast no shadow (it would swing as the camera moves): a fixed soft painted
+shadow lies under each. Keep cards ≥ 8 m from the camera path. Few textures, many cards (cache by species + seed). No
+outlines on vegetation. Ground: `grassTexture()` tiled ~9 m; poles: `utilityPole` + `wires`.
+
+## The default world (benchmark, kit/land.ts + kit/film/lights.ts)
+`buildLand({ bounds, height, shore, roads, hills, poles, trees, bushes, clouds })` gives the benchmark's land from numbers:
+painted grass ~9 m tiles, a cliff body with stone texture, shore rocks half in the sea, sandy roads, soft green hills,
+poles every ~21 m with sagging wires, painted trees (heights 8-13 m) and bushes near the sets, a tree belt in front of the
+hills, cumulus 200-300 m up and 500-1400 m out. Tint goes blue at night by itself. Light: `afternoon` by default, `night`
+blended with `nightAt(F)` over ~3 s, `dawn` for endings. Fog, shadow reach and near plane follow camera height in `Short.tsx`.

@@ -2,6 +2,9 @@
 
 Purpose: the techniques that make a flat 2D card character sit inside a lit 3D world, with numbers; they apply to the character code in `kit/character/`. Sizes in D = head width (see `character_sheet.md`).
 
+> These techniques are for the flat CARD characters (the Alcatraz short). The default characters are the 3D toons in `kit/character/toon` (see `character_sheet.md`, last section).
+
+
 ## 1. Face and head: shading that follows the light
 | Technique | Number | Rule |
 |---|---|---|

@@ -2,6 +2,10 @@
 
 Purpose: the measured lens, framing, camera-move and transition numbers of the target style. px/f at 1080 px width; f = frame at 30 fps.
 
+> **Default for every short: the benchmark's one continuous camera** (last section, `kit/film/direct.ts`, `shorts/alcatraz/`).
+> Sections 1-3 and 5 (lens, movement, hook, loop) still hold. Section 4 (cuts and transitions) is only for a short where the
+> user asks for cuts.
+
 ## 1. Lens and framing
 - **Rectilinear wide angle, camera close.** Vertical field of view base **87.7°**; fisheye 100-113° (1-3 shots, camera at 0.6-1.0 m, straight lines must not bend); tight 74°. Never below 70° unless chosen on purpose. In three.js the camera `fov` is already vertical: write it as is.
 - **Everything sharp:** no depth of field, no motion blur (`look_and_light.md` §3).
@@ -52,10 +56,34 @@ Build each place at its own world offset (e.g. 200 m apart), so a change of plac
 The last shot ends with the same subject, centre, size and camera speed as f0. Check it with a strip of the last 12 f + the first 6 (one ~800 px sheet) and the mean per-pixel difference between the last frame and f0.
 
 ## 6. Camera rules in code
-- `fov` between 74 and 113 (base 87.7).
+- `fov` between 74 and 113 (base 87.7) in the measured cut style. **The benchmark (continuous camera) uses 44-62**: the wide
+  lens distorts a flying camera's edges; keep 44-62 unless the user asks for the wide look.
 - Camera at chest height: `y = ground + 0.6..0.75 × height`. Eye height only for POV shots.
 - The look target is interpolated as a direction when the subject changes and as a point while it holds.
 - The camera never inside a mesh nor less than 8 cm above the ground; nothing shiny (garlands, branches) within 2 m of the lens: it makes huge blotches at the edge.
 
 ## 7. Check (once, on the plan, before rendering)
-Count on the plan: % of still time (≤ 10 %), pushes per minute (25-45), transitions per minute (10-18), scales per beat (3), another scale before f40.
+Count on the plan: % of still time (≤ 10 %), pushes per minute (25-45), transitions per minute (10-18; 0 for the continuous camera, where each key is a new scale), scales per beat (3), another scale before f40.
+
+## One continuous camera (kit/camera_path.ts) — the default since the Alcatraz short
+- Keys `{ f, pos, target, fov }`; `f` is the frame of the word that names the subject. Position: monotone cubic
+  (Fritsch-Carlson) — flows through keys on a straight run, eases where it turns back, never overshoots (an overshoot swung
+  the camera off its subject and through walls). Aim: yaw/pitch with zero tangent at keys, so the frame settles exactly on
+  the subject at its word. Splining the look-at POINT made the view whip 90°/f when that point passed near the camera.
+- The 9:16 frame is only ~29° wide at fov 50: a subject 15° off the aim is out of frame. Compute targets from the same
+  functions as the acting (`swimAt` in the Alcatraz layout) and add a key every ~25 f while following a moving subject.
+- Openings: give the camera ≥ 1 m clearance from pillars, lintels and wall tops at the frame it crosses them (print the
+  crossing frames and heights); add a key above an obstacle rather than trusting the curve.
+- Light, fog, shadow range and near plane follow the camera's height continuously; time of day blends over ~3 s instead of cutting.
+
+### Writing the keys for a new script (how the benchmark was directed)
+1. List what each sentence NAMES (a person, an object, a place, an action). Each gets one key at `wordOf(s, "word")`.
+2. Pick the shot from `shot.*` by what the word does: a feeling → `closeUp`; an action with hands → `medium`/`overShoulder`;
+   "this is the…" → `wide`; going into or out of a small room → `crane`; changing place → `aerial` between the two places;
+   something tall or heroic → `lowAngle`. Keep `yaw` on the same side for consecutive keys of one place (no accidental orbit).
+3. Moving subject → `follow(f0, f1, sameFunctionAsTheActing, offset)`; never a key on where you think it will be.
+4. `npx tsx shorts/<name>/checks.ts` after every change: speed and framing lines name the key segment to fix
+   (add a halfway key, raise a key over an obstacle, move a key later, or declare a real flight as a sweep).
+5. Stills at every key and halfway between; the faults stills catch that numbers don't: the back of a head filling the frame
+   in a small set (go high, in a corner), a wall/sign skimming the lens, a subject at the frame edge, a flat empty sky.
+Benchmark numbers: 0 cuts · median 37.6 px/f · fov 44-62 · roll ≤ 0.5° · ≤ 2 m/f (+0.03/m of height) · ≤ 7 °/f · framing gaps < 45 f.

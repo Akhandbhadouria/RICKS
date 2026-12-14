@@ -62,3 +62,11 @@ Purpose: the numbers for the voice, the word clock, the mix, the word-by-word su
   Look at every `flaw_XX.jpg` sheet; fix real faults, mark intended pops as `planned` in the meta file.
 - Deliver `name_<lang>_1080.mp4` (1080x1920, 30 fps) per language, plus a note with title, description, 3-5 hashtags and a pinned comment with a dividing question in each language; credits for music and effects if any.
 - No call to action. **Never publish or upload anything**: the user uploads.
+
+## earshot sound effects (audio/sfx_earshot.py)
+1. Write the cue sheet in the short's code (`shorts/alcatraz/sfx.ts`): every `f` from the same constants as the animation
+   (`wordOf`, the set's ramps, `stepWalk` timing, camera keys). Export: `npx tsx scripts/export_cues.ts <x>`.
+2. `.venv312/bin/python -I audio/sfx_earshot.py --cues shorts/<x>/sfx_cues.json --voice <voice.wav> --out out/<x>_mix.wav`
+   (earshot installed editable in that venv; takes are cached by request in `sfx_cache/`).
+3. It must print PASS for loudness/peak, no gap > 4 s, a hit on frame 0. Put the mix in `public/` and play it in the composition.
+Levels against the voice: hits −7..−12, actions −13..−17, steps −17..−20, whooshes −18..−22, beds −24..−30.
