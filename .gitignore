@@ -28,3 +28,15 @@ docs/char_refs/*.webp
 docs/char_refs/*.png
 docs/char_refs/*.jpg
 teardowns/*/img/
+
+# the packaged skill (scripts/package.sh)
+dist/
+
+# heavy, regenerable or private (the same policy as scripts/package.sh)
+shorts/*/sfx_cache/
+shorts/*/take_*.wav
+shorts/*/youtube_uploaded.json
+public/*
+!public/vox/
+experiments/
+/models/

@@ -1,0 +1,223 @@
+[
+ {
+  "f": 0,
+  "sound": "shine/air",
+  "db": -13,
+  "dur": 2.2,
+  "events": 6,
+  "note": "frame 0: the pump, one breath per stroke (acting sin(F*0.55))"
+ },
+ {
+  "f": 0,
+  "sound": "wind/trees",
+  "dur": 67.43333333333334,
+  "db": -28,
+  "fade_in": 0.3,
+  "fade_out": 2,
+  "note": "land ambience"
+ },
+ {
+  "f": 89,
+  "sound": "pop/soft",
+  "db": -11,
+  "note": "the whole park pops up"
+ },
+ {
+  "f": 97,
+  "sound": "whoosh/soft",
+  "dur": 0.9,
+  "db": -20,
+  "note": "camera move"
+ },
+ {
+  "f": 200,
+  "sound": "pass/jet",
+  "rate": 0.75,
+  "dur": 4,
+  "db": -18,
+  "fade_in": 1,
+  "fade_out": 1
+ },
+ {
+  "f": 315,
+  "sound": "tractor/idle",
+  "dur": 3.7333333333333334,
+  "db": -15,
+  "fade_out": 0.6
+ },
+ {
+  "f": 431,
+  "sound": "night/crickets",
+  "dur": 18,
+  "db": -26,
+  "fade_in": 1,
+  "fade_out": 1
+ },
+ {
+  "f": 458,
+  "sound": "step/grass",
+  "events": 3,
+  "dur": 1.2,
+  "db": -19,
+  "note": "the observer shifts on the far bank"
+ },
+ {
+  "f": 543,
+  "sound": "slam/door",
+  "db": -13,
+  "note": "the truck door"
+ },
+ {
+  "f": 564,
+  "sound": "metal/drop",
+  "db": -16,
+  "rate": 1.2,
+  "note": "the horns clank into place"
+ },
+ {
+  "f": 580,
+  "sound": "crackle/vinyl",
+  "dur": 7.066666666666666,
+  "db": -24,
+  "fade_out": 1,
+  "note": "the record"
+ },
+ {
+  "f": 584,
+  "sound": "tractor/idle",
+  "rate": 0.8,
+  "dur": 7.066666666666666,
+  "db": -17,
+  "fade_out": 1,
+  "note": "the recordings from the speakers: engines"
+ },
+ {
+  "f": 735,
+  "sound": "whoosh/soft",
+  "dur": 1.59,
+  "db": -19,
+  "note": "the sound carries"
+ },
+ {
+  "f": 828,
+  "sound": "blip/soft",
+  "events": 4,
+  "dur": 1.2,
+  "db": -18,
+  "note": "radio blips"
+ },
+ {
+  "f": 905,
+  "sound": "countdown/beep",
+  "dur": 3,
+  "events": 9,
+  "db": -19
+ },
+ {
+  "f": 971,
+  "sound": "cafe/busy",
+  "dur": 6.433333333333334,
+  "db": -24,
+  "fade_in": 0.6,
+  "fade_out": 0.8
+ },
+ {
+  "f": 1023,
+  "sound": "cup/set",
+  "db": -15,
+  "note": "a cup set down at the café"
+ },
+ {
+  "f": 1118,
+  "sound": "glass/clink",
+  "db": -17
+ },
+ {
+  "f": 1160,
+  "sound": "whoosh/soft",
+  "dur": 1.14,
+  "db": -19,
+  "note": "camera move"
+ },
+ {
+  "f": 1225,
+  "sound": "pass/jet",
+  "rate": 0.75,
+  "dur": 6.566666666666666,
+  "db": -17,
+  "fade_in": 1,
+  "fade_out": 1
+ },
+ {
+  "f": 1238,
+  "sound": "whoosh/soft",
+  "dur": 0.8400000000000001,
+  "db": -19,
+  "note": "camera move"
+ },
+ {
+  "f": 1305,
+  "sound": "pop/pluck",
+  "db": -20,
+  "note": "a light accent on \"hide\""
+ },
+ {
+  "f": 1369,
+  "sound": "camera/shutter",
+  "db": -12,
+  "note": "the photo flash"
+ },
+ {
+  "f": 1431,
+  "sound": "tractor/idle",
+  "rate": 0.85,
+  "dur": 2.6,
+  "db": -17
+ },
+ {
+  "f": 1525,
+  "sound": "step/lawn",
+  "events": 2,
+  "dur": 0.8,
+  "db": -18,
+  "note": "the general steps forward"
+ },
+ {
+  "f": 1552,
+  "sound": "slam/door",
+  "db": -15,
+  "note": "the painted jeep"
+ },
+ {
+  "f": 1589,
+  "sound": "bell/bike",
+  "db": -14,
+  "note": "the farmers' bells"
+ },
+ {
+  "f": 1633,
+  "sound": "boom/deep",
+  "db": -13,
+  "note": "the lift"
+ },
+ {
+  "f": 1759,
+  "sound": "sting/reveal",
+  "db": -14
+ },
+ {
+  "f": 1849,
+  "sound": "tractor/idle",
+  "rate": 0.7,
+  "dur": 5.8,
+  "db": -18,
+  "fade_in": 1
+ },
+ {
+  "f": 1909,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -19,
+  "note": "the flight east"
+ }
+]

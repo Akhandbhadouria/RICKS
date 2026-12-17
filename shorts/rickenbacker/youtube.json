@@ -1,0 +1,37 @@
+{
+  "channel": "@plottwist2407",
+  "file": "out/rickenbacker/rickenbacker_en.mp4",
+  "title": "The Seagull That Kept 8 Men Alive at Sea",
+  "description": "Eddie Rickenbacker lost at sea: 24 days adrift in the Pacific after his B-17 ditched in October 1942. Eight men, three rubber rafts, four oranges and one seagull. The true WW2 survival story, animated.\n\n#history #ww2 #survival",
+  "tags": [
+    "eddie rickenbacker",
+    "eddie rickenbacker lost at sea",
+    "rickenbacker 24 days at sea",
+    "lost at sea true story",
+    "ww2 survival story",
+    "b-17 ditching 1942",
+    "seven came through",
+    "johnny bartek",
+    "seagull survival story",
+    "pacific ocean survival",
+    "true survival story",
+    "ww2 history",
+    "animated history",
+    "ace of aces"
+  ],
+  "queries": [
+    "eddie rickenbacker",
+    "eddie rickenbacker lost at sea",
+    "ww2 survival story"
+  ],
+  "categoryId": "24",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "license": "youtube",
+  "embeddable": true,
+  "metadata_style": "seo: title + short keyword description + tags (long-form 16:9, 2026-12-17)"
+}

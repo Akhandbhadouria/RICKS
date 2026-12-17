@@ -1,0 +1,289 @@
+[
+ {
+  "f": 0,
+  "sound": "waves/sand",
+  "dur": 66.86666666666666,
+  "db": -26,
+  "fade_in": 0.1,
+  "fade_out": 2,
+  "note": "the surf, all film (frame 0 lands on it)"
+ },
+ {
+  "f": 0,
+  "sound": "pop/soft",
+  "db": -16,
+  "note": "frame 0"
+ },
+ {
+  "f": 77,
+  "sound": "pop/pluck",
+  "db": -14,
+  "note": "she pops in with her selfie stick"
+ },
+ {
+  "f": 137,
+  "sound": "splash/small",
+  "db": -18,
+  "note": "the drone in the waterfall (memory)"
+ },
+ {
+  "f": 236,
+  "sound": "camera/shutter",
+  "db": -16
+ },
+ {
+  "f": 325,
+  "sound": "shine/sweep",
+  "db": -20
+ },
+ {
+  "f": 381,
+  "sound": "whoosh/soft",
+  "dur": 1.3800000000000001,
+  "db": -20,
+  "note": "camera move"
+ },
+ {
+  "f": 407,
+  "sound": "thump/soft",
+  "events": 6,
+  "dur": 2.2,
+  "db": -14,
+  "note": "patting sand walls"
+ },
+ {
+  "f": 490,
+  "sound": "sting/soft",
+  "db": -18
+ },
+ {
+  "f": 534,
+  "sound": "break/rock",
+  "rate": 0.8,
+  "db": -12,
+  "note": "the wall bursts"
+ },
+ {
+  "f": 560,
+  "sound": "thump/soft",
+  "db": -14
+ },
+ {
+  "f": 616,
+  "sound": "thump/soft",
+  "events": 3,
+  "dur": 1.4,
+  "db": -15
+ },
+ {
+  "f": 669,
+  "sound": "water/pour",
+  "dur": 1.6,
+  "db": -14
+ },
+ {
+  "f": 709,
+  "sound": "whoosh/soft",
+  "dur": 0.9,
+  "db": -15,
+  "note": "the pole vault"
+ },
+ {
+  "f": 745,
+  "sound": "whoosh/soft",
+  "dur": 1.35,
+  "db": -19,
+  "note": "flight to the dune"
+ },
+ {
+  "f": 756,
+  "sound": "thump/soft",
+  "db": -12,
+  "note": "she lands"
+ },
+ {
+  "f": 794,
+  "sound": "thump/soft",
+  "events": 4,
+  "dur": 1.6,
+  "db": -15
+ },
+ {
+  "f": 885,
+  "sound": "match/strike",
+  "db": -18,
+  "note": "the lantern"
+ },
+ {
+  "f": 906,
+  "sound": "thump/soft",
+  "db": -15
+ },
+ {
+  "f": 957,
+  "sound": "break/rock",
+  "rate": 0.7,
+  "db": -10,
+  "note": "the roof caves in"
+ },
+ {
+  "f": 1002,
+  "sound": "camera/shutter",
+  "db": -17
+ },
+ {
+  "f": 1075,
+  "sound": "sting/soft",
+  "db": -19
+ },
+ {
+  "f": 1090,
+  "sound": "whoosh/soft",
+  "dur": 1.08,
+  "db": -19,
+  "note": "flight to the waterline"
+ },
+ {
+  "f": 1126,
+  "sound": "hit/wood",
+  "events": 3,
+  "dur": 1,
+  "db": -14,
+  "note": "logs knock together"
+ },
+ {
+  "f": 1181,
+  "sound": "splash/small",
+  "events": 4,
+  "dur": 2.4,
+  "db": -17,
+  "note": "paddle strokes"
+ },
+ {
+  "f": 1210,
+  "sound": "splash/plunge",
+  "db": -16
+ },
+ {
+  "f": 1291,
+  "sound": "cork/pop",
+  "db": -13,
+  "note": "the inflatable"
+ },
+ {
+  "f": 1326,
+  "sound": "camera/shutter",
+  "db": -18
+ },
+ {
+  "f": 1363,
+  "sound": "shine/glint",
+  "db": -18
+ },
+ {
+  "f": 1401,
+  "sound": "whoosh/soft",
+  "dur": 0.6,
+  "db": -19,
+  "note": "up over the beach"
+ },
+ {
+  "f": 1444,
+  "sound": "waves/rocks",
+  "dur": 2.6,
+  "db": -18,
+  "fade_in": 0.4,
+  "fade_out": 0.8
+ },
+ {
+  "f": 1498,
+  "sound": "shine/glint",
+  "db": -18,
+  "note": "the spot it can't reach"
+ },
+ {
+  "f": 1538,
+  "sound": "splash/small",
+  "events": 3,
+  "dur": 1.6,
+  "db": -17,
+  "note": "paddle strokes to the tower"
+ },
+ {
+  "f": 1592,
+  "sound": "thump/soft",
+  "db": -15,
+  "note": "the raft grounds"
+ },
+ {
+  "f": 1618,
+  "sound": "door/creak",
+  "rate": 1.2,
+  "db": -17,
+  "note": "the ladder swings up"
+ },
+ {
+  "f": 1643,
+  "sound": "hit/wood",
+  "db": -14
+ },
+ {
+  "f": 1676,
+  "sound": "waves/sand",
+  "dur": 3.5,
+  "db": -16,
+  "fade_in": 0.5,
+  "fade_out": 1
+ },
+ {
+  "f": 1773,
+  "sound": "splash/big",
+  "db": -14
+ },
+ {
+  "f": 1773,
+  "sound": "whoosh/soft",
+  "dur": 1.14,
+  "db": -19,
+  "note": "to the shore"
+ },
+ {
+  "f": 1816,
+  "sound": "chirp/robin",
+  "rate": 0.6,
+  "dur": 1.2,
+  "db": -16
+ },
+ {
+  "f": 1855,
+  "sound": "pop/pluck",
+  "db": -12,
+  "note": "the phone snatched"
+ },
+ {
+  "f": 1867,
+  "sound": "chirp/robin",
+  "rate": 0.65,
+  "dur": 1.2,
+  "db": -15
+ },
+ {
+  "f": 1915,
+  "sound": "whoosh/soft",
+  "dur": 0.81,
+  "db": -20,
+  "note": "to the tower"
+ },
+ {
+  "f": 1946,
+  "sound": "whoosh/soft",
+  "dur": 0.96,
+  "db": -21,
+  "note": "the aerial pull-back"
+ },
+ {
+  "f": 1964,
+  "sound": "sting/reveal",
+  "db": -16
+ }
+]

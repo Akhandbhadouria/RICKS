@@ -1,0 +1,687 @@
+[
+ {
+  "f": 0,
+  "sound": "step/mud",
+  "db": -10,
+  "note": "frame 0 lands with a sound: a boot in the mud"
+ },
+ {
+  "f": 0,
+  "sound": "city/distant",
+  "dur": 37.333333333333336,
+  "db": -29,
+  "fade_in": 0.3,
+  "fade_out": 2,
+  "note": "1850s town bed"
+ },
+ {
+  "f": 0,
+  "sound": "wind/trees",
+  "dur": 67.03333333333333,
+  "db": -30,
+  "fade_in": 0.3,
+  "fade_out": 2,
+  "note": "air"
+ },
+ {
+  "f": 4,
+  "sound": "door/creak",
+  "db": -22,
+  "rate": 0.7,
+  "pan": -0.3,
+  "note": "wagon wheels creak"
+ },
+ {
+  "f": 10,
+  "sound": "step/mud",
+  "seed": 0,
+  "db": -21,
+  "note": "the carter's boots"
+ },
+ {
+  "f": 31,
+  "sound": "step/mud",
+  "seed": 1,
+  "db": -21,
+  "note": "the carter's boots"
+ },
+ {
+  "f": 52,
+  "sound": "step/mud",
+  "seed": 2,
+  "db": -21,
+  "note": "the carter's boots"
+ },
+ {
+  "f": 74,
+  "sound": "step/mud",
+  "seed": 3,
+  "db": -21,
+  "note": "the carter's boots"
+ },
+ {
+  "f": 102,
+  "sound": "hit/wood",
+  "seed": 0,
+  "db": -14,
+  "note": "planks slap down"
+ },
+ {
+  "f": 106,
+  "sound": "hit/wood",
+  "seed": 1,
+  "db": -15,
+  "note": "planks slap down"
+ },
+ {
+  "f": 110,
+  "sound": "hit/wood",
+  "seed": 2,
+  "db": -16,
+  "note": "planks slap down"
+ },
+ {
+  "f": 114,
+  "sound": "hit/wood",
+  "seed": 3,
+  "db": -17,
+  "note": "planks slap down"
+ },
+ {
+  "f": 118,
+  "sound": "hit/wood",
+  "seed": 4,
+  "db": -18,
+  "note": "planks slap down"
+ },
+ {
+  "f": 144,
+  "sound": "downlifter/sub_sink",
+  "db": -17,
+  "note": "the planks sink"
+ },
+ {
+  "f": 187,
+  "sound": "splash/big",
+  "db": -10,
+  "note": "sewage squirts up through the cracks"
+ },
+ {
+  "f": 191,
+  "sound": "splash/small",
+  "db": -15,
+  "pan": 0.2
+ },
+ {
+  "f": 222,
+  "sound": "whoosh/soft",
+  "dur": 1.71,
+  "db": -19,
+  "note": "rise to the aerial over the lake"
+ },
+ {
+  "f": 240,
+  "sound": "waves/rocks",
+  "dur": 3,
+  "db": -24,
+  "fade_in": 0.5,
+  "fade_out": 1,
+  "note": "the lake"
+ },
+ {
+  "f": 247,
+  "sound": "thump/soft",
+  "db": -14,
+  "note": "wagon sticks"
+ },
+ {
+  "f": 325,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -20,
+  "note": "camera move"
+ },
+ {
+  "f": 360,
+  "sound": "tock/wood",
+  "seed": 0,
+  "db": -16,
+  "note": "bricks laid"
+ },
+ {
+  "f": 366,
+  "sound": "tock/wood",
+  "seed": 1,
+  "db": -16,
+  "note": "bricks laid"
+ },
+ {
+  "f": 372,
+  "sound": "tock/wood",
+  "seed": 2,
+  "db": -16,
+  "note": "bricks laid"
+ },
+ {
+  "f": 378,
+  "sound": "tock/wood",
+  "seed": 3,
+  "db": -16,
+  "note": "bricks laid"
+ },
+ {
+  "f": 428,
+  "sound": "land/dirt",
+  "seed": 0,
+  "db": -15,
+  "note": "dirt shovelled over the sewer"
+ },
+ {
+  "f": 437,
+  "sound": "land/dirt",
+  "seed": 1,
+  "db": -16,
+  "note": "dirt shovelled over the sewer"
+ },
+ {
+  "f": 446,
+  "sound": "land/dirt",
+  "seed": 2,
+  "db": -15,
+  "note": "dirt shovelled over the sewer"
+ },
+ {
+  "f": 455,
+  "sound": "land/dirt",
+  "seed": 3,
+  "db": -16,
+  "note": "dirt shovelled over the sewer"
+ },
+ {
+  "f": 461,
+  "sound": "step/wood",
+  "seed": 0,
+  "db": -18,
+  "note": "the lady down the ladder rungs"
+ },
+ {
+  "f": 464,
+  "sound": "land/dirt",
+  "seed": 4,
+  "db": -15,
+  "note": "dirt shovelled over the sewer"
+ },
+ {
+  "f": 472,
+  "sound": "step/wood",
+  "seed": 1,
+  "db": -18,
+  "note": "the lady down the ladder rungs"
+ },
+ {
+  "f": 473,
+  "sound": "land/dirt",
+  "seed": 5,
+  "db": -16,
+  "note": "dirt shovelled over the sewer"
+ },
+ {
+  "f": 483,
+  "sound": "step/wood",
+  "seed": 2,
+  "db": -18,
+  "note": "the lady down the ladder rungs"
+ },
+ {
+  "f": 489,
+  "sound": "stream/river",
+  "dur": 1.6,
+  "db": -21,
+  "fade_out": 0.6,
+  "note": "the street drains"
+ },
+ {
+  "f": 494,
+  "sound": "step/wood",
+  "seed": 3,
+  "db": -18,
+  "note": "the lady down the ladder rungs"
+ },
+ {
+  "f": 608,
+  "sound": "slapstick/crack",
+  "db": -18,
+  "note": "the rival's cane-tap of a laugh (no voice)"
+ },
+ {
+  "f": 680,
+  "sound": "impact/swell",
+  "db": -12,
+  "note": "the decision"
+ },
+ {
+  "f": 745,
+  "sound": "land/dirt",
+  "seed": 10,
+  "db": -17,
+  "note": "the crews dig under the walls"
+ },
+ {
+  "f": 757,
+  "sound": "land/dirt",
+  "seed": 11,
+  "db": -17,
+  "note": "the crews dig under the walls"
+ },
+ {
+  "f": 769,
+  "sound": "land/dirt",
+  "seed": 12,
+  "db": -17,
+  "note": "the crews dig under the walls"
+ },
+ {
+  "f": 781,
+  "sound": "land/dirt",
+  "seed": 13,
+  "db": -17,
+  "note": "the crews dig under the walls"
+ },
+ {
+  "f": 805,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -19,
+  "note": "drop into the trench"
+ },
+ {
+  "f": 823,
+  "sound": "metal/drop",
+  "seed": 0,
+  "db": -14,
+  "note": "screws slid in"
+ },
+ {
+  "f": 828,
+  "sound": "metal/drop",
+  "seed": 1,
+  "db": -15,
+  "note": "screws slid in"
+ },
+ {
+  "f": 833,
+  "sound": "metal/drop",
+  "seed": 2,
+  "db": -16,
+  "note": "screws slid in"
+ },
+ {
+  "f": 838,
+  "sound": "metal/drop",
+  "seed": 3,
+  "db": -17,
+  "note": "screws slid in"
+ },
+ {
+  "f": 843,
+  "sound": "metal/drop",
+  "seed": 4,
+  "db": -18,
+  "note": "screws slid in"
+ },
+ {
+  "f": 848,
+  "sound": "metal/drop",
+  "seed": 5,
+  "db": -19,
+  "note": "screws slid in"
+ },
+ {
+  "f": 920,
+  "sound": "chain/rattle",
+  "db": -19,
+  "note": "lever bars"
+ },
+ {
+  "f": 958,
+  "sound": "ratchet/wrench",
+  "db": -17,
+  "dur": 1.4,
+  "note": "one man strains"
+ },
+ {
+  "f": 1006,
+  "sound": "whoosh/soft",
+  "dur": 2.04,
+  "db": -19,
+  "note": "camera move"
+ },
+ {
+  "f": 1037,
+  "sound": "whoosh/soft",
+  "dur": 0.75,
+  "db": -20,
+  "note": "down to the macro"
+ },
+ {
+  "f": 1076,
+  "sound": "pop/soft",
+  "db": -14,
+  "note": "the ramp graphic appears"
+ },
+ {
+  "f": 1084,
+  "sound": "rise/air",
+  "db": -17,
+  "note": "the ramp winds round the pole"
+ },
+ {
+  "f": 1148,
+  "sound": "ratchet/wrench",
+  "dur": 1.6,
+  "db": -18,
+  "note": "the long way around"
+ },
+ {
+  "f": 1216,
+  "sound": "tick/metal",
+  "db": -15,
+  "note": "up a hair"
+ },
+ {
+  "f": 1242,
+  "sound": "sting/reveal",
+  "db": -13,
+  "note": "mechanical advantage"
+ },
+ {
+  "f": 1342,
+  "sound": "whistle/referee",
+  "db": -11,
+  "seed": 0,
+  "note": "the whistle"
+ },
+ {
+  "f": 1346,
+  "sound": "rumble/quake",
+  "dur": 9.933333333333334,
+  "db": -26,
+  "fade_in": 0.5,
+  "fade_out": 1,
+  "note": "the building creaks up"
+ },
+ {
+  "f": 1348,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 0,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1366,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 1,
+  "note": "the whistle"
+ },
+ {
+  "f": 1372,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 1,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1390,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 2,
+  "note": "the whistle"
+ },
+ {
+  "f": 1396,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 2,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1414,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 3,
+  "note": "the whistle"
+ },
+ {
+  "f": 1417,
+  "sound": "door/creak",
+  "db": -15,
+  "rate": 0.6,
+  "note": "the late corner strains"
+ },
+ {
+  "f": 1420,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 3,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1438,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 4,
+  "note": "the whistle"
+ },
+ {
+  "f": 1444,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 4,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1462,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 5,
+  "note": "the whistle"
+ },
+ {
+  "f": 1468,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 5,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1482,
+  "sound": "break/rock",
+  "db": -10,
+  "note": "the walls crack"
+ },
+ {
+  "f": 1486,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 6,
+  "note": "the whistle"
+ },
+ {
+  "f": 1492,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 6,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1510,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 7,
+  "note": "the whistle"
+ },
+ {
+  "f": 1516,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 7,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1534,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 8,
+  "note": "the whistle"
+ },
+ {
+  "f": 1540,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 8,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1558,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 9,
+  "note": "the whistle"
+ },
+ {
+  "f": 1564,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 9,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1576,
+  "sound": "cup/set",
+  "db": -14,
+  "note": "coffee upstairs"
+ },
+ {
+  "f": 1582,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 10,
+  "note": "the whistle"
+ },
+ {
+  "f": 1588,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 10,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1606,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 11,
+  "note": "the whistle"
+ },
+ {
+  "f": 1612,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 11,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1612,
+  "sound": "cutlery/plate",
+  "db": -20
+ },
+ {
+  "f": 1630,
+  "sound": "whistle/referee",
+  "db": -17,
+  "seed": 12,
+  "note": "the whistle"
+ },
+ {
+  "f": 1636,
+  "sound": "ratchet/wrench",
+  "dur": 0.5,
+  "db": -18,
+  "seed": 12,
+  "note": "every lever turns together"
+ },
+ {
+  "f": 1642,
+  "sound": "land/heavy",
+  "seed": 0,
+  "db": -14,
+  "note": "stone foundation set"
+ },
+ {
+  "f": 1649,
+  "sound": "land/heavy",
+  "seed": 1,
+  "db": -14,
+  "note": "stone foundation set"
+ },
+ {
+  "f": 1656,
+  "sound": "land/heavy",
+  "seed": 2,
+  "db": -14,
+  "note": "stone foundation set"
+ },
+ {
+  "f": 1763,
+  "sound": "success/rise",
+  "db": -15,
+  "note": "the real Tremont House"
+ },
+ {
+  "f": 1803,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -19,
+  "note": "out to the river"
+ },
+ {
+  "f": 1823,
+  "sound": "stream/river",
+  "dur": 6.266666666666667,
+  "db": -22,
+  "fade_in": 0.5,
+  "fade_out": 1.5,
+  "note": "the river"
+ },
+ {
+  "f": 1936,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -21,
+  "note": "the aerial pull-back"
+ },
+ {
+  "f": 1985,
+  "sound": "whoosh/deep",
+  "db": -15,
+  "note": "the river turns"
+ },
+ {
+  "f": 1991,
+  "sound": "slam/title",
+  "db": -12,
+  "note": "the punchline"
+ }
+]

@@ -26,7 +26,25 @@ export function makeProp(kind: string): THREE.Group {
       add(new THREE.CylinderGeometry(0.012, 0.02, 0.34, 8), steel, [0, 0.02, 0.35], [Math.PI / 2, 0, 0]); break;
     case "plans": add(new THREE.CylinderGeometry(0.035, 0.035, 0.42, 12), worldMat("#e9ecf2"), [0, 0, 0.12], [0, 0, Math.PI / 2]);
       add(new THREE.CylinderGeometry(0.037, 0.037, 0.03, 12), worldMat("#3b5f8a"), [0, 0, 0.12], [0, 0, Math.PI / 2]); break;
+    case "binoculars": for (const sx of [-1, 1]) { add(new THREE.CylinderGeometry(0.03, 0.035, 0.13, 12), dark, [sx * 0.04, 0, 0.06], [Math.PI / 2, 0, 0]); add(new THREE.CylinderGeometry(0.032, 0.032, 0.012, 12), steel, [sx * 0.04, 0, 0.128], [Math.PI / 2, 0, 0]); } add(new THREE.BoxGeometry(0.05, 0.03, 0.04), dark, [0, 0, 0.05]); break;
     case "camera": add(new THREE.BoxGeometry(0.14, 0.09, 0.05), dark, [0, 0, 0.03]); add(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 12), dark, [0, 0, 0.07], [Math.PI / 2, 0, 0]); break;
+    // added for rickenbacker (2026-12-16): survival-at-sea props
+    case "orange": add(new THREE.SphereGeometry(0.045, 16, 12), worldMat("#f07a12"), [0, 0.04, 0.03]); add(new THREE.CylinderGeometry(0.005, 0.005, 0.012, 6), worldMat("#5d7a2a"), [0, 0.088, 0.03]); break;
+    case "slice": add(new THREE.SphereGeometry(0.045, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), worldMat("#f6a43a"), [0, 0.01, 0.03], [Math.PI / 2, 0, 0]).scale.set(1, 1, 0.25); break;
+    case "flaregun": add(new THREE.CylinderGeometry(0.026, 0.026, 0.2, 14), dark, [0, 0.06, 0.1], [Math.PI / 2, 0, 0]); add(new THREE.BoxGeometry(0.035, 0.11, 0.045), wood, [0, 0, 0.01], [-0.35, 0, 0]); break;
+    case "fish": add(new THREE.SphereGeometry(0.06, 14, 10), new THREE.MeshStandardMaterial({ color: "#7fa6b8", roughness: 0.3, metalness: 0.5 }), [0, -0.12, 0.03]).scale.set(0.55, 2.2, 0.35);
+      add(new THREE.ConeGeometry(0.05, 0.07, 3), worldMat("#5d8496"), [0, -0.27, 0.03], [Math.PI, 0, 0]).scale.set(1, 1, 0.3); break;
+    case "gull": { const white = worldMat("#f6f4ee"), grey = worldMat("#a9b0b8"); add(new THREE.SphereGeometry(0.07, 14, 10), white, [0, 0.03, 0.03]).scale.set(1, 0.85, 1.6);
+      add(new THREE.SphereGeometry(0.045, 12, 8), white, [0, 0.1, 0.12]); add(new THREE.ConeGeometry(0.012, 0.05, 6), worldMat("#e8b33a"), [0, 0.095, 0.18], [Math.PI / 2, 0, 0]);
+      for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.16, 0.012, 0.09), grey, [sx * 0.1, 0.05, 0.0], [0, 0, sx * -0.5]); break; }
+    case "shirt": add(new THREE.BoxGeometry(0.42, 0.34, 0.012), worldMat("#7d8a4e"), [0, -0.12, 0.03]); break;
+    case "medkit": add(new THREE.BoxGeometry(0.22, 0.14, 0.1), worldMat("#e9e4d6"), [0, 0.07, 0.03]); add(new THREE.BoxGeometry(0.1, 0.03, 0.102), worldMat("#c22a2a"), [0, 0.07, 0.03]); add(new THREE.BoxGeometry(0.03, 0.1, 0.102), worldMat("#c22a2a"), [0, 0.07, 0.03]); break;
+    case "envelope": add(new THREE.BoxGeometry(0.22, 0.12, 0.01), worldMat("#efe6cf"), [0, 0.04, 0.03]); add(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 12), worldMat("#a8282a"), [0, 0.04, 0.04], [Math.PI / 2, 0, 0]); break;
+    case "octant": { const brass = new THREE.MeshStandardMaterial({ color: "#c9a13e", metalness: 0.85, roughness: 0.3 }); add(new THREE.TorusGeometry(0.13, 0.008, 6, 20, Math.PI / 4), brass, [0, -0.05, 0.03], [0, 0, Math.PI * 0.375]);
+      add(new THREE.BoxGeometry(0.012, 0.14, 0.008), brass, [-0.03, 0.02, 0.03], [0, 0, 0.4]); add(new THREE.BoxGeometry(0.012, 0.14, 0.008), brass, [0.03, 0.02, 0.03], [0, 0, -0.4]);
+      add(new THREE.CylinderGeometry(0.014, 0.014, 0.09, 10), dark, [0, 0.09, 0.03], [0, 0, Math.PI / 2]); add(new THREE.BoxGeometry(0.03, 0.03, 0.006), new THREE.MeshStandardMaterial({ color: "#bfe0ff", metalness: 0.6, roughness: 0.1 }), [0, 0.04, 0.035]); break; }
+    case "handset": add(new THREE.BoxGeometry(0.04, 0.2, 0.04), worldMat("#1e1e22"), [0, 0.02, 0.03]); add(new THREE.SphereGeometry(0.035, 10, 8), worldMat("#1e1e22"), [0, 0.12, 0.05]); add(new THREE.SphereGeometry(0.035, 10, 8), worldMat("#1e1e22"), [0, -0.08, 0.05]); break;
+    case "medal": add(new THREE.BoxGeometry(0.05, 0.08, 0.006), worldMat("#3a6fb0"), [0, 0.05, 0.03]); add(new THREE.CylinderGeometry(0.035, 0.035, 0.008, 5), new THREE.MeshStandardMaterial({ color: "#e8c050", metalness: 0.85, roughness: 0.25 }), [0, -0.02, 0.035], [Math.PI / 2, 0, 0]); break;
     default: add(new THREE.BoxGeometry(0.08, 0.08, 0.08), worldMat("#c9a46a"), [0, 0.04, 0.03]);
   }
   return g;

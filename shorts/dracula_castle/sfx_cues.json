@@ -1,0 +1,219 @@
+[
+ {
+  "f": 0,
+  "sound": "wolf/howl",
+  "db": -14,
+  "note": "frame 0 lands with a sound: the wolves"
+ },
+ {
+  "f": 0,
+  "sound": "wind/mountain",
+  "dur": 67.73333333333333,
+  "db": -27,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "mountain wind all through"
+ },
+ {
+  "f": 67,
+  "sound": "wolf/howl",
+  "db": -15,
+  "seed": 2,
+  "pan": -0.3
+ },
+ {
+  "f": 266,
+  "sound": "boom/door",
+  "db": -12,
+  "note": "the gate shuts behind him"
+ },
+ {
+  "f": 280,
+  "sound": "lock/key",
+  "db": -14,
+  "note": "he locks his door"
+ },
+ {
+  "f": 316,
+  "sound": "door/opening",
+  "db": -16,
+  "note": "trying the gallery doors"
+ },
+ {
+  "f": 330,
+  "sound": "lock/key",
+  "db": -17,
+  "seed": 2
+ },
+ {
+  "f": 382,
+  "sound": "door/opening",
+  "db": -16,
+  "seed": 3
+ },
+ {
+  "f": 394,
+  "sound": "night/crickets",
+  "dur": 16.433333333333334,
+  "db": -30,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "the first nights"
+ },
+ {
+  "f": 429,
+  "sound": "door/creak",
+  "db": -17,
+  "note": "the window opens"
+ },
+ {
+  "f": 482,
+  "sound": "sting/reveal",
+  "db": -13,
+  "note": "something on the wall"
+ },
+ {
+  "f": 531,
+  "sound": "delete/sweep",
+  "events": 6,
+  "dur": 2.2,
+  "db": -17,
+  "note": "his hands and feet on the stone"
+ },
+ {
+  "f": 648,
+  "sound": "hit/wood",
+  "db": -18,
+  "note": "hanging the garlic"
+ },
+ {
+  "f": 694,
+  "sound": "hit/wood",
+  "db": -16,
+  "seed": 2,
+  "note": "the cross on the door"
+ },
+ {
+  "f": 711,
+  "sound": "door/creak",
+  "db": -15,
+  "seed": 2,
+  "note": "the door swings open"
+ },
+ {
+  "f": 780,
+  "sound": "sting/soft",
+  "db": -17
+ },
+ {
+  "f": 899,
+  "sound": "cloth/tear",
+  "db": -14,
+  "note": "tearing the sheets"
+ },
+ {
+  "f": 913,
+  "sound": "cloth/tear",
+  "db": -15,
+  "seed": 2
+ },
+ {
+  "f": 961,
+  "sound": "owl/hoot",
+  "db": -22,
+  "note": "dawn: the last night bird"
+ },
+ {
+  "f": 1053,
+  "sound": "step/stone",
+  "events": 4,
+  "dur": 1.4,
+  "db": -18,
+  "note": "creeping into the chapel"
+ },
+ {
+  "f": 1204,
+  "sound": "sting/reveal",
+  "db": -10,
+  "seed": 2,
+  "note": "his eyes open"
+ },
+ {
+  "f": 1255,
+  "sound": "night/crickets",
+  "dur": 13.8,
+  "db": -29,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "the last night"
+ },
+ {
+  "f": 1282,
+  "sound": "wolf/howl",
+  "db": -12,
+  "seed": 3
+ },
+ {
+  "f": 1306,
+  "sound": "wolf/howl",
+  "db": -15,
+  "seed": 4,
+  "pan": 0.4
+ },
+ {
+  "f": 1334,
+  "sound": "delete/sweep",
+  "events": 7,
+  "dur": 2.4,
+  "db": -16,
+  "seed": 2,
+  "note": "climbing the wall"
+ },
+ {
+  "f": 1367,
+  "sound": "stream/river",
+  "dur": 22.166666666666668,
+  "db": -20,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "the river below, louder from here on"
+ },
+ {
+  "f": 1688,
+  "sound": "door/creak",
+  "db": -18,
+  "seed": 3,
+  "note": "the rope takes his weight"
+ },
+ {
+  "f": 1736,
+  "sound": "whoosh/deep",
+  "db": -14,
+  "note": "the drop"
+ },
+ {
+  "f": 1766,
+  "sound": "splash/big",
+  "db": -8,
+  "note": "into the river"
+ },
+ {
+  "f": 1853,
+  "sound": "sting/soft",
+  "db": -15,
+  "seed": 3,
+  "note": "he stops dead at the water"
+ },
+ {
+  "f": 1937,
+  "sound": "success/rise",
+  "db": -17
+ },
+ {
+  "f": 1957,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -21,
+  "note": "the aerial pull-back"
+ }
+]

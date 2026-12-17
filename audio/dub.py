@@ -120,7 +120,7 @@ def one_take(lines, a, cache):
     h = hashlib.sha1(f"{a.model}|{a.voice}|{a.style}|" .encode() + "\n".join(lines).encode()).hexdigest()[:10]
     take = os.path.join(cache, f"take_{h}.wav")
     if not os.path.isfile(take):
-        open(take, "wb").write(tts(" <long pause> ".join(lines), a.voice, a.style, a.model))
+        data = tts(" <long pause> ".join(lines), a.voice, a.style, a.model); open(take, "wb").write(data)   # (no empty file left behind if the request fails)
     y = load48(take)
     # first choice: Whisper word times matched to the script (audio/align_lines.py, needs .venv312 with faster-whisper)
     al = take[:-4] + "_lines.json"
@@ -210,6 +210,7 @@ def main():
     ap.add_argument("--model", default=DEFAULT_MODEL); ap.add_argument("--video"); ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--tmax", type=float, default=1.3, help="largest speed-up for a line that is too long (default 1.3)")
     ap.add_argument("--gap", type=float, default=0.12, help="silence kept before the next sentence starts (s)")
+    ap.add_argument("--lead", default="", help="start some lines early to use the slack an earlier line left, e.g. '5:0.85,6:0.85' (1-based line: seconds); a line's slot ends where the next line starts")
     ap.add_argument("--no-mix", action="store_true")
     ap.add_argument("--per-line", action="store_true", help="one API request per line (default: ONE request for the whole script, split at the pauses)")
     a = ap.parse_args()
@@ -224,6 +225,7 @@ def main():
     cache = os.path.join(S, f"dub_{a.lang}", a.voice); os.makedirs(cache, exist_ok=True)
     track = np.zeros(int(total * SR) + SR, dtype=np.float32)
     report, over = [], []
+    lead = {int(k): float(v) for k, v in (x.split(":") for x in a.lead.split(",") if x.strip())}
     raws = None if a.per_line else one_take(lines, a, cache)
     for i, text in enumerate(lines):
         if raws:
@@ -234,8 +236,8 @@ def main():
             if not os.path.isfile(raw):
                 open(raw, "wb").write(tts(text, a.voice, a.style, a.model))
         y = trim(load48(raw))
-        start = sent[i] / a.fps
-        end = (sent[i + 1] / a.fps - a.gap) if i + 1 < len(sent) else total - 0.25
+        start = sent[i] / a.fps - lead.get(i + 1, 0.0)
+        end = (sent[i + 1] / a.fps - lead.get(i + 2, 0.0) - a.gap) if i + 1 < len(sent) else total - 0.25
         slot, d = end - start, len(y) / SR
         tempo = 1.0
         if d > slot:

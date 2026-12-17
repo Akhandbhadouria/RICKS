@@ -1,0 +1,211 @@
+{
+  "title": "How Rubber Balloons Fooled An Army",
+  "premise": "WWII's Ghost Army faked a whole army with inflatable tanks, sound trucks, fake radio traffic and actors: decoys work because they are MEANT to be seen.",
+  "format": "build-ladder (the user's reference transcripts: If you X, you have Y → But/So rungs → 'not a mistake' twist → Add a…, a…, and a funny animal/gag → Congratulations! → This really happened)",
+  "stakes": {
+    "line": 2,
+    "hero": "you, the small army at the river",
+    "at_risk": "your river crossing: the enemy is watching it",
+    "urgency": "the enemy is already watching the river"
+  },
+  "big_question": {
+    "question": "how can a rubber balloon fool an army?",
+    "asked": 1,
+    "answered": 13
+  },
+  "head_fake": {
+    "expected": "every fix is about hiding the fake so nobody finds out",
+    "setup": 3,
+    "actual": "being seen is the whole point: you want their spy planes to find you",
+    "turn": 13
+  },
+  "rehooks": [
+    {
+      "line": 3,
+      "closes": "you have a tank",
+      "opens": "but planes see no tracks"
+    },
+    {
+      "line": 5,
+      "closes": "tracks are fixed",
+      "opens": "but rubber makes no sound"
+    },
+    {
+      "line": 7,
+      "closes": "sound is fixed",
+      "opens": "it carries fifteen miles: a whole valley hears an army that isn't there"
+    },
+    {
+      "line": 8,
+      "closes": "sound carries",
+      "opens": "spies on the radio"
+    },
+    {
+      "line": 10,
+      "closes": "radio is fixed",
+      "opens": "soldiers bragging in a café about tanks that don't exist"
+    },
+    {
+      "line": 12,
+      "closes": "the whole fake is built",
+      "opens": "but how can a balloon fool an army?"
+    },
+    {
+      "line": 19,
+      "closes": "you built it",
+      "opens": "it really happened"
+    }
+  ],
+  "turns": [
+    3,
+    5,
+    7,
+    8,
+    10,
+    12,
+    13,
+    16,
+    19
+  ],
+  "mechanism": {
+    "lines": [
+      13,
+      15
+    ],
+    "simile": "like a magician's wrong hand"
+  },
+  "mocker": {
+    "line": 12,
+    "says": "But how can a balloon fool an army?"
+  },
+  "dialogue_lines": [
+    17
+  ],
+  "plant_payoff": [
+    "river (hook) → the real army crossed the river somewhere else",
+    "tank (hook balloon) → four men lift a tank"
+  ],
+  "exaggeration": "two farmers watch four men lift a whole tank over their heads; the soldier flexes: 'We're very strong'",
+  "facts": [
+    {
+      "claim": "The Ghost Army (23rd Headquarters Special Troops) used inflatable rubber tanks, trucks, artillery and jeeps as decoys",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ghost_Army",
+        "https://www.history.com/news/ghost-army-world-war-ii",
+        "https://www.livescience.com/wwii-ghost-army.html"
+      ]
+    },
+    {
+      "claim": "Decoys lacked tank tracks, visible from the air, so a bulldozer cut fake tracks around them",
+      "sources": [
+        "https://www.slashgear.com/1458521/ghost-army-tank-help-win-wwii/",
+        "https://99percentinvisible.org/episode/show-of-force/"
+      ]
+    },
+    {
+      "claim": "Sound trucks played recordings of troops and machines; some could be heard up to 15 miles away",
+      "sources": [
+        "https://www.smithsonianmag.com/daily-planet/ghost-army-world-war-ii-180955617/",
+        "https://www.history.com/news/ghost-army-world-war-ii"
+      ]
+    },
+    {
+      "claim": "Radio operators sent fake radio traffic imitating a real unit (spoof radio)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ghost_Army",
+        "https://www.nationalww2museum.org/war/articles/wwii-museum-exhibit-ghost-army"
+      ]
+    },
+    {
+      "claim": "Soldiers posed as other units with fake shoulder patches and spread rumours in towns and cafés",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ghost_Army",
+        "https://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/"
+      ]
+    },
+    {
+      "claim": "French cyclists saw four GIs lift a dummy tank; a soldier said the Americans were very strong",
+      "sources": [
+        "https://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/",
+        "https://www.history.com/news/ghost-army-world-war-ii"
+      ]
+    },
+    {
+      "claim": "About 1,100 men, many artists and designers, simulated forces of up to ~30,000",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ghost_Army",
+        "https://www.nationalww2museum.org/war/articles/wwii-museum-exhibit-ghost-army"
+      ]
+    },
+    {
+      "claim": "Operation Viersen, March 1945: Germans moved troops toward the decoy while the US Ninth Army crossed the Rhine elsewhere",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ghost_Army",
+        "https://www.npr.org/2024/03/21/1239871379/ghost-army-congressional-gold-medal-world-war-2"
+      ]
+    }
+  ],
+  "simplified": "'you' stands for the whole unit; several operations (France, Rhine) are folded into one river crossing; 'artists' = a unit recruited largely from art schools and ad agencies (not all were artists); 'farmers on bicycles' = the French cyclists of the anecdote",
+  "beats": [
+    {
+      "line": 1,
+      "show": "hero's hands on the pump, balloon swelling into a tank; enemy binoculars glint across the river",
+      "camera": "close-up on the pump f0 → pull back on 'tank', then 'army' (rows of tanks)",
+      "hide": "why it works"
+    },
+    {
+      "line": 2,
+      "show": "enemy binoculars glint across the river; the hero's tiny camp vs their guns",
+      "camera": "over-the-shoulder from the hero to the far bank",
+      "hide": "-"
+    },
+    {
+      "line": 3,
+      "show": "spy plane overhead; clean grass around the tank",
+      "camera": "aerial looking down",
+      "hide": "-"
+    },
+    {
+      "line": 4,
+      "show": "bulldozer circling, carving tracks that stop dead",
+      "camera": "follow the bulldozer, crane up on 'nowhere'",
+      "hide": "-"
+    },
+    {
+      "line": 6,
+      "show": "truck with huge speakers, sound rings pulse out",
+      "camera": "low angle on speakers",
+      "hide": "-"
+    },
+    {
+      "line": 9,
+      "show": "radio tent, one operator tapping like ten",
+      "camera": "medium, push in on the key",
+      "hide": "-"
+    },
+    {
+      "line": 10,
+      "show": "café: actors with fake patches bragging; a listener scribbles",
+      "camera": "fly to the town, enter through the open front",
+      "hide": "-"
+    },
+    {
+      "line": 13,
+      "show": "spy plane photographs the tanks; enemy guns roll to the wrong bank",
+      "camera": "pull back to aerial: both banks in frame",
+      "hide": "nothing before line 12: the enemy must not move before 'being seen'"
+    },
+    {
+      "line": 16,
+      "show": "two farmers on bicycles stop; four soldiers lift a tank overhead",
+      "camera": "wide, low",
+      "hide": "-"
+    },
+    {
+      "line": 20,
+      "show": "the real army crossing the river far away while the rubber tanks sit",
+      "camera": "aerial pull-back, back to the hook's river",
+      "hide": "-"
+    }
+  ]
+}

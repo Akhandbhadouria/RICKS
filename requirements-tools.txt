@@ -1,0 +1,10 @@
+# .venv (Python 3.11+): timing, the Gemini voice and dub, YouTube metadata and upload.
+#   uv venv --python 3.12 .venv && uv pip install --python .venv -r requirements-tools.txt
+numpy>=2.1
+scipy>=1.14
+soundfile>=0.12
+pillow>=10
+requests>=2.32
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2

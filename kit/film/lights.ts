@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { palette, mountLight, skyBlend, paintedSky, type Light, type SkyBlend, type Preset } from "../light";
 import type { SeaColors } from "../sea";
 
-export type Hour = "afternoon" | "night" | "dawn";
+export type Hour = "afternoon" | "night" | "dawn" | "sunny";
 export type ShipPreset = Preset & { skyTint: string; skyCol: string; groundCol: string; sea: SeaColors; expo: number;
   /** PAINTED sky (kit/light paintedSky: gradient + sun halo + golden clouds) over the HDRI background; the HDRI still gives the environment light. paint 0-1 = how much */
   painted: { top: string; hor: string; paint: number; halo: number };
@@ -15,7 +15,7 @@ export type ShipPreset = Preset & { skyTint: string; skyCol: string; groundCol: 
   character: { shadow: string; strength: number; length: number; color: string; ambient: string } };
 
 /** HDRI files (Poly Haven, CC0) expected in public/sky/ — scripts/fetch_assets.mjs downloads them */
-export const PRESETS: Record<Hour, ShipPreset> = {
+export const PRESETS = {
   /** CLEAN AFTERNOON: warm white sun at 32°, light fill, clean blue sky, turquoise sea; the sunset is only an ACCENT
    *  (a cream band on the horizon, clouds with a peach belly). No orange veil: the fog is pale blue. Tone mapping: Neutral (world.ts) */
   afternoon: { hdr: "sky/kloppenheim_06_puresky_2k.hdr", light: { sun: [0.646, 0.62, -0.747], strength: 3.5, fill: 1.45, warm: "#fff0d6", soft: 1.6 },
@@ -33,7 +33,15 @@ export const PRESETS: Record<Hour, ShipPreset> = {
     env: 0.25, bg: 1.0, blur: 0, fog: [120, 1400], fogColor: "#e4ecf6", shadow: "#43529e", satur: 0.3, skyTint: "#ffffff", skyCol: "#dce6fa", groundCol: "#f6e0d0", expo: 1.0,
     sea: { near: "#12a2b4", far: "#3cc8cc", crest: "#7cf0e4", sky: "#62b4ea", horizon: "#c4ecee", foam: "#ffffff", stroke: 1, sunGlint: 0.6, fog: "#dcecf2", fogD: [260, 1800], warm: 0.15 },
     character: { shadow: "#2e335c", strength: 0.5, length: 2.0, color: "#fff0e6", ambient: "#b0bce0" }, painted: { top: "#4f9ae8", hor: "#ffd9cc", paint: 1, halo: 0.8 } },
-};
+} as Record<Hour, ShipPreset>;
+/** SUNNY DAY (2026-12-15, experiments/world_sound_vq, user approved): the afternoon sky, but the sun comes from the FRONT-LEFT and high,
+ *  so the facades the camera sees are lit (the afternoon sun sits behind the sets: every front in shade, colours read dull and brown).
+ *  Warm-white sun (not orange), soft shadow edges, a sky-blue fill and a warm bounce (shadows stay coloured), stronger environment
+ *  light (glass mirrors the sky, satin trim catches small highlights). Strength tuned for quality vq1 (its bloom + tone map lift whites):
+ *  measured 0.67 % clipped pixels, mean luma 0.63 on the pastel demo street. Use with the pastel town (kit/town): hours ["sunny", "night"]. */
+PRESETS.sunny = { ...PRESETS.afternoon,
+  light: { sun: [-0.42, 0.74, 0.53], strength: 2.73, fill: 1.334, warm: "#fff2de", soft: 3.2 },
+  env: 0.4, skyCol: "#d6e6fd", groundCol: "#f6e4cc" };
 
 export type PointLamp = { pos: [number, number, number]; color: string; strength: number; reach: number };
 /** what the set exposes to the characters every frame */
@@ -57,6 +65,8 @@ export const mountLights = (scene: THREE.Scene, gl: THREE.WebGLRenderer): Lights
   let urlOf: (h: Hour) => string = () => "";
   const PP = palette("#efe2c4", "#1fb3bd", "#ffb050"); PP.skyTop = new THREE.Color(A0.painted.top); PP.horizon = new THREE.Color(A0.painted.hor);
   const paint = paintedSky(scene, PP, light.sunDir, { halo: A0.painted.halo }); paint.renderOrder = -9;
+  /** the sky domes (900 m) follow the camera (kit/film/Short.tsx): a world bigger than the dome never sees past it (rickenbacker, 2026-12-16) */
+  scene.userData.skyDomes = [paint];
   const pm = paint.material as THREE.ShaderMaterial; pm.transparent = true;
   pm.fragmentShader = pm.fragmentShader.replace("gl_FragColor = vec4(c, 1.0); }", "gl_FragColor = vec4(c, uPaint); }")
     // three-step gradient (horizon → golden cream → light blue → top blue): a direct orange-blue mix came out pinkish grey
@@ -80,13 +90,15 @@ export const mountLights = (scene: THREE.Scene, gl: THREE.WebGLRenderer): Lights
         let best = -1, bi = 0; for (let i = 0; i < img.width * img.height; i++) { const l = img.data[i * 4] + img.data[i * 4 + 1] + img.data[i * 4 + 2]; if (l > best) { best = l; bi = i; } }
         const d2 = new Float32Array(img.data.length); for (let i = 0; i < d2.length; i++) d2[i] = Math.min(img.data[i], 3);
         const noSun = new THREE.DataTexture(d2, img.width, img.height, THREE.RGBAFormat, THREE.FloatType); noSun.mapping = THREE.EquirectangularReflectionMapping; noSun.flipY = t.flipY; noSun.minFilter = noSun.magFilter = THREE.LinearFilter; noSun.needsUpdate = true;
-        const pm = new THREE.PMREMGenerator(gl); envs[h] = { env: pm.fromEquirectangular(noSun).texture, az: (((bi % img.width) + 0.5) / img.width - 0.5) * 2 * Math.PI }; pm.dispose(); noSun.dispose(); t.dispose(); } },
+        const pm = new THREE.PMREMGenerator(gl); envs[h] = { env: pm.fromEquirectangular(noSun).texture, az: (((bi % img.width) + 0.5) / img.width - 0.5) * 2 * Math.PI }; pm.dispose(); noSun.dispose(); t.dispose(); }
+      envs.sunny = envs.afternoon; },   // the sunny day shares the afternoon sky
     blend: (a, b, k) => {
       const A = PRESETS[a], B = PRESETS[b];
       const sun = new THREE.Vector3(...A.light.sun).normalize().lerp(new THREE.Vector3(...B.light.sun).normalize(), k).normalize();
       light.move(sun); light.sun.color.set(mixC(A.light.warm, B.light.warm, k)); light.sun.intensity = mixN(A.light.strength, B.light.strength, k);
       light.sky.color.set(mixC(A.skyCol, B.skyCol, k)); light.sky.groundColor.set(mixC(A.groundCol, B.groundCol, k)); light.sky.intensity = mixN(A.light.fill, B.light.fill, k);
       scene.environmentIntensity = mixN(A.env, B.env, k);
+      if (a === "sunny" || b === "sunny") { light.sun.shadow.radius = mixN(A.light.soft, B.light.soft, k); light.sun.shadow.blurSamples = 16; }   // soft edges (sunny only: older films keep theirs)
       const f = scene.fog as THREE.Fog; f.color.set(mixC(A.fogColor, B.fogColor, k)); f.near = mixN(A.fog[0], B.fog[0], k); f.far = mixN(A.fog[1], B.fog[1], k);
       if (L.sky) {
         L.sky.set({ url: urlOf(a), sunDir: new THREE.Vector3(...A.light.sun), bg: A.bg, tint: new THREE.Color(A.skyTint) },

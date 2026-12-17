@@ -1,0 +1,239 @@
+{
+  "title": "Why the Cloud Stopped When Nothing Broke",
+  "premise": "On 13-14 Dec 2026 the software agent that manages Azure's storage servers (the Host Agent) started failing, so healthy, powered, connected servers became unreachable and everything built on them failed for about eleven hours, until engineers paused deployments, reset the agent without rebooting and automated the recovery cluster by cluster.",
+  "stakes": {
+    "line": 1,
+    "hero": "you, an engineer on the cloud team",
+    "at_risk": "every website, database and airline that stores its data on your servers",
+    "urgency": "servers around the world are going quiet right now"
+  },
+  "big_question": {
+    "question": "The power is on and the internet works, so why did the servers stop?",
+    "asked": 2,
+    "answered": 17
+  },
+  "head_fake": {
+    "expected": "a power cut or a cut cable: something physical broke",
+    "setup": 2,
+    "actual": "the helper software that runs the servers is what failed",
+    "turn": 8
+  },
+  "rehooks": [
+    {
+      "line": 5,
+      "closes": "you have a tiny cloud",
+      "opens": "one computer can't serve millions"
+    },
+    {
+      "line": 8,
+      "closes": "the host agent runs everything",
+      "opens": "what if the helper itself breaks?"
+    },
+    {
+      "line": 11,
+      "closes": "the failure spreads to airlines",
+      "opens": "how do you stop it?"
+    },
+    {
+      "line": 13,
+      "closes": "one server is fixed",
+      "opens": "there are thousands of them"
+    },
+    {
+      "line": 15,
+      "closes": "the cloud is restored",
+      "opens": "this really happened"
+    }
+  ],
+  "turns": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "mechanism": {
+    "lines": [
+      11,
+      14
+    ],
+    "simile": "the recovery is a pause button, a reset for the helper, then a robot that repeats it for whole rows at once"
+  },
+  "mocker": {
+    "line": 2,
+    "says": "(silent gag, no spoken line) a coworker jiggles the power plug and shakes the internet cable, sure it's the power"
+  },
+  "dialogue_lines": [],
+  "plant_payoff": [
+    "'take forever' (line 6, managing by hand) returns at line 13 (fixing by hand) and is answered the same way: automate",
+    "the tiny cloud (line 4) returns as the last image: you tighten a bolt in it (line 18)",
+    "'stop responding' (line 1) is paid off by 'they became unreachable' (line 17)"
+  ],
+  "exaggeration": "the host agent drawn as a tiny robot caretaker sitting on every server; when it fails the robots slump and their servers' lights go dark one rack after another",
+  "facts": [
+    {
+      "claim": "On 13 December 2026 (from about 17:20 UTC) Azure Storage failed in a subset of infrastructure across multiple regions; dependent services (VMs, SQL Database, Cosmos DB, Web Apps, Key Vault...) were disrupted",
+      "sources": [
+        "https://azure.status.microsoft/en-us/status/history/ (tracking ID YG6T-SK8)",
+        "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267"
+      ]
+    },
+    {
+      "claim": "Impact lasted from about 17:20 UTC on 13 Dec to 04:30 UTC on 14 Dec 2026: over eleven hours (11 h 10 min by Microsoft's start time; The Register says 11 hours from 17:30)",
+      "sources": [
+        "https://azure.status.microsoft/en-us/status/history/",
+        "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267"
+      ]
+    },
+    {
+      "claim": "The cause was the Host Agent (RDAgent), the software that manages the servers, terminating or failing to start; no evidence of a cyberattack",
+      "sources": [
+        "https://azure.status.microsoft/en-us/status/history/",
+        "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267"
+      ]
+    },
+    {
+      "claim": "Microsoft paused deployment activity, after which new server failures stabilized",
+      "sources": [
+        "https://azure.status.microsoft/en-us/status/history/ (19:20 UTC update)",
+        "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267 (Microsoft 'stopped deploying updates')"
+      ]
+    },
+    {
+      "claim": "Recovery cleared the agent's internal state, restarted it and reset server health without a full reboot; it was then automated in parallel across storage clusters (about 97.8 % of nodes restored by 00:28 UTC)",
+      "sources": [
+        "https://azure.status.microsoft/en-us/status/history/ (20:11, 23:46, 00:28 UTC updates)",
+        "https://explainx.ai/blog/azure-storage-outage-rdagent-host-agent-12-services-december-13-2026"
+      ]
+    },
+    {
+      "claim": "Airline check-in was disrupted: IndiGo moved to backup/manual check-in and cancelled about 287 flights on 14 Dec 2026, blaming the Microsoft outage (Microsoft has not itself confirmed the link)",
+      "sources": [
+        "https://www.techrepublic.com/article/news-microsoft-azure-storage-outage-indigo/",
+        "https://www.aerotime.aero/articles/indigo-flight-cancellations-microsoft-azure-outage"
+      ]
+    }
+  ],
+  "simplified": "'You' stands for Microsoft's whole incident team. 'Servers around the world' = a subset of storage clusters in many regions (The Register: all locations except China). 'Websites stop loading' stands for Web Apps and customer sites on Azure. The recovery is shown as one engineer doing what the team did. No Microsoft logos, colours or product art anywhere: the office and datacenter are generic.",
+  "beats": [
+    {
+      "line": 1,
+      "show": "close-up: YOU at a desk in an office control room; behind you a big wall map whose server dots go dark one by one",
+      "camera": "close-up f0 on your face → pull back on 'world' to the wall map",
+      "hide": "the robots (host agents), what failed"
+    },
+    {
+      "line": 2,
+      "show": "silent gag: a coworker jiggles the power plug (lamps stay on), shakes the internet cable (its light stays green), shrugs",
+      "camera": "low medium on the plug on 'power', pan to the cable on 'internet'",
+      "hide": "the host agent robots"
+    },
+    {
+      "line": 3,
+      "show": "you walk outside to your workbench; a few customers wait beside it",
+      "camera": "crane over the office roof to the workbench on 'cloud'",
+      "hide": "the datacenter"
+    },
+    {
+      "line": 4,
+      "show": "you plug one computer into a cable; little paper files fly into it from people's hands; a tiny painted cloud puffs up above it",
+      "camera": "medium on the computer, tilt up to the tiny cloud on 'cloud'",
+      "hide": "the datacenter"
+    },
+    {
+      "line": 5,
+      "show": "a crowd of customers queues at the one computer, it smokes; then rows of server racks pop up behind it into a big hall",
+      "camera": "pull back on 'thousands' to the whole server hall",
+      "hide": "the robots"
+    },
+    {
+      "line": 6,
+      "show": "you run between racks with a screwdriver, sweating; then you drop a small robot onto a rack",
+      "camera": "follow you along the aisle; push in on the robot on 'software'",
+      "hide": "the robots failing"
+    },
+    {
+      "line": 7,
+      "show": "every rack now has its own tiny robot caretaker with a glowing antenna, waving",
+      "camera": "dolly along the rows of robots on 'host agent'",
+      "hide": "the failure"
+    },
+    {
+      "line": 8,
+      "show": "one robot sputters, its antenna flickers red",
+      "camera": "slow push to the sputtering robot's face",
+      "hide": ""
+    },
+    {
+      "line": 9,
+      "show": "robots slump one after another; storage racks go dark; pipes from them to the town go dry",
+      "camera": "crane up and back over the hall on 'too'",
+      "hide": ""
+    },
+    {
+      "line": 10,
+      "show": "the town beside the hall: a billboard screen stuck loading, a database warehouse with closed shutters, an airport check-in desk with a long queue",
+      "camera": "fly across the town, a key on 'Websites', 'Databases', 'airline'",
+      "hide": "the fix"
+    },
+    {
+      "line": 11,
+      "show": "you pull a big lever: the conveyor carrying new software crates into the hall stops",
+      "camera": "medium on you and the lever on 'pause'",
+      "hide": "the automation"
+    },
+    {
+      "line": 12,
+      "show": "you open one robot's back hatch, shake out a tangle of glowing junk, press its button; it wakes while the rack stays lit",
+      "camera": "close-up on the robot on 'restart'",
+      "hide": "the automation"
+    },
+    {
+      "line": 13,
+      "show": "the hall stretches into endless dark rows; you look at them and sag",
+      "camera": "pull back down the long aisle on 'forever'",
+      "hide": ""
+    },
+    {
+      "line": 14,
+      "show": "a big robot arm on a rail resets whole rows at once: block after block of racks lights green",
+      "camera": "follow the arm along the rows",
+      "hide": ""
+    },
+    {
+      "line": 15,
+      "show": "you step back, smile; the camera rises",
+      "camera": "crane up on 'imaginary'",
+      "hide": ""
+    },
+    {
+      "line": 16,
+      "show": "aerial over the map; the clock between hall and town spins from 17:20 through eleven hours and ten minutes to 04:30",
+      "camera": "clock medium on 'December', held through 'hours'",
+      "hide": ""
+    },
+    {
+      "line": 17,
+      "show": "the servers stand there, lit, but the bridge-cables to the town are broken; then they reconnect",
+      "camera": "low wide on the racks behind the broken cables on 'unreachable'",
+      "hide": ""
+    },
+    {
+      "line": 18,
+      "show": "back at your workbench you tighten a bolt in the tiny cloud over your first computer with a drill; the customers cheer; you grin to camera",
+      "camera": "medium on you and the tiny cloud, close-up on your grin (loops to frame 0's close-up)",
+      "hide": ""
+    }
+  ]
+}

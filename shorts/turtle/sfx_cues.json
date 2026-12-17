@@ -1,0 +1,280 @@
+[
+ {
+  "f": 0,
+  "sound": "waves/sand",
+  "dur": 66.73333333333333,
+  "db": -29,
+  "fade_in": 0.2,
+  "fade_out": 2,
+  "note": "harbor water"
+ },
+ {
+  "f": 0,
+  "sound": "hit/wood",
+  "db": -12,
+  "note": "frame 0: a knock on the shell"
+ },
+ {
+  "f": 45,
+  "sound": "hit/wood",
+  "db": -9,
+  "rate": 0.8,
+  "note": "the two shells shut"
+ },
+ {
+  "f": 103,
+  "sound": "shine/glint",
+  "db": -18
+ },
+ {
+  "f": 118,
+  "sound": "whoosh/soft",
+  "dur": 1.53,
+  "db": -20,
+  "note": "out to the warship"
+ },
+ {
+  "f": 154,
+  "sound": "boom/deep",
+  "db": -15,
+  "note": "the warship looms"
+ },
+ {
+  "f": 223,
+  "sound": "pop/pluck",
+  "db": -18,
+  "note": "the friend's shrug"
+ },
+ {
+  "f": 253,
+  "sound": "water/plop",
+  "db": -15
+ },
+ {
+  "f": 337,
+  "sound": "ratchet/wrench",
+  "dur": 1,
+  "db": -16,
+  "fade_out": 0.3,
+  "note": "the valve turns"
+ },
+ {
+  "f": 364,
+  "sound": "water/pour",
+  "dur": 2,
+  "db": -13,
+  "note": "the river comes in"
+ },
+ {
+  "f": 382,
+  "sound": "splash/plunge",
+  "db": -12
+ },
+ {
+  "f": 390,
+  "sound": "underwater/deep",
+  "dur": 40.9,
+  "db": -26,
+  "fade_in": 1,
+  "fade_out": 1,
+  "note": "under the surface"
+ },
+ {
+  "f": 396,
+  "sound": "bubble/rise",
+  "db": -16
+ },
+ {
+  "f": 426,
+  "sound": "water/drop",
+  "db": -16
+ },
+ {
+  "f": 459,
+  "sound": "thump/soft",
+  "events": 4,
+  "dur": 1.6,
+  "db": -12,
+  "note": "the foot pump strokes"
+ },
+ {
+  "f": 493,
+  "sound": "bubble/rise",
+  "db": -15
+ },
+ {
+  "f": 580,
+  "sound": "water/plop",
+  "db": -17,
+  "note": "the oars sink away"
+ },
+ {
+  "f": 613,
+  "sound": "ratchet/wrench",
+  "dur": 2.4,
+  "db": -15,
+  "fade_out": 0.4,
+  "note": "cranking"
+ },
+ {
+  "f": 641,
+  "sound": "whoosh/soft",
+  "dur": 1.2,
+  "db": -18,
+  "note": "the screw spins"
+ },
+ {
+  "f": 759,
+  "sound": "thump/soft",
+  "db": -14,
+  "note": "lights out"
+ },
+ {
+  "f": 791,
+  "sound": "match/strike",
+  "db": -14
+ },
+ {
+  "f": 878,
+  "sound": "shine/sweep",
+  "db": -15,
+  "note": "the foxfire glows"
+ },
+ {
+  "f": 938,
+  "sound": "tock/wood",
+  "db": -17
+ },
+ {
+  "f": 1045,
+  "sound": "splash/small",
+  "db": -16,
+  "note": "the hatch breaks the surface"
+ },
+ {
+  "f": 1085,
+  "sound": "whoosh/soft",
+  "dur": 1.47,
+  "db": -19,
+  "note": "towards the warship"
+ },
+ {
+  "f": 1095,
+  "sound": "crowd/boo",
+  "dur": 2.4,
+  "db": -25,
+  "fade_out": 0.6,
+  "note": "the deck crew jeers (under their laughs)"
+ },
+ {
+  "f": 1182,
+  "sound": "sting/soft",
+  "db": -18
+ },
+ {
+  "f": 1253,
+  "sound": "drill/electric",
+  "rate": 0.7,
+  "dur": 1.6,
+  "db": -17,
+  "fade_out": 0.3,
+  "note": "the hand drill bites"
+ },
+ {
+  "f": 1304,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "the keg hooked on"
+ },
+ {
+  "f": 1363,
+  "sound": "clock/ticktock",
+  "dur": 2.2,
+  "db": -15,
+  "fade_out": 0.4
+ },
+ {
+  "f": 1446,
+  "sound": "tick/metal",
+  "db": -15
+ },
+ {
+  "f": 1476,
+  "sound": "shield/block",
+  "db": -16,
+  "note": "the lead keel"
+ },
+ {
+  "f": 1513,
+  "sound": "pop/bubble",
+  "events": 3,
+  "dur": 0.6,
+  "db": -15,
+  "note": "the fish at the window"
+ },
+ {
+  "f": 1591,
+  "sound": "sting/reveal",
+  "db": -14
+ },
+ {
+  "f": 1607,
+  "sound": "whoosh/soft",
+  "dur": 0.78,
+  "db": -19,
+  "note": "up and out"
+ },
+ {
+  "f": 1613,
+  "sound": "clock/tick",
+  "db": -16
+ },
+ {
+  "f": 1715,
+  "sound": "ratchet/wrench",
+  "dur": 1.8,
+  "db": -16,
+  "fade_out": 0.4
+ },
+ {
+  "f": 1781,
+  "sound": "door/creak",
+  "db": -19,
+  "rate": 0.7,
+  "note": "the flagship's timbers creak overhead"
+ },
+ {
+  "f": 1810,
+  "sound": "bubble/rise",
+  "db": -17
+ },
+ {
+  "f": 1842,
+  "sound": "hit/metal",
+  "db": -11,
+  "note": "the drill skids on iron"
+ },
+ {
+  "f": 1878,
+  "sound": "bubble/rise",
+  "db": -15
+ },
+ {
+  "f": 1903,
+  "sound": "explosion/huge",
+  "db": -7,
+  "note": "the East River blast"
+ },
+ {
+  "f": 1924,
+  "sound": "splash/big",
+  "db": -13
+ },
+ {
+  "f": 1934,
+  "sound": "whoosh/soft",
+  "dur": 2.07,
+  "db": -19,
+  "note": "aerial pull-back"
+ }
+]

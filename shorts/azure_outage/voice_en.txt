@@ -1,0 +1,18 @@
+Imagine you're working at Microsoft, and suddenly, servers around the world stop responding.
+You haven't lost power. The internet is still connected. So what went wrong?
+You see, to understand this, imagine building your own cloud.
+You take a computer, connect it to the internet, and let people store their files on it. Congratulations, you have a tiny cloud.
+But one computer can't handle millions of customers. So you add thousands of servers.
+But managing them individually would take forever. So you introduce software that manages the servers automatically.
+This is called a host agent.
+But what happens if that software itself starts failing?
+Some storage servers become unavailable. And without access to their stored data, other applications start failing too.
+Websites stop loading. Databases stop responding. Even airline check-in systems experience disruptions.
+So, you pause software deployments to stop the problem from spreading.
+Then you clear the faulty agent's internal state and restart it without rebooting the entire server.
+But fixing every affected server manually would take forever.
+So you automate the recovery, restoring entire groups of servers.
+And this isn't just an imaginary disaster.
+On December 13, 2026, Microsoft Azure experienced a major storage outage lasting over eleven hours.
+The servers didn't disappear. They became unreachable.
+Turns out, even the cloud needs someone to fix it.

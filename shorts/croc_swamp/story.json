@@ -1,0 +1,70 @@
+{
+  "title": "How to Survive a Crocodile Swamp",
+  "series": "Stranded (survival playlist), Ep 1",
+  "premise": "Stranded in a macrotidal mangrove swamp, every shelter fails to the tide and a waiting crocodile; the tide that nearly drowned you is the ebb current that carries you out.",
+  "stakes": {
+    "line": 2,
+    "hero": "you, alone, stranded in the swamp",
+    "at_risk": "your life: drowned by the tide or taken by the crocodile",
+    "urgency": "the tide comes in twice a day and rises seven meters"
+  },
+  "big_question": {
+    "question": "If the crocodiles aren't the worst part, what is, and how do you get out?",
+    "asked": 1,
+    "answered": 15
+  },
+  "head_fake": {
+    "expected": "the raft carries you out of the swamp",
+    "setup": 7,
+    "actual": "the crocodile bumps it from below and you barely get back to the tree",
+    "turn": 8
+  },
+  "rehooks": [
+    {"line": 6, "closes": "the mosquitoes are beaten by the smoke", "opens": "the crocodile has found you and waits"},
+    {"line": 10, "closes": "the cage keeps the crocodile out", "opens": "now the raft is too heavy, and the swamp is a maze"},
+    {"line": 13, "closes": "the night falls", "opens": "the highest tide and the crocodile grabs the platform"}
+  ],
+  "turns": [2, 3, 4, 6, 8, 10, 11, 13, 14, 15, 17, 19],
+  "mechanism": {"lines": [15, 16], "simile": "like a bathtub"},
+  "mocker": {"line": 9, "says": "a kookaburra laughs"},
+  "dialogue_lines": [],
+  "plant_payoff": [
+    "the tide: 'the worst part' in the hook and the rising water every night become the current that saves you ('the tide is finally on your side')",
+    "the fire on the clay slab, lit for mosquitoes, drives off the crocodile",
+    "the cage raft, too heavy to paddle, needs no paddling on the ebb"
+  ],
+  "exaggeration": "the ebb pulls the cage raft 'faster and faster' through the whole maze in one go: real ebb currents in big tidal channels reach about 2 m/s, compressed into one ride",
+  "facts": [
+    {"claim": "the tide in these mangrove swamps can rise about seven meters (Darwin, max range 7.4-7.8 m)",
+     "sources": ["https://en.wikipedia.org/wiki/Darwin_Harbour", "https://nt.gov.au/marine/for-all-harbour-and-boat-users/tides/tidal-predictions-variations", "https://environment.nt.gov.au/__data/assets/pdf_file/0004/254740/Darwin-Harbour.pdf"]},
+    {"claim": "tides come in twice a day (semi-diurnal) in northern Australian mangroves",
+     "sources": ["https://nt.gov.au/marine/for-all-harbour-and-boat-users/tides/tidal-predictions-variations", "https://unsworks.unsw.edu.au/fapi/datastream/unsworks:11702/SOURCE01?view=true"]},
+    {"claim": "mangrove swamp channels drain to the sea on the ebb, water leaves in a surge at the start of the ebb, strong currents (up to 2 m/s in spring tides)",
+     "sources": ["https://publish.csiro.au/mf/MF9800431", "https://en.wikipedia.org/wiki/Tidal_creek", "https://environment.nt.gov.au/__data/assets/pdf_file/0004/254740/Darwin-Harbour.pdf"]},
+    {"claim": "saltwater crocodiles live in mangrove swamps and ambush by waiting, then lunge out of the water",
+     "sources": ["https://australian.museum/learn/animals/reptiles/estuarine-crocodile/", "https://www.nationalgeographic.com/animals/article/150914-crocodiles-reptiles-animals-science-australia", "https://becrocwise.nt.gov.au/media/education/be-crocwise-teaching-and-learning-resource-kit.pdf"]}
+  ],
+  "simplified": "a fictional 'you' survival story: the waiting crocodile, the smoke against mosquitoes and the escape are dramatised; the tide numbers and the ebb drainage are real. 'Seven meters' is the top of the range (spring tides), said as 'can rise'.",
+  "beats": [
+    {"line": 1, "show": "hero's face to camera in the roots, a croc's eyes in the water behind", "camera": "close-up f0 → pull back on 'mangrove swamp' to the whole swamp", "hide": "the tide as the answer"},
+    {"line": 2, "show": "the water climbing the roots, a tide-mark on the trunk", "camera": "crane down the trunk on 'seven meters'", "hide": ""},
+    {"line": 3, "show": "hero lashing a low platform; water lapping at the feet by night", "camera": "medium on the platform, low angle at water level on 'lapping'", "hide": ""},
+    {"line": 4, "show": "higher platform in thick branches; mosquito cloud", "camera": "crane up on 'higher', push in on 'clouds'", "hide": ""},
+    {"line": 5, "show": "fire on a clay slab, smoke clears the cloud", "camera": "close on the slab on 'fire', smoke rising", "hide": ""},
+    {"line": 6, "show": "a crocodile's back under the tree each morning", "camera": "tilt down from the hero to the croc on 'crocodile'", "hide": ""},
+    {"line": 7, "show": "hero lashing logs, pushing off on the raft", "camera": "follow the raft along the channel", "hide": "the croc under the water"},
+    {"line": 8, "show": "the raft jolts up, hero scrambles up the roots", "camera": "one jolt/whip back to the tree (declared sweep)", "hide": ""},
+    {"line": 9, "show": "kookaburra on a branch, beak open laughing", "camera": "close-up on the bird", "hide": ""},
+    {"line": 10, "show": "cage of sharpened poles on the raft; hero strains at a paddle, it doesn't move", "camera": "medium on the cage", "hide": ""},
+    {"line": 11, "show": "aerial over identical green channels", "camera": "crane high up to an aerial on 'maze'", "hide": "the direction of the sea"},
+    {"line": 12, "show": "hero's face to camera, lost", "camera": "push in on the face", "hide": "the answer"},
+    {"line": 13, "show": "night, water at the platform, croc lunges and grabs it", "camera": "low angle at the water, the lunge whole on 'lunges'", "hide": ""},
+    {"line": 14, "show": "branches crack, hero shoves the burning slab, croc sinks", "camera": "close on the slab hitting the snout", "hide": ""},
+    {"line": 15, "show": "the high water, still and huge in the moonlight", "camera": "pull back on 'Well,'", "hide": ""},
+    {"line": 16, "show": "aerial: every channel flowing toward the sea, the whole swamp draining", "camera": "aerial reveal, the new scale, on 'drains to the sea'", "hide": ""},
+    {"line": 17, "show": "dawn, hero in the cage raft, paddle laid down", "camera": "medium, follow", "hide": ""},
+    {"line": 18, "show": "the raft speeding around bends on the ebb current", "camera": "follow fast along the channel", "hide": ""},
+    {"line": 19, "show": "the croc stranded on bare mud as the water leaves", "camera": "look back at the mud bank", "hide": ""},
+    {"line": 20, "show": "the raft drifting into open sea, swamp a green line behind", "camera": "end on an aerial pull-back (callback to the hook's framing)", "hide": ""}
+  ]
+}

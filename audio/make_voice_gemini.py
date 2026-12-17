@@ -23,7 +23,7 @@ if a.one_take:
     text = "\n".join(lines)
     p = os.path.join(cache, f"onetake_{hashlib.sha1(f'{a.model}|{a.style}|{text}'.encode()).hexdigest()[:10]}.wav")
     if not os.path.isfile(p):
-        open(p, "wb").write(tts(text, a.voice, a.style, a.model))
+        data = tts(text, a.voice, a.style, a.model); open(p, "wb").write(data)   # (no empty file left behind if the request fails)
     with wave.open(p) as w:
         pcm = w.readframes(w.getnframes())
     lines = []

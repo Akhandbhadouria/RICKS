@@ -17,19 +17,19 @@ export type Foam = { a: [number, number]; b: [number, number]; r: number; k?: nu
 const MAXE = 8, MAXK = 4;
 
 const VERT = /* glsl */ `
-uniform float uT; uniform vec4 uWave[4]; uniform vec2 uCam, uDrift;
+uniform float uT, uLevel; uniform vec4 uWave[4]; uniform vec2 uCam, uDrift;
 varying vec3 vW; varying float vDist;
 void main(){
   vec3 p = position; p.xz += uCam;
   float fade = 1.0 - smoothstep(120.0, 420.0, length(p.xz - uCam));
   float h = 0.0;
   for (int i = 0; i < 4; i++) { vec4 o = uWave[i]; vec2 d = vec2(cos(o.x), sin(o.x)); float k = 6.2831853 / o.y; h += o.z * sin(k * dot(d, p.xz - uDrift) - sqrt(9.8 * k) * uT + o.w); }
-  p.y = h * fade;
+  p.y = uLevel + h * fade;
   vW = p; vDist = length(p.xz - uCam);
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
 }`;
 const FRAG = /* glsl */ `
-uniform float uT; uniform vec4 uWave[4]; uniform vec3 uSun, uSunCol, uNear, uFar, uCrest, uSky, uHor, uFoam, uFog; uniform float uStroke, uGlint, uWarm; uniform vec2 uFD;
+uniform float uT, uLevel; uniform vec4 uWave[4]; uniform vec3 uSun, uSunCol, uNear, uFar, uCrest, uSky, uHor, uFoam, uFog; uniform float uStroke, uGlint, uWarm; uniform vec2 uFD;
 uniform vec4 uE[${MAXE}]; uniform float uEk[${MAXE}]; uniform int uNE;
 uniform vec2 uDrift; uniform vec4 uK[${MAXK}]; uniform vec4 uKd[${MAXK}]; uniform int uNK;
 varying vec3 vW; varying float vDist;
@@ -50,7 +50,7 @@ void main(){
     g += 0.009 * k * d * cos(k * dot(d, pw) - sqrt(9.8 * k) * uT + fi * 1.3) * (0.35 + 0.65 * rz) * L * 0.6; }
   vec3 N = normalize(vec3(-g.x, 1.0, -g.y));
   vec3 V = normalize(cameraPosition - vW);
-  float cr = clamp(0.5 + 0.5 * (vW.y / 0.32), 0.0, 1.0);                 // 0 trough, 1 crest
+  float cr = clamp(0.5 + 0.5 * ((vW.y - uLevel) / 0.32), 0.0, 1.0);                 // 0 trough, 1 crest
   vec3 base = mix(uNear, uFar, smoothstep(8.0, 260.0, vDist));
   // light passing through the crest (light turquoise towards the sun)
   float tr = pow(max(dot(-V, -uSun) * 0.5 + 0.5, 0.0), 3.0) * cr * fade;
@@ -152,6 +152,8 @@ export class Sea {
   wakes: { c: [number, number]; dir: [number, number]; L: number; B: number; vel: number }[] = [];
   /** pitch and roll: ×roll on top of what the waves give */
   roll = 1;
+  /** the still-water level (m): a tide raises the whole sea (0 = the kit's sea level) */
+  level = 0;
   constructor(parent: THREE.Object3D, private waves: Wave[] = WAVES, o: { rings?: number; sides?: number; radius?: number } = {}) {
     // radial mesh centred on the camera: dense near (rings of ~0.25 m) and open up to the horizon
     const A = o.rings ?? 260, S = o.sides ?? 256, R = o.radius ?? 3000, pos: number[] = [], idx: number[] = [];
@@ -160,7 +162,7 @@ export class Sea {
     for (let i = 0; i < A; i++) for (let j = 0; j < S; j++) { const a = i * S + j, b = i * S + ((j + 1) % S), c = (i + 1) * S + j, d = (i + 1) * S + ((j + 1) % S); idx.push(a, c, b, b, c, d); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
     const U: Record<string, THREE.IUniform> = {
-      uT: { value: 0 }, uCam: { value: new THREE.Vector2() }, uWave: { value: waves.slice(0, 4).map((w) => new THREE.Vector4(w.ang, w.len, w.amp, w.phase ?? 0)) },
+      uT: { value: 0 }, uLevel: { value: 0 }, uCam: { value: new THREE.Vector2() }, uWave: { value: waves.slice(0, 4).map((w) => new THREE.Vector4(w.ang, w.len, w.amp, w.phase ?? 0)) },
       uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(1, 1, 1) }, uNear: { value: new THREE.Color() }, uFar: { value: new THREE.Color() }, uCrest: { value: new THREE.Color() },
       uSky: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uFoam: { value: new THREE.Color() }, uFog: { value: new THREE.Color() }, uStroke: { value: 1 }, uGlint: { value: 1 }, uWarm: { value: 0 }, uFD: { value: new THREE.Vector2(200, 2000) },
       uE: { value: Array.from({ length: MAXE }, () => new THREE.Vector4()) }, uEk: { value: new Array(MAXE).fill(0) }, uNE: { value: 0 },
@@ -173,7 +175,7 @@ export class Sea {
   /** the wave at (x, z) at time t (s): the same sum as the shader */
   height(x: number, z: number, t: number) {
     const dr = this.drift ? this.drift(t) : [0, 0]; x -= dr[0]; z -= dr[1];
-    let h = 0; for (const o of this.waves.slice(0, 4)) { const k = (Math.PI * 2) / o.len; h += o.amp * Math.sin(k * (Math.cos(o.ang) * x + Math.sin(o.ang) * z) - Math.sqrt(9.8 * k) * t + (o.phase ?? 0)); } return h;
+    let h = this.level; for (const o of this.waves.slice(0, 4)) { const k = (Math.PI * 2) / o.len; h += o.amp * Math.sin(k * (Math.cos(o.ang) * x + Math.sin(o.ang) * z) - Math.sqrt(9.8 * k) * t + (o.phase ?? 0)); } return h;
   }
   /** pitch and roll of a hull of length L and beam B centred at (x, z) with heading ry: { y, rx, rz } */
   floatHull(x: number, z: number, ry: number, L: number, B: number, t: number) {
@@ -182,7 +184,7 @@ export class Sea {
     return { y: (bow + stern + stb + port) / 4, rz: this.roll * Math.atan2(bow - stern, L), rx: -this.roll * Math.atan2(stb - port, B) };
   }
   update(t: number, cam: THREE.Camera, o: SeaColors & { sun: THREE.Vector3; sunCol: THREE.Color | string }) {
-    const U = this.mat.uniforms; U.uT.value = t;
+    const U = this.mat.uniforms; U.uT.value = t; U.uLevel.value = this.level;
     U.uCam.value.set(Math.round(cam.position.x / 4) * 4, Math.round(cam.position.z / 4) * 4);
     U.uSun.value.copy(o.sun).normalize(); (U.uSunCol.value as THREE.Color).set(o.sunCol as THREE.Color);
     (U.uNear.value as THREE.Color).copy(lin(o.near)); (U.uFar.value as THREE.Color).copy(lin(o.far)); (U.uCrest.value as THREE.Color).copy(lin(o.crest));

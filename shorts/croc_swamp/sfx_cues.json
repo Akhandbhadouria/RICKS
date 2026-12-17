@@ -1,0 +1,339 @@
+[
+ {
+  "f": 0,
+  "sound": "water/plop",
+  "db": -15,
+  "note": "frame 0 lands with a sound: the croc's eyes slip up in the channel"
+ },
+ {
+  "f": 0,
+  "sound": "forest/morning",
+  "dur": 10.6,
+  "db": -27,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "swamp by day"
+ },
+ {
+  "f": 0,
+  "sound": "waves/sand",
+  "dur": 67.23333333333333,
+  "db": -33,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "water lapping the roots, all through"
+ },
+ {
+  "f": 68,
+  "sound": "sting/soft",
+  "db": -18,
+  "note": "the eyes in the water"
+ },
+ {
+  "f": 155,
+  "sound": "rise/air",
+  "dur": 3,
+  "db": -21,
+  "note": "the tide climbing"
+ },
+ {
+  "f": 261,
+  "sound": "hammer/nail",
+  "db": -16,
+  "note": "lashing the platform"
+ },
+ {
+  "f": 288,
+  "sound": "jungle/night",
+  "dur": 3.7666666666666666,
+  "db": -25,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "the first night: insects and frogs"
+ },
+ {
+  "f": 293,
+  "sound": "hammer/nail",
+  "db": -18,
+  "seed": 2
+ },
+ {
+  "f": 352,
+  "sound": "splash/small",
+  "db": -15,
+  "note": "water at his feet"
+ },
+ {
+  "f": 372,
+  "sound": "whoosh/soft",
+  "dur": 0.96,
+  "db": -20,
+  "note": "camera move"
+ },
+ {
+  "f": 376,
+  "sound": "forest/morning",
+  "dur": 26.566666666666666,
+  "db": -28,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "the second day"
+ },
+ {
+  "f": 404,
+  "sound": "mosquito/buzz",
+  "dur": 2.6,
+  "db": -14,
+  "fade_out": 0.6,
+  "note": "the cloud"
+ },
+ {
+  "f": 428,
+  "sound": "slapstick/crack",
+  "db": -17,
+  "note": "a swat"
+ },
+ {
+  "f": 482,
+  "sound": "match/strike",
+  "db": -15,
+  "note": "lighting the fire"
+ },
+ {
+  "f": 485,
+  "sound": "fire/whoosh",
+  "db": -16
+ },
+ {
+  "f": 495,
+  "sound": "fire/camp",
+  "dur": 27.5,
+  "db": -27,
+  "fade_in": 0.6,
+  "fade_out": 0.3,
+  "note": "the fire crackles until it is shoved off"
+ },
+ {
+  "f": 613,
+  "sound": "sting/reveal",
+  "db": -17,
+  "note": "the croc below"
+ },
+ {
+  "f": 705,
+  "sound": "zip_tie/pull",
+  "db": -18,
+  "note": "lashing the logs"
+ },
+ {
+  "f": 754,
+  "sound": "splash/small",
+  "db": -16,
+  "seed": 3
+ },
+ {
+  "f": 781,
+  "sound": "hurt/thud",
+  "db": -11,
+  "note": "the bump from below"
+ },
+ {
+  "f": 784,
+  "sound": "splash/big",
+  "db": -14
+ },
+ {
+  "f": 828,
+  "sound": "step/leaves",
+  "events": 4,
+  "dur": 0.7,
+  "db": -18,
+  "note": "scrambling up the roots"
+ },
+ {
+  "f": 900,
+  "sound": "chirp/robin",
+  "db": -14,
+  "rate": 0.8,
+  "note": "the kookaburra's cackle (no voice-like sounds)"
+ },
+ {
+  "f": 914,
+  "sound": "chirp/robin",
+  "db": -15,
+  "rate": 0.75,
+  "seed": 2
+ },
+ {
+  "f": 957,
+  "sound": "hammer/nail",
+  "db": -17,
+  "seed": 3,
+  "note": "the cage poles"
+ },
+ {
+  "f": 1018,
+  "sound": "swing/creak",
+  "db": -17,
+  "note": "straining at the paddle"
+ },
+ {
+  "f": 1041,
+  "sound": "whoosh/soft",
+  "dur": 1.35,
+  "db": -19,
+  "note": "camera move"
+ },
+ {
+  "f": 1111,
+  "sound": "whoosh/soft",
+  "dur": 1.8,
+  "db": -20,
+  "note": "camera move"
+ },
+ {
+  "f": 1153,
+  "sound": "jungle/night",
+  "dur": 16.2,
+  "db": -24,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "the second night"
+ },
+ {
+  "f": 1162,
+  "sound": "heart/beat",
+  "dur": 2.8333333333333335,
+  "db": -16,
+  "fade_in": 0.4,
+  "note": "his heartbeat under the approach"
+ },
+ {
+  "f": 1241,
+  "sound": "whoosh/fast",
+  "db": -16
+ },
+ {
+  "f": 1246,
+  "sound": "splash/big",
+  "db": -9,
+  "note": "the burst"
+ },
+ {
+  "f": 1261,
+  "sound": "hurt/thud",
+  "db": -12,
+  "note": "he hits the deck"
+ },
+ {
+  "f": 1265,
+  "sound": "slapstick/crack",
+  "db": -11,
+  "note": "the deck cracks under it"
+ },
+ {
+  "f": 1269,
+  "sound": "step/floorboard",
+  "events": 6,
+  "dur": 1,
+  "db": -16,
+  "note": "his scramble back"
+ },
+ {
+  "f": 1291,
+  "sound": "slapstick/crack",
+  "db": -12,
+  "seed": 2
+ },
+ {
+  "f": 1312,
+  "sound": "pan/sizzle",
+  "dur": 1.4,
+  "db": -11,
+  "note": "the slab in its jaws"
+ },
+ {
+  "f": 1312,
+  "sound": "fire/whoosh",
+  "db": -14
+ },
+ {
+  "f": 1346,
+  "sound": "splash/big",
+  "db": -10,
+  "seed": 2,
+  "note": "it slides back in"
+ },
+ {
+  "f": 1378,
+  "sound": "bubble/rise",
+  "db": -21
+ },
+ {
+  "f": 1390,
+  "sound": "sting/soft",
+  "db": -18,
+  "seed": 2
+ },
+ {
+  "f": 1448,
+  "sound": "whoosh/soft",
+  "dur": 2.3400000000000003,
+  "db": -19,
+  "note": "camera move"
+ },
+ {
+  "f": 1515,
+  "sound": "stream/river",
+  "dur": 16.666666666666668,
+  "db": -22,
+  "fade_in": 1.5,
+  "fade_out": 1.5,
+  "note": "the ebb runs out"
+ },
+ {
+  "f": 1609,
+  "sound": "forest/morning",
+  "dur": 13.6,
+  "db": -29,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "dawn"
+ },
+ {
+  "f": 1677,
+  "sound": "step/floorboard",
+  "events": 3,
+  "dur": 0.6,
+  "db": -18
+ },
+ {
+  "f": 1722,
+  "sound": "thump/soft",
+  "db": -16,
+  "note": "the paddle laid down"
+ },
+ {
+  "f": 1795,
+  "sound": "whoosh/fast",
+  "db": -19
+ },
+ {
+  "f": 1850,
+  "sound": "land/dirt",
+  "db": -18,
+  "note": "the croc on the mud"
+ },
+ {
+  "f": 1903,
+  "sound": "success/rise",
+  "db": -17
+ },
+ {
+  "f": 1942,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -21,
+  "note": "the aerial pull-back"
+ }
+]

@@ -12,6 +12,11 @@ Purpose: every row came from a real failure; read it when setting up a project a
 | Two languages rendered at once: one dies with SIGTERM | both bundle at the same time | one language, then the other, never in parallel |
 | Remotion writes a silent audio track | render without audio | when muxing: `-map 0:v:0 -map 1:a:0` |
 | `tsc` breaks on draft files | stray `.ts` files inside `out/` | name drafts `.txt` |
+| `ENOSPC: no space left on device` while bundling | every `bundle()` leaves a `remotion-webpack-bundle-*` copy (with `public/`) in the system temp folder | `scripts/stills.mjs` now deletes its own; for old ones, with no render running: `find "$TMPDIR" -maxdepth 1 -name 'remotion-webpack-bundle-*' -mmin +60 -exec rm -rf {} +` |
+| `Frame NaN is not finite` from `stills.mjs` | zsh does not split `$FRAMES` into words | `${=FRAMES}` in zsh, or type the frame numbers |
+| earshot `KnobError: pitch 1 (1 Hz)` | a cue's `pitch` is a note in Hz, not a ratio | use `rate` (playback speed ratio) to make a sound higher or faster |
+| Gemini one-take reads slowly (raw < 2.6 words/s) and `voice_prep --wps 3.6` says tempo > 1.2 | the voice is sped up too much and sounds rushed | fit at `--wps 3.45` (the story checker's PACE floor is 3.4) |
+| A Hindi retake fixes the long lines and breaks others | a changed script is a new one-take request that re-paces every line | when only a line or two overrun and an earlier line left slack: same text, `audio/dub.py … --lead 5:0.85,6:0.85` (no request) |
 
 ## Engine
 | Symptom | Cause | Fix |
@@ -28,6 +33,11 @@ Purpose: every row came from a real failure; read it when setting up a project a
 ## Image
 | Symptom | Cause | Fix |
 |---|---|---|
+| A still is one flat dark colour | the camera is INSIDE a box (a post, a rail, a sign) | print `camAt(f).pos` and compare with the set's numbers; move the key or the part. Keep ≥ 0.5 m from every post a key sits near |
+| A dark slab fills a third of a fly-through | a sign or board on posts seen edge-on / from behind | mount signs high on a structure facing the camera path, not on posts beside it |
+| A moving machine (gantry, crane) sweeps through the camera | it starts or ends where the camera waits | run it away from the camera's keys; park it at the far end |
+| A faint dark blur just outside a close-up head (quality `vq1`) | the background depth of field gathers the thick ink into the blurred background | known limit of `vq1`; invisible at phone size. If a still shows it clearly, push the camera's focus `Q.focus` further or use `quality: "v1"` for that short |
+| A new short looks bare or flat next to its stills from before | it was built for the `v1` picture | dress every stop with `kit/set_dressing.ts`; judge stills with the default `vq1` |
 | A strip flickering in a corner or on the floor | two faces on the same plane (z-fighting) | walls 6 mm shorter, slabs 1 cm above the floor, decals at 3-4 mm |
 | Sky or a cut wall visible inside an interior | the set was closed only for the first camera key | check the whole camera path |
 | Empty or model-kit background | everything dressed the same, or nothing | dress what each shot's camera sees; ≥ 2 living things per shot |
@@ -62,3 +72,17 @@ Purpose: every row came from a real failure; read it when setting up a project a
 | The end does not close the loop | the last shot was planned without looking at f0 | last row of the sheet = same subject, centre, size and speed as f0 |
 | Fixing what no longer failed | outdated review list | confirm the fault is still there before touching it |
 | Effort spent on reading | whole guides, logs or images | grep sections, `tail` logs, look at ~800 px sheets and full-res crops |
+| Vehicles look like plastic toys | boxes and cylinders in one smooth colour, satin from the vq1 pass | `kit/real` (Sculta model, weathered PBR, `vqSkip`), see `references/real_vehicles.md` |
+| The frames look like a green screen | bare `buildLand` lawn, a few trees, neon grass | `forest()` three deep behind every set, `meadow()` with worn earth, boulders, `mud()` under vehicles, `naturalShore()` |
+| A glb from Sculta reads as garbage numbers | Float32Array made from a pooled Buffer's whole `.buffer` | slice at `byteOffset` (glb2json and `realModel` already do) |
+| A prop the script names never shows (the fish at the window) | it sits inside another mesh (the hull wall), or the camera key frames it for 1 frame and flies on | project it with the camera (`v.project(cam)` over a few frames in `npx tsx -e`); keep it ≥ 0.3 m outside any shell; use `follow(a, b, (f) => propAt(f), offset, fov, step)` for the whole line, not one `shot.at` |
+| The pilot's head hides inside a cockpit / tower | the floor is set from the model's real inside floor, but the toon is 1.45 m tall | put the floor so the head sits at the window's height; aim `head()` keys at the same height |
+| Underwater looks like a flat blue box | scene fog is set for air | override fog in the world's `update(F, night, cam)` when cam y < water (near ~1.5, far ~30), a BackSide shell cylinder, light shafts, a fill light at night (`shorts/turtle/sets.ts`) |
+| Dub: HTTP 429 "daily quota used up" | free tier: 10 requests/day for `gemini-3.8-flash-tts` | add `--model gemini-3.8-flash-lite-tts` (own quota, same voices); takes are cached, so later re-runs cost nothing |
+| Sky turns black far from the origin (sets 1 km away) | sky domes stayed at the world origin | fixed in kit: `scene.userData.skyDomes` follow the camera (`lights.ts` + `Short.tsx`) |
+| earshot fails on a long ambience bed | earshot renders at most 120 s in one sound | split beds over 110 s into 100 s pieces that overlap 1.5 s (see `shorts/rickenbacker/sfx.ts`) |
+| Full render times out on a long film | heavy multi-set world, 120 s per-frame limit | `--concurrency=3 --timeout=300000`; a 5-min 1080p film takes ~5-7 h on an M-series Mac |
+| "Frame NaN" from a stills loop in the shell | frame numbers passed through a shell variable | pass literal frame numbers to `scripts/stills.mjs` |
+| A house or wall swallows the interior set | outer shell boxed at the room's centre | put the outer box behind the room (z − d/2 − 3) and keep the open side toward the camera |
+| Camera inside a character's head on a close-up | close-up key at the subject's own position | key from `shot.*` with an offset, then check the still; `allowEmpty` only for real inserts |
+| Hindi dub far too long on a long-form film (lines run into each other) | calm storyteller --style + literal translation | ~25 % shorter Hindi lines + a "fast, punchy" --style (rickenbacker: 488 s → 286 s take) |

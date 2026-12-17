@@ -1,0 +1,4 @@
+# gunpowder keg: 0.55 m tall, base on z 0
+keg = revolve([(0, 0), (0.22, 0), (0.27, 0.27), (0.22, 0.55), (0, 0.55)], segs=36) | mat("keg_wood", color=(0.5, 0.34, 0.2), metallic=0.0, roughness=0.8)
+hoops = union([torus(r, 0.012, segs=36, rings=6) | move(0, 0, z) for (r, z) in [(0.225, 0.04), (0.262, 0.16), (0.262, 0.39), (0.225, 0.51)]]) | mat("iron_band", color=(0.16, 0.15, 0.14), metallic=0.8, roughness=0.6)
+clock = box(0.12, 0.04, 0.12, at=(0, -0.27, 0.36)) | add(cyl(0.04, 0.02, segs=20, axis=y, at=(0, -0.3, 0.36))) | mat("brass", color=(0.78, 0.6, 0.3), metallic=0.9, roughness=0.32)

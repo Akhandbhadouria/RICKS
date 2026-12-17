@@ -7,23 +7,26 @@
 import * as THREE from "three";
 import { ik2, type Pose3, type Face, type V3 } from "../skeleton";
 import { setShapeMode, hash01, outline3, mat2, illustrate, outline2, headGeo2, faceCap2, torsoGeo2, torsoR2, contactShadow, finishCloth, addCostume, bodyBuild, type Build, buildHat, buildHair2, stroke, ink2, type Costume, type ToonHat, type Pattern, type Hair2 } from "./look2";
+import { V5, V5_ENV_LIGHTING, RIG_V6, buildToonV5, type V5EnvPreset, type V5Lighting, type V5Mustache, type V5Hat } from "./look5";
 /** v2: one clean white face for the whole cast (the user's choice; the scene's light tints it) */
 export const FACE_TONE = "#F7F5F0";
 export type { Costume, ToonHat } from "./look2";
+export { V5, V5_ENV_LIGHTING, type V5EnvPreset, type V5Lighting, type V5Mustache, type V5Hat } from "./look5";
 
 // ---------------- styles ----------------
-export type Hair = "swoop" | "short" | "spiky" | "bob" | "bun" | "curly" | "ponytail" | "none";
-export type Outfit = "jacket" | "hoodie" | "explorer" | "engineer" | "scientist" | "historical" | "futuristic" | "sheriff" | "miner" | "tycoon" | "railway" | "shirt" | "pinshirt" | "sweater" | "dress";
+export type Hair = "swoop" | "short" | "spiky" | "bob" | "bun" | "curly" | "ponytail" | "long" | "pigtails" | "receding" | "bald" | "none" | "widow";
+export type Outfit = "jacket" | "hoodie" | "explorer" | "engineer" | "scientist" | "historical" | "futuristic" | "sheriff" | "miner" | "tycoon" | "railway" | "shirt" | "pinshirt" | "sweater" | "dress" | "prisoner" | "warden" | "guard" | "tech" | "soldier" | "vampire";
 export type Shoe = "sneaker" | "redSneaker" | "boot" | "dress" | "tech";
 export type Gear = "hardhat" | "goggles" | "glasses" | "visor" | "backpack" | "cape" | "coat" | "hood" | "toolbelt";
-/** look: "v1" (the approved 2026-12-13 toon) or "v2" (the illustrated finish: egg heads, bean torsos, thin limbs, L feet,
- *  3D costume details, rim light, baked AO, contact shadow; kit/character/toon/look2.ts). hat / costume: v2 only. */
-export type ToonLook = "v1" | "v2" | "v3";
-export interface ToonStyle { skin?: string; hair?: Hair; hairColor?: string; outfit?: Outfit; shoe?: Shoe; gear?: Gear[]; width?: number; pants?: string | null; seed?: number; /** v2: this character's own build (default: from its seed) */ build?: Build;
-  look?: ToonLook; hat?: ToonHat | null; hatColor?: string; costume?: Costume }
-/** the look a style gets when it names none: "v3" since 2026-12-14 (flat white face, jawline, head floating over a slim body, stick limbs; docs/char_refs/). Before: "v2" (approved 2026-12-13: white faces, broad rounded chins, a different build
- *  per seed, look2.ts). "v1" = the first toon look; shorts finished with it pin it with pinLook so they re-render the same. */
-export let DEFAULT_LOOK: ToonLook = "v3";   // approved 2026-12-14 (docs/char_refs/); v2 2026-12-13; v1 before
+/** look: "v5" (approved 2026-12-14 v5.3: organic pebble-oval head, cool porcelain skin, flat 2D pill torso, slim stick limbs,
+ *  L-bend feet, C-mitten hands, environment-aware cel-glow + chin AO; kit/character/toon/look5.ts), "v3", "v2", or "v1". */
+/** "v6" = v5 + the tent_hideout R&D upgrades (iter17, approved 2026-12-15): same-hue cloth shadows with a crisp terminator and sheen,
+ *  rounder fuller heads, thicker ink, features lower and tighter, flat white faces, bold redrawn hoodie/pinshirt/dress, key light from the sun. */
+export type ToonLook = "v1" | "v2" | "v3" | "v5" | "v6";
+export interface ToonStyle { skin?: string; skinColor?: string; hair?: Hair; hairColor?: string; mustache?: V5Mustache; outfit?: Outfit; shoe?: Shoe; gear?: Gear[]; glasses?: boolean; sweat?: boolean; intenseEyes?: boolean; /** v5/v6: a girl's look: lashes + blush */ lashes?: boolean; /** v6: cape lined red with a standing collar, pointed ears, fangs (look5.ts) */ vampire?: boolean; /** v5/v6: a flared skirt in this colour */ skirt?: string; /** v6: the dress outfit's colour */ dressColor?: string; /** v5/v6: a hair bow in this colour */ hairBow?: string; width?: number; pants?: string | null; seed?: number; /** v2: this character's own build (default: from its seed) */ build?: Build;
+  look?: ToonLook; hat?: V5Hat | null; hatColor?: string; costume?: Costume; env?: V5EnvPreset; lighting?: V5Lighting; lightDir?: V3; night?: number }
+/** the look a style gets when it names none: "v6" (v5.3 design + iter17 upgrades, approved 2026-12-15; look5.ts RIG_V6). */
+export let DEFAULT_LOOK: ToonLook = "v6";   // approved 2026-12-15; v5 (2026-12-14) / v3 / v2 / v1 preserved for pinLook
 export const setDefaultLook = (l: ToonLook) => { DEFAULT_LOOK = l; };
 /** keep a finished short on the look it was made with: every actor style without a look gets this one */
 export const pinLook = <A extends { style: unknown }, R extends { actors: A[] }>(look: ToonLook, castAt: (F: number) => R) => (F: number): R => {
@@ -36,7 +39,7 @@ export type ToonPose = Pose3 & { gripR?: "fist" | "point" | "open"; gripL?: "fis
 export const TOON = { headR: 0.56, torso: 0.95, upperArm: 0.4, forearm: 0.36, thigh: 0.46, shin: 0.46, limb: 0.05, ankleUp: 0.15, drop: 0.23, shoulderH: 0.8, shoulderX: 0.37, hipX: 0.15, width: 1.08, shoe: 1.25 };
 /** look v3: the body sits only 0.05 D lower than the pose (v2: 0.23), on 1.1 D legs: props in a v3 hand use toonDrop(style) */
 export const TOON3 = { drop: 0.05, thigh: 0.55, shin: 0.55 };
-export const toonDrop = (s?: { look?: ToonLook }) => ((s?.look ?? DEFAULT_LOOK) === "v3" ? TOON3.drop : TOON.drop);
+export const toonDrop = (s?: { look?: ToonLook }) => { const l = s?.look ?? DEFAULT_LOOK; return l === "v5" || l === "v6" ? V5.drop : l === "v3" ? TOON3.drop : TOON.drop; };
 export const SKINS = { peach: "#F2C9A6", light: "#F7D9C0", tan: "#D9A47A", brown: "#9C6A48", deep: "#6E4630" };
 
 // ---------------- shared materials / geometry ----------------
@@ -67,7 +70,7 @@ const Y = new THREE.Vector3(0, 1, 0);
 
 // ---------------- textures: clothes around the torso (u 0.5 = front, 0.25 = character's right), face decal ----------------
 type Paint = (r: (u0: number, u1: number, v0: number, v1: number, c: string) => void, g: CanvasRenderingContext2D) => void;
-const OUTFITS: Record<Outfit, { paint: Paint; glow?: Paint; sleeve: string; pants: string | null; shoe: Shoe; gear?: Gear[]; costume?: Costume; hat?: ToonHat }> = {
+const OUTFITS: Partial<Record<Outfit, { paint: Paint; glow?: Paint; sleeve: string; pants: string | null; shoe: Shoe; gear?: Gear[]; costume?: Costume; hat?: ToonHat }>> = {
   jacket: { sleeve: "#24426B", pants: null, shoe: "sneaker", paint: (r) => {
     r(0, 1, 0.3, 1, "#24426B"); r(0.445, 0.555, 0.32, 1, "#F1EEE8"); r(0.437, 0.447, 0.3, 0.97, "#F2B01E"); r(0.553, 0.563, 0.3, 0.97, "#F2B01E");
     r(0, 1, 0.3, 0.315, "#F2B01E"); r(0.6, 0.635, 0.72, 0.78, "#F2B01E"); r(0.605, 0.63, 0.735, 0.765, "#24426B"); r(0.585, 0.65, 0.45, 0.46, "#1b3354");
@@ -101,6 +104,14 @@ const OUTFITS: Record<Outfit, { paint: Paint; glow?: Paint; sleeve: string; pant
   tycoon: { sleeve: "#2B2B33", pants: "#2B2B33", shoe: "dress", hat: "bowler", costume: { buttons: "#d8b24a", nButtons: 3, buttonFrom: 0.36, buttonTo: 0.56, lapels: "#22222a", tie: "#7a1f2a", chain: "#e0b84a", flower: "#c0283a", pattern: "pinstripe", patternColor: "#55556a", stitch: true }, paint: (r) => {
     r(0, 1, 0, 1, "#2B2B33"); r(0.425, 0.575, 0.3, 1, "#2F5A44"); r(0.46, 0.54, 0.6, 1, "#F1EEE6"); r(0, 1, 0, 0.2, "#26262d"); } },
   /** a railway hand: a checked shirt, denim overalls with a bib and straps, a neckerchief, a striped cap */
+  /** a 1940s GI (added for ghost_army, 2026-12-15): olive field jacket, two flapped chest pockets, a webbing belt with a brass
+   *  buckle, a shoulder patch on the left sleeve side; wear it with hat: "helmet" (look5.ts) */
+  soldier: { sleeve: "#6E7B43", pants: "#5E6A3A", shoe: "boot", paint: (r) => {
+    r(0, 1, 0.24, 1, "#6E7B43"); r(0.497, 0.503, 0.3, 0.95, "#56602f"); r(0, 1, 0.9, 1, "#7d8a50");
+    r(0.37, 0.46, 0.6, 0.74, "#7f8c52"); r(0.54, 0.63, 0.6, 0.74, "#7f8c52"); r(0.37, 0.46, 0.7, 0.74, "#56602f"); r(0.54, 0.63, 0.7, 0.74, "#56602f");
+    for (let i = 0; i < 4; i++) r(0.493, 0.507, 0.36 + i * 0.14, 0.39 + i * 0.14, "#3d4422");
+    r(0.655, 0.765, 0.7, 0.88, "#2F5DA8"); r(0.68, 0.74, 0.74, 0.84, "#F2F0E6"); r(0.697, 0.723, 0.755, 0.825, "#C8302C");
+    r(0, 1, 0.24, 0.3, "#C2AE78"); r(0.475, 0.525, 0.23, 0.31, "#D9B24A"); r(0.487, 0.513, 0.25, 0.29, "#8a6a22"); r(0, 1, 0, 0.24, "#5E6A3A"); } },
   railway: { sleeve: "#B9A27A", pants: "#3F5F8F", shoe: "boot", hat: "railcap", costume: { suspenders: "#3F5F8F", pockets: "#36527c", pocketH: 0.3, scarf: "#c0392b", pattern: "check", patternColor: "#9c8660", stitch: true }, paint: (r) => {
     r(0, 1, 0, 1, "#B9A27A"); r(0, 1, 0, 0.48, "#3F5F8F"); r(0.4, 0.6, 0.48, 0.84, "#3F5F8F"); r(0.43, 0.57, 0.62, 0.74, "#36527c"); } },
   // ---- everyday outfits in the reference frames' design language (plain colour, a white collar, a few clean details) ----
@@ -243,13 +254,21 @@ const flatCache = new Map<string, THREE.MeshStandardMaterial>();
 const flatMat = (c: string) => { let m = flatCache.get(c); if (!m) { m = illustrate(new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, envMapIntensity: 0 }), 0, 1, 0.9, 0, true); flatCache.set(c, m); } return m; };
 // ---------------- the builder ----------------
 export function buildToon(pose: ToonPose, sty: ToonStyle): THREE.Group {
-  const look = sty.look ?? DEFAULT_LOOK, v2 = look !== "v1", L3 = look === "v3", seed0 = sty.seed ?? 1; setShapeMode(L3);
+  const look = sty.look ?? DEFAULT_LOOK;
+  if (look === "v5" || look === "v6") {
+    const oDef = OUTFITS[sty.outfit ?? "jacket"];
+    const v5Sty = { ...sty, hat: sty.hat === undefined ? (oDef?.hat ?? null) : sty.hat, gear: [...(oDef?.gear ?? []), ...(sty.gear ?? [])] };
+    const root = buildToonV5(pose, v5Sty, oDef?.paint, look === "v6" ? RIG_V6 : {});
+    if (pose.fx) fxSprite(root, pose.fx);
+    return root;
+  }
+  const v2 = look !== "v1", L3 = look === "v3", seed0 = sty.seed ?? 1; setShapeMode(L3);
   /** v3 (docs/char_refs/): a round head about 30 % of the height, a broad bean body as tall as the head, long thin legs */
   const HR = L3 ? 0.46 : TOON.headR;
   /** v2: soft matte everywhere (cloth, gloves, shoes, hats, buttons): no plastic shine */
   const CEL = L3 ? 1 : 0, M: typeof mat = v2 ? (c, rough = 0.86, extra = {}, key = "") => mat2(c, Math.max(0.82, rough), { ...extra, metalness: 0 }, key, false, CEL) : mat;   // v3: matte + cel
   const T = TOON, root = new THREE.Group(), out = L3 ? outline3() : v2 ? outline2() : outlineMat();
-  const O = OUTFITS[sty.outfit ?? "jacket"], skin = L3 ? "#FCFCFA" : v2 ? FACE_TONE : sty.skin ?? SKINS.peach, hairC = sty.hairColor ?? "#2B211D", gear = new Set([...(O.gear ?? []), ...(sty.gear ?? [])]);
+  const O = OUTFITS[sty.outfit ?? "jacket"] ?? OUTFITS.jacket!, skin = L3 ? "#FCFCFA" : v2 ? FACE_TONE : sty.skin ?? SKINS.peach, hairC = sty.hairColor ?? "#2B211D", gear = new Set([...(O.gear ?? []), ...(sty.gear ?? [])]);
   const pants = sty.pants === undefined ? O.pants : sty.pants, shoe = sty.shoe ?? O.shoe;
   const bv = v2 ? bodyBuild(sty.seed ?? 1, sty.build) : { tall: 1, girth: 1, head: 1 };   // v2: every character its own proportions
   const w = (sty.width ?? 1) * TOON.width * (L3 ? 0.84 * bv.girth : v2 ? 0.86 * bv.girth : 1), TK = 1, TH = TOON.torso * bv.tall * TK, SH = TOON.shoulderH * bv.tall * TK;
@@ -283,7 +302,8 @@ export function buildToon(pose: ToonPose, sty: ToonStyle): THREE.Group {
 
   // --- torso: painted clothes + 3D collar ---
   const oKey = sty.outfit ?? "jacket", costume: Costume | null = v2 ? { ...(COSTUME2[oKey] ?? {}), ...(O.costume ?? {}), ...(sty.costume ?? {}) } : null;
-  const hat: ToonHat | null = v2 ? (sty.hat === undefined ? O.hat ?? null : sty.hat) : null;
+  const rawHat = sty.hat === undefined ? O.hat ?? null : sty.hat;
+  const hat: ToonHat | null = v2 && rawHat && rawHat !== "officer" && rawHat !== "helmet" && rawHat !== "tricorn" && rawHat !== "none" ? rawHat : null;
   const pat: Pattern = costume?.pattern ?? null;
   const cover: Paint = (rr, gg) => { O.paint(rr, gg); if (!L3) return; const Zc = gg.canvas.width / 1024, px = gg.getImageData(Math.round(0.25 * 1024 * Zc), Math.round(512 * 0.68 * Zc), 1, 1).data; rr(0, 1, 0, 0.21, `rgb(${px[0]},${px[1]},${px[2]})`); rr(0, 1, 0, 0.018, `rgba(0,0,0,0.25)`); };
   const tex = v2 ? paintTex(`${oKey}|v2|${L3}|${pat}|${costume?.patternColor}|${!!costume?.stitch}`, cover, true, (gg) => finishCloth(gg, O.sleeve, pat, costume?.patternColor, !!costume?.stitch)) : paintTex(oKey, O.paint);
@@ -367,7 +387,7 @@ export function buildToon(pose: ToonPose, sty: ToonStyle): THREE.Group {
   if (v2) faceM.envMapIntensity = 0.06;
   faceM.userData.own = true; const fc = new THREE.Mesh(v2 ? faceCap2(HR, seed) : faceCap(), faceM); if (!v2) fc.scale.set(1, 0.98, 0.96); head.add(fc);
   if (!v2) for (const s of [-1, 1]) { const ear = add(G.sphere, M(skin, 0.62), head, true); ear.scale.set(v2 ? 0.045 : 0.055, v2 ? 0.085 : 0.1, v2 ? 0.065 : 0.075); ear.position.set(s * (v2 ? 0.545 : 0.55), -0.03, -0.02); }
-  const top = new THREE.Group(); top.scale.setScalar((HR / 0.5) * (v2 ? 1.04 : 1)); head.add(top); if (v2) { const h = sty.hair ?? "swoop", h2: Hair2 = hat ? "short" : h === "bob" ? "bob" : h === "bun" ? "bun" : h === "ponytail" ? "ponytail" : h === "curly" ? "curly" : h === "spiky" ? "spiky" : h === "none" ? "none" : "short";
+  const top = new THREE.Group(); top.scale.setScalar((HR / 0.5) * (v2 ? 1.04 : 1)); head.add(top); if (v2) { const h = sty.hair ?? "swoop", h2: Hair2 = hat ? "short" : h === "bob" ? "bob" : h === "bun" ? "bun" : h === "ponytail" ? "ponytail" : h === "curly" ? "curly" : h === "spiky" ? "spiky" : h === "none" || h === "bald" ? "none" : "short";
     buildHair2(head, h2, hairC, HR, seed, add, (c, rr) => (L3 ? flatMat(c) : mat2(c, rr, {}, "", false, CEL)), L3); }   // v2: one flat matte cap, a soft zigzag hairline
   else buildHair(top, hat ? "short" : sty.hair ?? "swoop", hairC, add, seed, M);
   if (hat) buildHat(top, hat, sty.hatColor, add, mat2);
@@ -394,9 +414,9 @@ export function buildToon(pose: ToonPose, sty: ToonStyle): THREE.Group {
 
 /** hair: a skull cap tilted back (hairline high in front, low at the nape) + chunky locks per style */
 function buildHair(head: THREE.Group, style: Hair, color: string, add: (g: THREE.BufferGeometry, m: THREE.Material, p?: THREE.Object3D, ink?: boolean) => THREE.Mesh, seed: number, M: typeof mat = mat) {
-  if (style === "none") return;
+  if (style === "none" || style === "bald") return;
   const m = M(color, 0.66), hl = M(new THREE.Color(color).lerp(new THREE.Color("#7a5038"), 0.14).getStyle(), 0.58);
-  const capFor: Record<Hair, number> = { swoop: 1.3, short: 1.2, spiky: 1.2, bob: 1.75, bun: 1.3, curly: 1.35, ponytail: 1.3, none: 0 };
+  const capFor: Record<Hair, number> = { swoop: 1.3, short: 1.2, spiky: 1.2, bob: 1.75, bun: 1.3, curly: 1.35, ponytail: 1.3, long: 1.75, pigtails: 1.3, receding: 1.2, bald: 0, none: 0, widow: 1.25 };
   const cap = add(new THREE.SphereGeometry(0.535, 40, 20, 0, Math.PI * 2, 0, capFor[style]), m, head, true); cap.rotation.x = -0.42; cap.position.set(0, 0.02, -0.02); cap.userData.geo = true;
   const lock = (x: number, y: number, z: number, sx: number, sy: number, sz: number, rx: number, ry: number, rz: number, mm = m) => { const l = add(G.sphere, mm, head, true); l.scale.set(sx, sy, sz); l.position.set(x, y, z); l.rotation.set(rx, ry, rz); return l; };
   /** a pointed lock from root (x, y, z on the cap) pointing along direction (dx, dy, dz), length len, thickness th */

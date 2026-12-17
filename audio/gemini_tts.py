@@ -57,6 +57,9 @@ def tts(text, voice, style=None, model=DEFAULT_MODEL, tries=6):
                 raise RuntimeError("no audio in response: " + json.dumps(d)[:300])
             raw, mime = r
             b = base64.b64decode(raw)
+            if len(b) < 4000:   # an empty or near-empty answer (seen 3x on 2026-12-17 on long one-take requests): ask again
+                if i < tries - 1: time.sleep(5); continue
+                raise RuntimeError(f"empty audio from the API ({len(b)} bytes) after {tries} tries")
             if b[:4] != b"RIFF":  # headerless L16 -> wrap
                 buf = io.BytesIO()
                 with wave.open(buf, "wb") as w:

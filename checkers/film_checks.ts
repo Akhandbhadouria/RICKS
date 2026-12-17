@@ -14,6 +14,7 @@ export type Opening = { name: string; /** world point on the opening's plane */ 
 export type FilmCheckSpec = {
   frames: number; width: number; height: number; camAt: (F: number) => Cam; keys: { f: number }[]; sweeps?: { f0: number; f1: number }[];
   castAt?: (F: number) => { actors: { id: string; pose: { hips: V3 } }[] }; dScale?: number; openings?: Opening[];
+  /** hard cuts declared on purpose (frames where the jump from F-1 to F is allowed) */ cuts?: number[];
   limits?: { maxMove?: number; perMetre?: number; maxTurn?: number; maxEmpty?: number; clearTop?: number; clearPost?: number };
   /** frame ranges where an empty frame is intended (a tilt up to the ceiling, an establishing view) */ allowEmpty?: [number, number][];
 };
@@ -27,7 +28,8 @@ export function filmChecks(s: FilmCheckSpec) {
   let pass = true; const line = (t: string, ok: boolean) => { lines.push(`${t} → ${ok ? "PASS" : "FAIL"}`); if (!ok) pass = false; };
   const inSweep = (F: number) => sweeps.some((w) => F > w.f0 && F <= w.f1);
   // cuts, stills, roll, field
-  const cc = checkCamera({ frames: s.frames, height: s.height, shot: s.camAt as never, cuts: [], sweeps, limits: { maxCuts: 0 } });
+  const cuts = s.cuts ?? [];   // hard cuts a short declares on purpose (croc_swamp's attack, like its reference); the benchmark declares none
+  const cc = checkCamera({ frames: s.frames, height: s.height, shot: s.camAt as never, cuts, sweeps, limits: { maxCuts: cuts.length } });
   lines.push(...cc.lines); if (!cc.pass) pass = false;
   // speed per key segment
   let prev = s.camAt(0); const bad: string[] = [];

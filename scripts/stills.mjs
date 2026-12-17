@@ -2,6 +2,8 @@
 //   node scripts/stills.mjs <short> <outdir> <scale> f1 f2 ...      e.g. node scripts/stills.mjs alcatraz out/s1 0.4 0 120 480
 // <short> is a folder in shorts/ (its index.ts registers a composition named like the folder in PascalCase, or set COMP=Name).
 // Also writes <outdir>/sheet.jpg (all stills side by side, frame numbers on top) when python3 with Pillow is around.
+// The bundle is a temp copy of the project with public/ (GBs once a few shorts have audio): it is deleted at the end, or every
+// run leaves one in the system temp folder (2026-12-15: 193 of them, 19 GB, filled the disk).
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
@@ -12,6 +14,8 @@ if (!short || !frames.length) { console.error("usage: node scripts/stills.mjs <s
 const id = process.env.COMP ?? short.split(/[_-]/).filter(Boolean).map((s) => s[0].toUpperCase() + s.slice(1)).join("");
 fs.mkdirSync(outdir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve(`shorts/${short}/index.ts`) });
+const dropBundle = () => { try { if (serveUrl.startsWith(path.sep) && path.basename(serveUrl).startsWith("remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true }); } catch { /* best effort */ } };
+process.on("exit", dropBundle);
 const inputProps = { captions: process.env.CAPTIONS !== "0", audio: false };
 const comp = await selectComposition({ serveUrl, id, inputProps, chromiumOptions: { gl: "angle" }, timeoutInMilliseconds: 120000 });
 for (const f of frames) {

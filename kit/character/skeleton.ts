@@ -24,6 +24,8 @@ export interface Face {
   brows?: { ang: number; height: number } | null;
   eyesY?: number;      // D, + is down
   talk?: MouthShape;   // with mouth "talk"
+  /** 0..1 anger flush (2026-12-16): the head turns red from the forehead down; ≥ 0.5 adds a popping vein (toon v5/v6) */
+  flush?: number;
   // --- optional face pieces; when missing the face is the standard one ---
   patch?: { p: number; raise?: number; tilt?: number };      // eye patch with strap: p = +1 over the character's left eye, −1 over the right one, in between = moving; raise (D) and tilt (rad)
   markEye?: { open: number; glow?: number; scale?: number; side?: 1 | -1 };   // side: the glowing eye goes on that HEALTHY eye (no slashV)

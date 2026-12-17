@@ -1,0 +1,236 @@
+[
+ {
+  "f": 0,
+  "sound": "hit/wood",
+  "db": -13,
+  "note": "frame 0 lands with a sound"
+ },
+ {
+  "f": 0,
+  "sound": "wind/mountain",
+  "dur": 54.233333333333334,
+  "db": -29,
+  "fade_in": 0.3,
+  "fade_out": 2,
+  "note": "high wind bed"
+ },
+ {
+  "f": 0,
+  "sound": "lawn_mower/run",
+  "dur": 40.93333333333333,
+  "db": -30,
+  "fade_in": 0.2,
+  "fade_out": 0.3,
+  "note": "the little engine idles (until it stops)"
+ },
+ {
+  "f": 7,
+  "sound": "whoosh/soft",
+  "dur": 0.45,
+  "db": -20,
+  "note": "pull back to the peak"
+ },
+ {
+  "f": 40,
+  "sound": "chirp/robin",
+  "db": -26,
+  "pan": -0.4
+ },
+ {
+  "f": 78,
+  "sound": "pop/soft",
+  "db": -15,
+  "note": "the plank lands on the mast"
+ },
+ {
+  "f": 82,
+  "sound": "helicopter/rotor",
+  "dur": 44.3,
+  "db": -27,
+  "fade_in": 0.8,
+  "fade_out": 1.5,
+  "note": "the rotor chop under everything while it turns"
+ },
+ {
+  "f": 235,
+  "sound": "whoosh/fast",
+  "db": -19,
+  "note": "the flat plank slices the air"
+ },
+ {
+  "f": 302,
+  "sound": "saw/wood",
+  "db": -17,
+  "dur": 1.4,
+  "note": "carving the blades"
+ },
+ {
+  "f": 320,
+  "sound": "tock/wood",
+  "db": -16,
+  "note": "the blades set at their tilt"
+ },
+ {
+  "f": 401,
+  "sound": "whoosh/soft",
+  "dur": 1,
+  "db": -20,
+  "note": "air pushed down"
+ },
+ {
+  "f": 429,
+  "sound": "rise/air",
+  "db": -17,
+  "note": "lift-off"
+ },
+ {
+  "f": 469,
+  "sound": "sting/soft",
+  "db": -19
+ },
+ {
+  "f": 534,
+  "sound": "whoosh/deep",
+  "db": -18,
+  "dur": 2.2,
+  "note": "the chair spins round"
+ },
+ {
+  "f": 601,
+  "sound": "ratchet/wrench",
+  "db": -16,
+  "note": "the tail bolted on"
+ },
+ {
+  "f": 658,
+  "sound": "pop/soft",
+  "db": -15
+ },
+ {
+  "f": 764,
+  "sound": "rise/air",
+  "db": -20
+ },
+ {
+  "f": 775,
+  "sound": "downlifter/sub_sink",
+  "db": -21
+ },
+ {
+  "f": 809,
+  "sound": "lock/latch",
+  "db": -15,
+  "note": "the stick clicks in"
+ },
+ {
+  "f": 893,
+  "sound": "whoosh/fast",
+  "db": -17,
+  "note": "fly forward"
+ },
+ {
+  "f": 969,
+  "sound": "land/dirt",
+  "db": -14,
+  "note": "touchdown on the rocks"
+ },
+ {
+  "f": 1011,
+  "sound": "hit/wood",
+  "db": -12,
+  "note": "the chair legs tip on the rock"
+ },
+ {
+  "f": 1013,
+  "sound": "thump/soft",
+  "db": -14
+ },
+ {
+  "f": 1062,
+  "sound": "metal/drop",
+  "db": -14,
+  "note": "the two tubes"
+ },
+ {
+  "f": 1074,
+  "sound": "hit/metal",
+  "db": -16,
+  "note": "it rights itself on the skids"
+ },
+ {
+  "f": 1151,
+  "sound": "rise/air",
+  "db": -18
+ },
+ {
+  "f": 1236,
+  "sound": "glitch/short",
+  "db": -18,
+  "note": "the engine dies"
+ },
+ {
+  "f": 1252,
+  "sound": "wind/gale",
+  "dur": 3.4,
+  "db": -24,
+  "fade_in": 0.4,
+  "fade_out": 0.6,
+  "note": "rushing air through the blades"
+ },
+ {
+  "f": 1344,
+  "sound": "land/dirt",
+  "db": -13,
+  "note": "safe touchdown on the pad"
+ },
+ {
+  "f": 1355,
+  "sound": "success/rise",
+  "db": -18
+ },
+ {
+  "f": 1380,
+  "sound": "chain/rattle",
+  "db": -17,
+  "note": "the rope ladder unrolls"
+ },
+ {
+  "f": 1398,
+  "sound": "switch/industrial",
+  "db": -16,
+  "note": "the searchlight"
+ },
+ {
+  "f": 1415,
+  "sound": "goat/bleat",
+  "db": -15,
+  "pan": 0.3,
+  "note": "the goat"
+ },
+ {
+  "f": 1443,
+  "sound": "goat/bleat",
+  "db": -13,
+  "pan": 0.3,
+  "rate": 0.9,
+  "note": "it won't get in"
+ },
+ {
+  "f": 1480,
+  "sound": "sting/reveal",
+  "db": -16,
+  "note": "every rescue helicopter"
+ },
+ {
+  "f": 1544,
+  "sound": "whoosh/soft",
+  "dur": 0.6,
+  "db": -19,
+  "note": "the aerial pull-back"
+ },
+ {
+  "f": 1556,
+  "sound": "success/rise",
+  "db": -17
+ }
+]

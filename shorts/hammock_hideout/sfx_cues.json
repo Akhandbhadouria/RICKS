@@ -1,0 +1,346 @@
+[
+ {
+  "f": 0,
+  "sound": "night/crickets",
+  "dur": 60.666666666666664,
+  "db": -27,
+  "fade_in": 0.1,
+  "fade_out": 2,
+  "note": "the backyard at night, all film (frame 0 lands on it)"
+ },
+ {
+  "f": 0,
+  "sound": "pop/soft",
+  "db": -16,
+  "note": "frame 0"
+ },
+ {
+  "f": 20,
+  "sound": "whoosh/soft",
+  "dur": 0.96,
+  "db": -20,
+  "note": "to dad on the porch"
+ },
+ {
+  "f": 92,
+  "sound": "swing/creak",
+  "dur": 1.4,
+  "rate": 1.2,
+  "db": -19,
+  "note": "dad's rocking chair"
+ },
+ {
+  "f": 124,
+  "sound": "whoosh/soft",
+  "dur": 1.14,
+  "db": -21,
+  "note": "in to dad"
+ },
+ {
+  "f": 134,
+  "sound": "pop/soft",
+  "db": -18,
+  "note": "the stare"
+ },
+ {
+  "f": 214,
+  "sound": "switch/small",
+  "db": -14,
+  "note": "the flashlight clicks on them"
+ },
+ {
+  "f": 253,
+  "sound": "ice/cubes",
+  "db": -15,
+  "note": "ice in his lemonade"
+ },
+ {
+  "f": 265,
+  "sound": "straw/bubbles",
+  "dur": 1,
+  "db": -18,
+  "note": "the sip"
+ },
+ {
+  "f": 273,
+  "sound": "step/lawn",
+  "events": 11,
+  "dur": 3.8,
+  "db": -19,
+  "note": "tiptoeing round the garage"
+ },
+ {
+  "f": 369,
+  "sound": "swing/creak",
+  "dur": 1.6,
+  "db": -19,
+  "note": "they sit in the hammock"
+ },
+ {
+  "f": 413,
+  "sound": "switch/industrial",
+  "dur": 1.2,
+  "db": -11,
+  "note": "the floodlight switch"
+ },
+ {
+  "f": 429,
+  "sound": "sting/reveal",
+  "db": -15,
+  "note": "the yard goes white"
+ },
+ {
+  "f": 509,
+  "sound": "jump/soft",
+  "db": -19,
+  "note": "out of the hammock"
+ },
+ {
+  "f": 521,
+  "sound": "whoosh/soft",
+  "dur": 0.48,
+  "db": -20,
+  "note": "to the oak"
+ },
+ {
+  "f": 537,
+  "sound": "hammer/nail",
+  "events": 3,
+  "dur": 2.6,
+  "db": -13,
+  "note": "hammering the platform"
+ },
+ {
+  "f": 637,
+  "sound": "metal/drop",
+  "rate": 0.8,
+  "db": -15,
+  "note": "the ladder dragged up"
+ },
+ {
+  "f": 657,
+  "sound": "hit/wood",
+  "db": -13,
+  "note": "the ladder hits the platform"
+ },
+ {
+  "f": 672,
+  "sound": "step/floorboard",
+  "events": 4,
+  "dur": 1.2,
+  "db": -17,
+  "note": "up the rungs"
+ },
+ {
+  "f": 691,
+  "sound": "pop/pluck",
+  "db": -14,
+  "note": "his head pops over the edge"
+ },
+ {
+  "f": 723,
+  "sound": "whoosh/rope",
+  "db": -14,
+  "note": "the rope thrown across"
+ },
+ {
+  "f": 751,
+  "sound": "door/creak",
+  "dur": 1.8,
+  "rate": 1.3,
+  "db": -19,
+  "note": "the bridge's ropes pull tight"
+ },
+ {
+  "f": 773,
+  "sound": "step/floorboard",
+  "events": 6,
+  "dur": 1.6,
+  "db": -18,
+  "note": "running across the planks"
+ },
+ {
+  "f": 825,
+  "sound": "step/floorboard",
+  "events": 8,
+  "dur": 2.7666666666666666,
+  "db": -16,
+  "note": "dad's slow steps across"
+ },
+ {
+  "f": 831,
+  "sound": "door/creak",
+  "dur": 2.2,
+  "rate": 0.9,
+  "db": -18,
+  "note": "the bridge creaks under him"
+ },
+ {
+  "f": 895,
+  "sound": "ice/cubes",
+  "db": -16,
+  "note": "not a drop spilled"
+ },
+ {
+  "f": 929,
+  "sound": "pop/soft",
+  "db": -15,
+  "note": "the thumbs-up"
+ },
+ {
+  "f": 971,
+  "sound": "whoosh/soft",
+  "dur": 0.87,
+  "db": -21,
+  "note": "to the roof's edge"
+ },
+ {
+  "f": 1065,
+  "sound": "shine/glint",
+  "db": -18,
+  "note": "the idea"
+ },
+ {
+  "f": 1075,
+  "sound": "swing/creak",
+  "dur": 9.233333333333333,
+  "db": -20,
+  "fade_in": 0.5,
+  "note": "the empty hammock rocking"
+ },
+ {
+  "f": 1077,
+  "sound": "whoosh/soft",
+  "dur": 1.74,
+  "db": -20,
+  "note": "down to the hammock"
+ },
+ {
+  "f": 1119,
+  "sound": "whoosh/soft",
+  "dur": 1.74,
+  "db": -21,
+  "note": "to the hammock"
+ },
+ {
+  "f": 1168,
+  "sound": "shine/sweep",
+  "db": -20,
+  "note": "asleep"
+ },
+ {
+  "f": 1211,
+  "sound": "pop/soft",
+  "db": -19
+ },
+ {
+  "f": 1237,
+  "sound": "whoosh/soft",
+  "dur": 1.2,
+  "db": -22,
+  "note": "one slow swing"
+ },
+ {
+  "f": 1295,
+  "sound": "pop/pluck",
+  "db": -18,
+  "note": "four seconds"
+ },
+ {
+  "f": 1332,
+  "sound": "sting/soft",
+  "db": -19
+ },
+ {
+  "f": 1378,
+  "sound": "land/soft",
+  "db": -14,
+  "note": "the boy lands"
+ },
+ {
+  "f": 1388,
+  "sound": "land/soft",
+  "db": -15,
+  "note": "she lands"
+ },
+ {
+  "f": 1400,
+  "sound": "land/heavy",
+  "db": -12,
+  "note": "dad lands"
+ },
+ {
+  "f": 1403,
+  "sound": "ice/cubes",
+  "db": -15,
+  "note": "...lemonade still in hand"
+ },
+ {
+  "f": 1466,
+  "sound": "swing/creak",
+  "dur": 1.5,
+  "rate": 0.85,
+  "db": -16,
+  "note": "he settles into the hammock"
+ },
+ {
+  "f": 1514,
+  "sound": "whoosh/rope",
+  "rate": 1.4,
+  "db": -19,
+  "note": "tugging the knots"
+ },
+ {
+  "f": 1557,
+  "sound": "swing/creak",
+  "dur": 1.8,
+  "db": -17,
+  "note": "push 1"
+ },
+ {
+  "f": 1582,
+  "sound": "swing/creak",
+  "dur": 1.8,
+  "db": -16,
+  "note": "push 2"
+ },
+ {
+  "f": 1604,
+  "sound": "swing/creak",
+  "dur": 1.8,
+  "db": -15,
+  "note": "push 3"
+ },
+ {
+  "f": 1645,
+  "sound": "snore/person",
+  "dur": 2.933333333333333,
+  "db": -15,
+  "fade_out": 1,
+  "note": "dad snoring"
+ },
+ {
+  "f": 1670,
+  "sound": "ice/cubes",
+  "db": -18
+ },
+ {
+  "f": 1701,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -20,
+  "note": "up to the roof"
+ },
+ {
+  "f": 1750,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -21,
+  "note": "the aerial pull-back"
+ },
+ {
+  "f": 1804,
+  "sound": "sting/reveal",
+  "db": -16
+ }
+]
