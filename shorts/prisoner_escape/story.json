@@ -1,0 +1,83 @@
+{
+  "title": "The Prisoner Who Escaped Every Night",
+  "premise": "A prisoner appears to vanish from his cell on security cameras every night, until the warden discovers the security technician is looping the footage to cover his own escape.",
+  "stakes": {
+    "line": 2,
+    "hero": "the prison warden",
+    "at_risk": "prison security and an impossible nightly escape",
+    "urgency": "every single night at midnight"
+  },
+  "big_question": {
+    "question": "How is the prisoner escaping every night and returning by morning without a trace?",
+    "asked": 1,
+    "answered": 13
+  },
+  "head_fake": {
+    "expected": "the prisoner has a hidden escape method or superpower",
+    "setup": 8,
+    "actual": "he never left his bed; the CCTV footage was being looped",
+    "turn": 10
+  },
+  "rehooks": [
+    {
+      "line": 4,
+      "closes": "the nightly disappearance",
+      "opens": "no tunnels, broken locks, or secret passages exist"
+    },
+    {
+      "line": 7,
+      "closes": "the failed search",
+      "opens": "the warden watches him personally at midnight"
+    },
+    {
+      "line": 10,
+      "closes": "the cell looks empty on screen",
+      "opens": "he is still sleeping inside the cell"
+    },
+    {
+      "line": 13,
+      "closes": "repeating footage",
+      "opens": "the real culprit behind the monitor"
+    }
+  ],
+  "turns": [2, 3, 6, 9, 10, 12, 13, 15],
+  "mechanism": {
+    "lines": [13, 15],
+    "simile": "like a movie reel stuck on repeat to make the cameras look broken"
+  },
+  "mocker": {
+    "line": 6,
+    "says": "Even stranger, the prisoner never asked to be released."
+  },
+  "dialogue_lines": [],
+  "plant_payoff": [
+    "the prisoner escaping every night -> the man watching the prisoners was the real criminal"
+  ],
+  "exaggeration": "the security monitor glitches and loops the empty cell while the prisoner sleeps peacefully inches away",
+  "facts": [
+    {
+      "claim": "Fictional mystery script provided verbatim by the user.",
+      "sources": ["user_prompt", "user_prompt_verbatim"]
+    }
+  ],
+  "simplified": "Single connected prison map with Cell 04, Corridor, and Security Control Room.",
+  "beats": [
+    { "line": 1, "show": "Close-up on prisoner in Cell 04 at night, pulling back to show bars and guard patrolling", "camera": "closeUp f0 -> wide cell", "hide": "security technician and looped monitor" },
+    { "line": 2, "show": "Morning light; prisoner sleeping peacefully in bed", "camera": "medium on bed", "hide": "security technician" },
+    { "line": 3, "show": "Night; glide to control room monitor showing empty cell", "camera": "medium on security monitor", "hide": "security technician" },
+    { "line": 4, "show": "Day; guard with flashlight inspecting walls, floor, ceiling", "camera": "crane/wide orbiting cell", "hide": "security technician" },
+    { "line": 5, "show": "Guard checking intact lock and solid floor", "camera": "medium on guard & bars", "hide": "security technician" },
+    { "line": 6, "show": "Prisoner calmly sitting in cell, unbothered", "camera": "closeUp on prisoner", "hide": "security technician" },
+    { "line": 7, "show": "Night; warden arrives in corridor watching Cell 04", "camera": "medium on warden", "hide": "security technician" },
+    { "line": 8, "show": "Prisoner climbs into bed and pulls blanket up", "camera": "medium on cell bed", "hide": "security technician" },
+    { "line": 9, "show": "Glide to security monitor showing empty cell", "camera": "closeUp on monitor", "hide": "security technician" },
+    { "line": 10, "show": "Warden rushes into Cell 04; prisoner is still asleep", "camera": "follow warden into cell", "hide": "security technician" },
+    { "line": 11, "show": "Warden back at security console checking recordings", "camera": "overShoulder warden at monitors", "hide": "security technician" },
+    { "line": 12, "show": "Monitor glitches and loops the same empty-cell clip", "camera": "closeUp on looping monitor", "hide": "security technician" },
+    { "line": 13, "show": "Warden realizes in shock; prisoner sleeps peacefully", "camera": "medium warden realization", "hide": "escape area" },
+    { "line": 14, "show": "Camera pans behind console to spliced cable and override", "camera": "wide control room", "hide": "escape hatch until line 15" },
+    { "line": 15, "show": "Reveal the security technician at the back console / escape hatch with duffel bag", "camera": "reveal wide -> medium on technician", "hide": "" },
+    { "line": 16, "show": "Prisoner calm in Cell 04", "camera": "medium on prisoner", "hide": "" },
+    { "line": 17, "show": "Technician caught/exposed in spotlight, aerial pull-back over whole prison", "camera": "closeUp technician -> aerial pull-back", "hide": "" }
+  ]
+}

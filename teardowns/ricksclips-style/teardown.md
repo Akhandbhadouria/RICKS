@@ -113,6 +113,6 @@ rounds, 10,000 samurai). Vocabulary is plain and physical; jokes are dry. (measu
 ## 5. Clashes with this channel's approved rules (the user decides)
 - **Cuts:** Rick's Clips cuts 7-20 times a minute; the user's approved benchmark (Alcatraz) uses 0 cuts. Kept: 0 cuts. The
   reference's longest, most-viewed takes show the one-camera way works; reveals become camera moves (cutaway, dive, whip).
-- **Captions:** Rick's are one word at a time; the approved kit captions are ≤ 4-word chunks with the spoken word in yellow. Kept
-  as approved; switching is one setting in `kit/film/Captions.tsx` if the user wants it.
+- **Captions:** Rick's are one word at a time; since 2026-12-15 the kit does the same by default (`kit/film/Captions.tsx`,
+  `FilmSpec.captionWords`, 1 = one word; finished shorts pin 4, the older chunks).
 - **Characters / look:** the reference uses flat-faced cylinder people; the approved toon cast stays.

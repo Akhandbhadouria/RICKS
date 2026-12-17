@@ -1,0 +1,75 @@
+{
+  "title": "The X That Y (25-45 chars, states the paradox, never the answer)",
+  "premise": "one sentence: the real mechanism and the paradox",
+  "stakes": {
+    "line": 2,
+    "hero": "who we root for (nameless, by role)",
+    "at_risk": "what is lost if he fails (concrete, visible)",
+    "urgency": "the clock"
+  },
+  "big_question": {
+    "question": "the question the hook makes the viewer ask",
+    "asked": 1,
+    "answered": 12
+  },
+  "head_fake": {
+    "expected": "what the viewer is led to expect",
+    "setup": 7,
+    "actual": "the logical surprise",
+    "turn": 8
+  },
+  "rehooks": [
+    {
+      "line": 4,
+      "closes": "…",
+      "opens": "…"
+    },
+    {
+      "line": 9,
+      "closes": "…",
+      "opens": "…"
+    }
+  ],
+  "turns": [
+    2,
+    5,
+    7,
+    10
+  ],
+  "mechanism": {
+    "lines": [
+      12,
+      14
+    ],
+    "simile": "like a …"
+  },
+  "mocker": {
+    "line": 6,
+    "says": "the one doubting line, ≤ 10 words"
+  },
+  "dialogue_lines": [
+    6
+  ],
+  "plant_payoff": [
+    "a word, number or framing from the hook that returns at the end"
+  ],
+  "exaggeration": "the one big exaggeration, and why",
+  "facts": [
+    {
+      "claim": "every claim the voice makes",
+      "sources": [
+        "url 1",
+        "url 2"
+      ]
+    }
+  ],
+  "simplified": "what is simplified (e.g. one hero stands for a team) and why it stays true",
+  "beats": [
+    {
+      "line": 1,
+      "show": "the act, whole, on its verbs",
+      "camera": "close-up f0 → pull back on the place's word",
+      "hide": "the answer"
+    }
+  ]
+}

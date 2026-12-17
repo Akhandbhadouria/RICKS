@@ -124,6 +124,8 @@ def normalize(x, target_lufs, mode="integrated", sr=SR):
 def _read_wav(path):
     try:
         w = wave.open(path, "rb")
+        if w.getsampwidth() == 4:  # 32-bit can be int OR float: Python 3.15's wave opens float WAVs too, so let scipy tell them apart
+            w.close(); raise wave.Error("32-bit")
     except wave.Error:  # float or extensible WAV: scipy reads it
         from scipy.io import wavfile
         sr, x = wavfile.read(path)

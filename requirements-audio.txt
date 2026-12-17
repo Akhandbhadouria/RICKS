@@ -1,0 +1,10 @@
+# .venv312 (Python 3.12): sound effects, voice prep, Whisper word times, the fear mix, the dub alignment.
+#   uv venv --python 3.12 .venv312 && uv pip install --python .venv312 -r requirements-audio.txt
+numpy>=2.1
+scipy>=1.14
+soundfile>=0.12
+pillow>=10
+faster-whisper==1.2.1
+kokoro-onnx==0.6.1
+onnxruntime>=1.20
+earshot @ git+https://github.com/Leonxlnx/earshot.git@7a7f7c5

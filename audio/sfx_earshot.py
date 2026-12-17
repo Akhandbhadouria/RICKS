@@ -70,6 +70,33 @@ def render(c, cache, api):
     return out
 
 
+def vox_cues(path, base):
+    """emotion vocals: each clip (public/<file>) cut to its cue's `max` with a 120 ms fade (the mixer's own cut is a 10 ms click),
+    written to vox_cut/ next to the cue sheet; returns resolved cues for the mixer"""
+    import numpy as np, wave
+    kit = os.path.dirname(HERE)
+    out = os.path.join(base, "vox_cut")
+    os.makedirs(out, exist_ok=True)
+    for old in os.listdir(out):
+        os.remove(os.path.join(out, old))
+    res = []
+    with open(path, encoding="utf-8") as fh:
+        vox = json.load(fh)
+    for i, c in enumerate(vox):
+        with wave.open(os.path.join(kit, "public", c["file"])) as w:
+            sr, ch = w.getframerate(), w.getnchannels()
+            x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, ch).mean(axis=1) / 32767
+        n = min(len(x), int(c["max"] * sr)); y = x[:n].copy(); f = min(n // 3, int(0.12 * sr))
+        if n < len(x) and f > 0:
+            y[-f:] *= np.linspace(1, 0, f) ** 1.5
+        fn = os.path.join(out, f"{i:03d}_{os.path.basename(c['file'])}")
+        with wave.open(fn, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((y * 32767).astype(np.int16).tobytes())
+        res.append({"f": c["f"], "db": c["db"], "pan": c["pan"], "file": os.path.relpath(fn, base)})
+    print(f"{len(res)} emotion vocals from {os.path.relpath(path)}")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cues", required=True, help="cue sheet (JSON list, keys above)")
@@ -78,6 +105,7 @@ def main():
     ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--cache", help="where takes are kept (default: sfx_cache next to the cue sheet)")
     ap.add_argument("--music", help="optional music bed, passed to the mixer")
+    ap.add_argument("--vox", help="emotion vocal cues (scripts/emotion_cues.ts → shorts/x/vox_cues.json), mixed in with the effects")
     ap.add_argument("--target", type=float, default=-14.0, help="mix loudness (LUFS)")
     a = ap.parse_args()
 
@@ -95,6 +123,8 @@ def main():
         r = {k: c[k] for k in ("f", "t", "db", "pan", "rate", "max") if k in c}
         r["file"] = os.path.relpath(render(c, cache, api), base)
         resolved.append(r)
+    if a.vox:
+        resolved += vox_cues(a.vox, base)
     mixed = os.path.join(base, "sfx_resolved.json")
     with open(mixed, "w", encoding="utf-8") as fh:
         json.dump(resolved, fh, indent=1)

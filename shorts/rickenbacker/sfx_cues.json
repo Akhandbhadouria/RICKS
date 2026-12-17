@@ -1,0 +1,979 @@
+[
+ {
+  "f": 0,
+  "sound": "splash/small",
+  "db": -14,
+  "note": "frame 0: the rafts slap the water"
+ },
+ {
+  "f": 0,
+  "dur": 10.333333333333334,
+  "sound": "waves/rocks",
+  "db": -27,
+  "fade_in": 0.2,
+  "fade_out": 1,
+  "note": "open sea (hook)"
+ },
+ {
+  "f": 300,
+  "dur": 7.433333333333334,
+  "sound": "crowd/cheer",
+  "db": -26,
+  "fade_in": 0.6,
+  "fade_out": 0.8,
+  "note": "the grandstand"
+ },
+ {
+  "f": 310,
+  "sound": "whoosh/soft",
+  "dur": 1.26,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 330,
+  "dur": 6.433333333333334,
+  "sound": "motorboat/run",
+  "db": -22,
+  "rate": 1.5,
+  "fade_in": 0.3,
+  "fade_out": 0.6,
+  "note": "race engines"
+ },
+ {
+  "f": 347,
+  "sound": "tyres/screech",
+  "db": -16,
+  "note": "the car into the bend"
+ },
+ {
+  "f": 380,
+  "sound": "crowd/cheer",
+  "db": -18
+ },
+ {
+  "f": 503,
+  "dur": 11.533333333333333,
+  "sound": "wind/open",
+  "db": -26,
+  "fade_in": 0.5,
+  "fade_out": 0.6,
+  "note": "the sky over the strip"
+ },
+ {
+  "f": 503,
+  "dur": 10.866666666666667,
+  "sound": "space_hum/ship",
+  "db": -24,
+  "rate": 1.4,
+  "fade_in": 0.5,
+  "fade_out": 0.6,
+  "note": "biplane engines drone"
+ },
+ {
+  "f": 523,
+  "sound": "pass/jet",
+  "db": -18,
+  "note": "the biplane takes off"
+ },
+ {
+  "f": 575,
+  "sound": "gunshot/rifle",
+  "db": -17,
+  "seed": 0,
+  "events": 3,
+  "dur": 0.5,
+  "note": "his guns"
+ },
+ {
+  "f": 585,
+  "sound": "boom/wide",
+  "db": -18,
+  "seed": 0,
+  "note": "the hit"
+ },
+ {
+  "f": 609,
+  "sound": "gunshot/rifle",
+  "db": -17,
+  "seed": 1,
+  "events": 3,
+  "dur": 0.5,
+  "note": "his guns"
+ },
+ {
+  "f": 619,
+  "sound": "boom/wide",
+  "db": -18,
+  "seed": 1,
+  "note": "the hit"
+ },
+ {
+  "f": 655,
+  "sound": "gunshot/rifle",
+  "db": -17,
+  "seed": 2,
+  "events": 3,
+  "dur": 0.5,
+  "note": "his guns"
+ },
+ {
+  "f": 665,
+  "sound": "boom/wide",
+  "db": -18,
+  "seed": 2,
+  "note": "the hit"
+ },
+ {
+  "f": 722,
+  "sound": "whoosh/soft",
+  "dur": 0.45,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 740,
+  "sound": "whoosh/deep",
+  "db": -17,
+  "note": "the loop"
+ },
+ {
+  "f": 816,
+  "sound": "pass/jet",
+  "db": -15,
+  "note": "the low pass"
+ },
+ {
+  "f": 849,
+  "dur": 4.066666666666666,
+  "sound": "fire/large",
+  "db": -22,
+  "fade_in": 0.6,
+  "fade_out": 0.5,
+  "note": "the burning wreck"
+ },
+ {
+  "f": 849,
+  "dur": 4.066666666666666,
+  "sound": "jungle/night",
+  "db": -28,
+  "fade_in": 0.6,
+  "fade_out": 0.5
+ },
+ {
+  "f": 908,
+  "sound": "fire/whoosh",
+  "db": -16,
+  "note": "the wreck flares"
+ },
+ {
+  "f": 959,
+  "sound": "whoosh/soft",
+  "dur": 0.75,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 961,
+  "dur": 5.1,
+  "sound": "room_tone/quiet",
+  "db": -30,
+  "fade_in": 0.3,
+  "fade_out": 0.4,
+  "note": "hospital room"
+ },
+ {
+  "f": 967,
+  "dur": 3.533333333333333,
+  "sound": "crackle/vinyl",
+  "db": -24,
+  "note": "the radio"
+ },
+ {
+  "f": 1006,
+  "sound": "sting/reveal",
+  "db": -15,
+  "note": "'dying'"
+ },
+ {
+  "f": 1042,
+  "sound": "whoosh/fast",
+  "db": -14
+ },
+ {
+  "f": 1073,
+  "sound": "glass/break",
+  "db": -10,
+  "note": "the jug smashes the radio"
+ },
+ {
+  "f": 1075,
+  "sound": "splash/small",
+  "db": -14
+ },
+ {
+  "f": 1103,
+  "sound": "success/rise",
+  "db": -17,
+  "note": "'Then he got well.'"
+ },
+ {
+  "f": 1114,
+  "dur": 28.9,
+  "sound": "wind/open",
+  "db": -26,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "note": "Hickam"
+ },
+ {
+  "f": 1114,
+  "dur": 28.9,
+  "sound": "forest/morning",
+  "db": -30,
+  "fade_in": 0.5,
+  "fade_out": 0.5
+ },
+ {
+  "f": 1121,
+  "sound": "whoosh/soft",
+  "dur": 0.51,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 1255,
+  "sound": "paper/page",
+  "db": -18,
+  "note": "the envelope"
+ },
+ {
+  "f": 1320,
+  "sound": "step/stone",
+  "db": -22,
+  "seed": 0
+ },
+ {
+  "f": 1334,
+  "sound": "step/stone",
+  "db": -22,
+  "seed": 1
+ },
+ {
+  "f": 1348,
+  "sound": "step/stone",
+  "db": -22,
+  "seed": 2
+ },
+ {
+  "f": 1362,
+  "sound": "step/stone",
+  "db": -22,
+  "seed": 3
+ },
+ {
+  "f": 1376,
+  "sound": "step/stone",
+  "db": -22,
+  "seed": 4
+ },
+ {
+  "f": 1390,
+  "sound": "step/stone",
+  "db": -22,
+  "seed": 5
+ },
+ {
+  "f": 1481,
+  "sound": "whoosh/soft",
+  "dur": 1.8299999999999998,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 1724,
+  "sound": "shine/blade",
+  "db": -17,
+  "note": "the brass octant glints"
+ },
+ {
+  "f": 1734,
+  "dur": 4.033333333333333,
+  "sound": "space_hum/ship",
+  "db": -19,
+  "rate": 1.2,
+  "fade_in": 0.4,
+  "fade_out": 0.6,
+  "note": "the first bomber's engines"
+ },
+ {
+  "f": 1785,
+  "sound": "tyres/screech",
+  "db": -11,
+  "note": "the brake locks"
+ },
+ {
+  "f": 1797,
+  "sound": "hit/metal",
+  "db": -16
+ },
+ {
+  "f": 1886,
+  "sound": "hurt/thud",
+  "db": -16,
+  "note": "the jolt"
+ },
+ {
+  "f": 1921,
+  "dur": 8.9,
+  "sound": "space_hum/ship",
+  "db": -18,
+  "rate": 1.1,
+  "fade_in": 0.8,
+  "fade_out": 0.4,
+  "note": "the second bomber's engines, then they die"
+ },
+ {
+  "f": 1991,
+  "sound": "whoosh/soft",
+  "dur": 0.9,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 2021,
+  "sound": "pass/jet",
+  "db": -14,
+  "note": "take-off"
+ },
+ {
+  "f": 2178,
+  "sound": "riser/dark",
+  "db": -16,
+  "note": "going in"
+ },
+ {
+  "f": 2188,
+  "dur": 101.5,
+  "sound": "waves/rocks",
+  "db": -25,
+  "fade_in": 1,
+  "fade_out": 1.5,
+  "note": "the sea, from the ditching to the home front",
+  "seed": 0
+ },
+ {
+  "f": 2220,
+  "sound": "splash/big",
+  "db": -8,
+  "note": "the ditching"
+ },
+ {
+  "f": 2220,
+  "sound": "boom/deep",
+  "db": -12
+ },
+ {
+  "f": 2278,
+  "sound": "bubble/rise",
+  "db": -18
+ },
+ {
+  "f": 2313,
+  "sound": "splash/small",
+  "db": -20,
+  "seed": 0,
+  "note": "climbing aboard"
+ },
+ {
+  "f": 2322,
+  "sound": "splash/small",
+  "db": -20,
+  "seed": 1,
+  "note": "climbing aboard"
+ },
+ {
+  "f": 2331,
+  "sound": "splash/small",
+  "db": -20,
+  "seed": 2,
+  "note": "climbing aboard"
+ },
+ {
+  "f": 2340,
+  "sound": "splash/small",
+  "db": -20,
+  "seed": 3,
+  "note": "climbing aboard"
+ },
+ {
+  "f": 2349,
+  "sound": "splash/small",
+  "db": -20,
+  "seed": 4,
+  "note": "climbing aboard"
+ },
+ {
+  "f": 2358,
+  "sound": "splash/small",
+  "db": -20,
+  "seed": 5,
+  "note": "climbing aboard"
+ },
+ {
+  "f": 2367,
+  "sound": "splash/small",
+  "db": -20,
+  "seed": 6,
+  "note": "climbing aboard"
+ },
+ {
+  "f": 2376,
+  "sound": "splash/small",
+  "db": -20,
+  "seed": 7,
+  "note": "climbing aboard"
+ },
+ {
+  "f": 2581,
+  "sound": "downlifter/sub_sink",
+  "db": -15,
+  "note": "the tail goes under"
+ },
+ {
+  "f": 2605,
+  "sound": "whoosh/soft",
+  "dur": 0.6599999999999999,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 2710,
+  "sound": "whoosh/soft",
+  "dur": 0.9,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 2828,
+  "sound": "saw/wood",
+  "db": -24,
+  "rate": 2,
+  "dur": 0.6,
+  "note": "the knife"
+ },
+ {
+  "f": 2924,
+  "sound": "chain/rattle",
+  "db": -24,
+  "rate": 0.6,
+  "note": "the rope pulls tight"
+ },
+ {
+  "f": 3220,
+  "dur": 8,
+  "sound": "wind/mountain",
+  "db": -26,
+  "fade_in": 1,
+  "fade_out": 1,
+  "note": "the freezing night"
+ },
+ {
+  "f": 3411,
+  "sound": "hit/drop",
+  "db": -12,
+  "note": "the shark bumps"
+ },
+ {
+  "f": 3442,
+  "sound": "hit/drop",
+  "db": -11
+ },
+ {
+  "f": 3470,
+  "sound": "pass/jet",
+  "db": -28,
+  "rate": 0.7,
+  "note": "a far engine"
+ },
+ {
+  "f": 3599,
+  "sound": "shot/pistol",
+  "db": -13,
+  "seed": 0,
+  "note": "a flare"
+ },
+ {
+  "f": 3631,
+  "sound": "shot/pistol",
+  "db": -13,
+  "seed": 1,
+  "note": "a flare"
+ },
+ {
+  "f": 3652,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 2,
+  "note": "a flare"
+ },
+ {
+  "f": 3657,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 3,
+  "note": "a flare"
+ },
+ {
+  "f": 3661,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 4,
+  "note": "a flare"
+ },
+ {
+  "f": 3666,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 5,
+  "note": "a flare"
+ },
+ {
+  "f": 3670,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 6,
+  "note": "a flare"
+ },
+ {
+  "f": 3675,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 7,
+  "note": "a flare"
+ },
+ {
+  "f": 3679,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 8,
+  "note": "a flare"
+ },
+ {
+  "f": 3684,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 9,
+  "note": "a flare"
+ },
+ {
+  "f": 3688,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 10,
+  "note": "a flare"
+ },
+ {
+  "f": 3693,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 11,
+  "note": "a flare"
+ },
+ {
+  "f": 3697,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 12,
+  "note": "a flare"
+ },
+ {
+  "f": 3702,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 13,
+  "note": "a flare"
+ },
+ {
+  "f": 3706,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 14,
+  "note": "a flare"
+ },
+ {
+  "f": 3711,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 15,
+  "note": "a flare"
+ },
+ {
+  "f": 3715,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 16,
+  "note": "a flare"
+ },
+ {
+  "f": 3720,
+  "sound": "shot/pistol",
+  "db": -19,
+  "seed": 17,
+  "note": "a flare"
+ },
+ {
+  "f": 3806,
+  "sound": "gun/reload",
+  "db": -16,
+  "note": "click: empty"
+ },
+ {
+  "f": 4119,
+  "sound": "punch/body",
+  "db": -20,
+  "note": "the anger lands"
+ },
+ {
+  "f": 4584,
+  "sound": "paper/page",
+  "db": -20
+ },
+ {
+  "f": 4633,
+  "sound": "wings/flap",
+  "db": -16,
+  "note": "the gull"
+ },
+ {
+  "f": 4663,
+  "sound": "thump/soft",
+  "db": -16
+ },
+ {
+  "f": 4768,
+  "sound": "whoosh/soft",
+  "dur": 0.7200000000000001,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 4892,
+  "sound": "whoosh/fast",
+  "db": -13
+ },
+ {
+  "f": 4894,
+  "sound": "wings/flap",
+  "db": -14
+ },
+ {
+  "f": 5188,
+  "dur": 34.69999999999999,
+  "sound": "waves/rocks",
+  "db": -25,
+  "fade_in": 1.5,
+  "fade_out": 1,
+  "note": "the sea, from the ditching to the home front",
+  "seed": 1
+ },
+ {
+  "f": 5309,
+  "sound": "splash/small",
+  "db": -14
+ },
+ {
+  "f": 5327,
+  "sound": "splash/small",
+  "db": -14,
+  "seed": 2
+ },
+ {
+  "f": 5347,
+  "dur": 15.366666666666667,
+  "sound": "rain/street",
+  "db": -18,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "the storm"
+ },
+ {
+  "f": 5347,
+  "dur": 15.366666666666667,
+  "sound": "wind/gale",
+  "db": -24,
+  "fade_in": 1,
+  "fade_out": 1
+ },
+ {
+  "f": 5373,
+  "sound": "thunder/crack",
+  "db": -12,
+  "note": "the sky opens"
+ },
+ {
+  "f": 5608,
+  "sound": "splash/big",
+  "db": -10,
+  "note": "the raft flips"
+ },
+ {
+  "f": 5732,
+  "sound": "bubble/rise",
+  "db": -16
+ },
+ {
+  "f": 6103,
+  "sound": "water/plop",
+  "db": -18,
+  "note": "Kaczmarczyk to the sea"
+ },
+ {
+  "f": 6239,
+  "sound": "whoosh/soft",
+  "dur": 1.26,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 6259,
+  "dur": 11.3,
+  "sound": "room_tone/quiet",
+  "db": -29,
+  "fade_in": 0.4,
+  "fade_out": 0.4,
+  "note": "Adelaide's room"
+ },
+ {
+  "f": 6287,
+  "sound": "paper/page",
+  "db": -16
+ },
+ {
+  "f": 6404,
+  "sound": "tock/wood",
+  "db": -20,
+  "events": 4,
+  "dur": 1.2,
+  "note": "the clock"
+ },
+ {
+  "f": 6478,
+  "sound": "phone/ring",
+  "db": -20,
+  "rate": 0.8
+ },
+ {
+  "f": 6548,
+  "sound": "whoosh/soft",
+  "dur": 1.2,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 6588,
+  "dur": 58.53333333333333,
+  "sound": "waves/rocks",
+  "db": -25,
+  "fade_in": 1,
+  "fade_out": 0.8
+ },
+ {
+  "f": 6782,
+  "sound": "saw/wood",
+  "db": -22,
+  "rate": 1.6,
+  "dur": 0.5,
+  "note": "the rope cut"
+ },
+ {
+  "f": 7402,
+  "sound": "splash/small",
+  "db": -22,
+  "seed": 5,
+  "note": "paddle"
+ },
+ {
+  "f": 7426,
+  "sound": "splash/small",
+  "db": -22,
+  "seed": 6,
+  "note": "paddle"
+ },
+ {
+  "f": 7432,
+  "dur": 7.4,
+  "sound": "waves/sand",
+  "db": -22,
+  "fade_in": 0.6,
+  "fade_out": 0.6,
+  "note": "the beach"
+ },
+ {
+  "f": 7450,
+  "sound": "splash/small",
+  "db": -22,
+  "seed": 7,
+  "note": "paddle"
+ },
+ {
+  "f": 7474,
+  "sound": "splash/small",
+  "db": -22,
+  "seed": 8,
+  "note": "paddle"
+ },
+ {
+  "f": 7492,
+  "sound": "land/dirt",
+  "db": -16,
+  "note": "the raft grounds"
+ },
+ {
+  "f": 7498,
+  "sound": "splash/small",
+  "db": -22,
+  "seed": 9,
+  "note": "paddle"
+ },
+ {
+  "f": 7522,
+  "sound": "splash/small",
+  "db": -22,
+  "seed": 10,
+  "note": "paddle"
+ },
+ {
+  "f": 7667,
+  "sound": "pass/jet",
+  "db": -16,
+  "note": "the patrol plane"
+ },
+ {
+  "f": 7832,
+  "sound": "space_hum/ship",
+  "db": -18,
+  "rate": 1.3,
+  "dur": 3,
+  "fade_out": 0.5,
+  "note": "the floatplane comes in"
+ },
+ {
+  "f": 7850,
+  "dur": 16.466666666666665,
+  "sound": "night/crickets",
+  "db": -32,
+  "fade_in": 1,
+  "fade_out": 0.5
+ },
+ {
+  "f": 7892,
+  "sound": "splash/big",
+  "db": -12,
+  "note": "touchdown"
+ },
+ {
+  "f": 8095,
+  "dur": 5.7,
+  "sound": "motorboat/run",
+  "db": -16,
+  "rate": 0.8,
+  "fade_in": 0.4,
+  "fade_out": 0.8,
+  "note": "taxiing like a speedboat"
+ },
+ {
+  "f": 8246,
+  "sound": "ship_horn/blast",
+  "db": -20,
+  "note": "the patrol boat"
+ },
+ {
+  "f": 8266,
+  "sound": "whoosh/soft",
+  "dur": 2.5,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 8334,
+  "dur": 20.8,
+  "sound": "room_tone/quiet",
+  "db": -29,
+  "fade_in": 0.4,
+  "fade_out": 0.5,
+  "note": "the Navy hospital"
+ },
+ {
+  "f": 8531,
+  "sound": "chirp/robin",
+  "db": -24,
+  "rate": 0.7,
+  "note": "the gull on the sill"
+ },
+ {
+  "f": 8600,
+  "sound": "whoosh/soft",
+  "dur": 0.8400000000000001,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 8674,
+  "sound": "whoosh/soft",
+  "dur": 1.3199999999999998,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 8754,
+  "sound": "punch/body",
+  "db": -22
+ },
+ {
+  "f": 8868,
+  "sound": "sting/soft",
+  "db": -16
+ },
+ {
+  "f": 8934,
+  "sound": "whoosh/soft",
+  "dur": 1.74,
+  "db": -21,
+  "note": "camera move"
+ },
+ {
+  "f": 8958,
+  "dur": 10.433333333333334,
+  "sound": "wind/open",
+  "db": -27,
+  "fade_in": 0.8,
+  "fade_out": 1.5,
+  "note": "the apron"
+ },
+ {
+  "f": 8958,
+  "dur": 10.433333333333334,
+  "sound": "bed/warm",
+  "db": -30,
+  "fade_in": 1.5,
+  "fade_out": 2,
+  "note": "a soft music bed under the ending"
+ },
+ {
+  "f": 9034,
+  "sound": "paper/page",
+  "db": -16,
+  "note": "the envelope changes hands"
+ },
+ {
+  "f": 9150,
+  "sound": "page/turn",
+  "db": -17
+ },
+ {
+  "f": 9202,
+  "sound": "success/rise",
+  "db": -19
+ }
+]

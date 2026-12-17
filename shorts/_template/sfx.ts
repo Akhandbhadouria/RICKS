@@ -2,9 +2,11 @@
 // and the camera, so a sound can never drift off its action. Levels (db) are against the voice: hits -8..-12, actions -13..-17,
 // steps -17..-20, whooshes -18..-22, beds -24..-30. Frame 0 must land with a sound. Find sounds: `earshot sounds --search WORDS`.
 //   npx tsx scripts/export_cues.ts _template && .venv312/bin/python -I audio/sfx_earshot.py --cues shorts/_template/sfx_cues.json --voice public/_template/voice_en.wav --out out/_template/_template_mix.wav
+//   emotion vocals (kit/sound): npx tsx scripts/emotion_cues.ts _template, then add --vox shorts/_template/vox_cues.json to the line above
 import { wordOf, FRAMES, FPS, CAM_KEYS, WALK } from "./layout";
 import { STEP_F } from "../../kit/character/motion";
 
+/** rate: playback speed ratio (1.2 = higher and faster) · pitch: a NOTE in Hz (e.g. 440), not a ratio */
 export type Cue = { f: number; sound: string; db?: number; dur?: number; events?: number; seed?: number; rate?: number; pitch?: number; pan?: number; fade_in?: number; fade_out?: number; note?: string };
 const s = (f: number) => f / FPS;
 /** a whoosh sized to the camera move that starts at f */

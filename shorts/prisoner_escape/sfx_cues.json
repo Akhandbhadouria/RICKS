@@ -1,0 +1,252 @@
+[
+  {
+    "f": 0,
+    "sound": "hit/metal",
+    "db": -12,
+    "note": "frame 0 hook impact"
+  },
+  {
+    "f": 0,
+    "sound": "wind/trees",
+    "dur": 57.53333333333333,
+    "db": -29,
+    "fade_in": 0.4,
+    "fade_out": 2,
+    "note": "prison night exterior bed"
+  },
+  {
+    "f": 14,
+    "sound": "step/stone",
+    "seed": 0,
+    "db": -19,
+    "note": "guard patrol step"
+  },
+  {
+    "f": 25,
+    "sound": "step/stone",
+    "seed": 1,
+    "db": -19,
+    "note": "guard patrol step"
+  },
+  {
+    "f": 36,
+    "sound": "step/stone",
+    "seed": 2,
+    "db": -19,
+    "note": "guard patrol step"
+  },
+  {
+    "f": 46,
+    "sound": "step/stone",
+    "seed": 3,
+    "db": -19,
+    "note": "guard patrol step"
+  },
+  {
+    "f": 57,
+    "sound": "step/stone",
+    "seed": 4,
+    "db": -19,
+    "note": "guard patrol step"
+  },
+  {
+    "f": 67,
+    "sound": "step/stone",
+    "seed": 5,
+    "db": -19,
+    "note": "guard patrol step"
+  },
+  {
+    "f": 247,
+    "sound": "whoosh/soft",
+    "dur": 0.765,
+    "db": -19,
+    "note": "glide to control room"
+  },
+  {
+    "f": 310,
+    "sound": "impact/swell",
+    "db": -14,
+    "note": "empty cell monitor shock"
+  },
+  {
+    "f": 327,
+    "sound": "whoosh/soft",
+    "dur": 0.765,
+    "db": -20,
+    "note": "glide back to cell"
+  },
+  {
+    "f": 359,
+    "sound": "hit/wood",
+    "db": -17,
+    "note": "knocking on wall"
+  },
+  {
+    "f": 452,
+    "sound": "hit/metal",
+    "db": -15,
+    "note": "checking iron lock"
+  },
+  {
+    "f": 597,
+    "sound": "whoosh/soft",
+    "dur": 1.4449999999999998,
+    "db": -20,
+    "note": "glide to warden"
+  },
+  {
+    "f": 664,
+    "sound": "impact/swell",
+    "db": -15,
+    "note": "midnight tension"
+  },
+  {
+    "f": 789,
+    "sound": "whoosh/soft",
+    "dur": 2.125,
+    "db": -19,
+    "note": "glide to monitor"
+  },
+  {
+    "f": 833,
+    "sound": "sting/reveal",
+    "db": -15,
+    "note": "empty cell again"
+  },
+  {
+    "f": 872,
+    "sound": "step/stone",
+    "seed": 20,
+    "db": -16,
+    "note": "warden rushing steps"
+  },
+  {
+    "f": 883,
+    "sound": "step/stone",
+    "seed": 21,
+    "db": -16,
+    "note": "warden rushing steps"
+  },
+  {
+    "f": 894,
+    "sound": "step/stone",
+    "seed": 22,
+    "db": -16,
+    "note": "warden rushing steps"
+  },
+  {
+    "f": 904,
+    "sound": "step/stone",
+    "seed": 23,
+    "db": -16,
+    "note": "warden rushing steps"
+  },
+  {
+    "f": 915,
+    "sound": "step/stone",
+    "seed": 24,
+    "db": -16,
+    "note": "warden rushing steps"
+  },
+  {
+    "f": 925,
+    "sound": "step/stone",
+    "seed": 25,
+    "db": -16,
+    "note": "warden rushing steps"
+  },
+  {
+    "f": 885,
+    "sound": "door/creak",
+    "db": -14,
+    "note": "cell gate open"
+  },
+  {
+    "f": 955,
+    "sound": "step/stone",
+    "seed": 40,
+    "db": -18,
+    "note": "warden back to console"
+  },
+  {
+    "f": 966,
+    "sound": "step/stone",
+    "seed": 41,
+    "db": -18,
+    "note": "warden back to console"
+  },
+  {
+    "f": 977,
+    "sound": "step/stone",
+    "seed": 42,
+    "db": -18,
+    "note": "warden back to console"
+  },
+  {
+    "f": 987,
+    "sound": "step/stone",
+    "seed": 43,
+    "db": -18,
+    "note": "warden back to console"
+  },
+  {
+    "f": 998,
+    "sound": "step/stone",
+    "seed": 44,
+    "db": -18,
+    "note": "warden back to console"
+  },
+  {
+    "f": 1134,
+    "sound": "impact/swell",
+    "db": -13,
+    "note": "looping footage realization"
+  },
+  {
+    "f": 1223,
+    "sound": "sting/reveal",
+    "db": -13,
+    "note": "footage override reveal"
+  },
+  {
+    "f": 1434,
+    "sound": "whoosh/soft",
+    "dur": 2.2,
+    "db": -19,
+    "note": "pan to technician"
+  },
+  {
+    "f": 1446,
+    "sound": "hit/metal",
+    "db": -11,
+    "note": "technician caught reveal"
+  },
+  {
+    "f": 1557,
+    "sound": "whoosh/soft",
+    "dur": 1.5866666666666667,
+    "db": -20,
+    "note": "glide to innocent prisoner"
+  },
+  {
+    "f": 1627,
+    "sound": "whoosh/soft",
+    "dur": 0.765,
+    "db": -19,
+    "note": "glide back to technician"
+  },
+  {
+    "f": 1704,
+    "sound": "sting/reveal",
+    "db": -12,
+    "note": "final twist sting"
+  },
+  {
+    "f": 1656,
+    "sound": "whoosh/soft",
+    "dur": 1.8983333333333334,
+    "db": -21,
+    "note": "final aerial pull-back"
+  }
+]

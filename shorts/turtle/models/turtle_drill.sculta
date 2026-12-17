@@ -1,0 +1,2 @@
+# the wood screw (auger) that pokes up from the tower, axis z, base on z 0
+shank = cyl(0.025, 0.5, segs=12, at=(0, 0, 0.25)) | add(cone(0.06, 0.005, 0.28, segs=16, z0=0.5)) | mat("iron_band", color=(0.16, 0.15, 0.14), metallic=0.8, roughness=0.6)

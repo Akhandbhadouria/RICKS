@@ -10,7 +10,7 @@ import { camAt } from "./camera";
 export const SPEC: FilmSpec = {
   width: WIDTH, height: HEIGHT, dScale: D_SCALE, words: WORDS,
   /** set after the sound step: copy out/<short>/<short>_mix.wav to public/<short>/mix_en.wav */ audio: "tent_hideout/mix_en.wav",
-  camAt, nightAt, hours: ["afternoon", "dawn"], mountWorld: mountSets, castAt: pinLook("v2", castAt),
+  camAt, nightAt, hours: ["afternoon", "dawn"], mountWorld: mountSets, castAt: pinLook("v2", castAt), quality: "v1", captionWords: 4,
   sea: { foam: [{ a: [MAINLAND.x[0], MAINLAND.z[1] + 1.2], b: [MAINLAND.x[1], MAINLAND.z[1] + 1.2], r: 2.6 }] },
 };
 export const TentHideout: React.FC<ShortProps> = (p) => <Short spec={SPEC} {...p} />;

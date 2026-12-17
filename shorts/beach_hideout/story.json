@@ -1,0 +1,204 @@
+{
+  "title": "The Sandcastle That Turned Into an Island",
+  "premise": "A couple wants one sunset alone at the beach; her vlogging best friend wrecks every hideout until the tide itself locks her out.",
+  "stakes": {
+    "line": 3,
+    "hero": "you and your girlfriend",
+    "at_risk": "one quiet sunset together",
+    "urgency": "the sun is setting and the tide is coming in"
+  },
+  "big_question": {
+    "question": "how do you lose the best friend for good?",
+    "asked": 1,
+    "answered": 17
+  },
+  "head_fake": {
+    "expected": "the raft finally gets you away from her",
+    "setup": 12,
+    "actual": "she follows on an inflatable flamingo, still filming",
+    "turn": 13
+  },
+  "rehooks": [
+    {
+      "line": 2,
+      "closes": "who comes along",
+      "opens": "the selfie stick"
+    },
+    {
+      "line": 4,
+      "closes": "the sunset clock",
+      "opens": "the castle"
+    },
+    {
+      "line": 5,
+      "closes": "the castle",
+      "opens": "she walks through walls"
+    },
+    {
+      "line": 7,
+      "closes": "the moat",
+      "opens": "pole vault"
+    },
+    {
+      "line": 9,
+      "closes": "the cave",
+      "opens": "roof caves in"
+    },
+    {
+      "line": 18,
+      "closes": "the tower",
+      "opens": "the seagull"
+    },
+    {
+      "line": 11,
+      "closes": "the land ideas",
+      "opens": "how to lose her"
+    },
+    {
+      "line": 13,
+      "closes": "the raft",
+      "opens": "the flamingo"
+    },
+    {
+      "line": 14,
+      "closes": "the chase",
+      "opens": "the tide trick"
+    }
+  ],
+  "turns": [
+    5,
+    7,
+    9,
+    13,
+    18
+  ],
+  "mechanism": {
+    "lines": [
+      14,
+      17
+    ],
+    "simile": "the tide turns the sandbar into a moat nobody can cross"
+  },
+  "mocker": {
+    "line": 10,
+    "says": "Is this a date or a dig site?"
+  },
+  "dialogue_lines": [
+    10
+  ],
+  "plant_payoff": [
+    "the selfie stick (line 2) loses its phone to a seagull (line 18)",
+    "the sunset before the tide (line 3) is watched at the end (line 19)",
+    "the drone lost in the waterfall: callback to the first short"
+  ],
+  "exaggeration": "she pole-vaults over a moat on a selfie stick and chases a raft on an inflatable flamingo",
+  "facts": [
+    {
+      "claim": "most coasts get two high tides a day, covering low beach and sandbars",
+      "sources": [
+        "https://oceanservice.noaa.gov/facts/twotides.html",
+        "https://www.britannica.com/science/tide"
+      ]
+    }
+  ],
+  "simplified": "a comedy story, not a true event; the only real-world claim is the tide (two high tides a day)",
+  "beats": [
+    {
+      "line": 1,
+      "show": "close on the couple on a beach towel; the best friend's selfie-stick phone pokes into frame between them",
+      "camera": "close-up, pull back to the beach on 'beach'"
+    },
+    {
+      "line": 2,
+      "show": "the friend filming everything on a long selfie stick; a quick flashback-style glance at the crashed drone joke",
+      "camera": "medium on the friend"
+    },
+    {
+      "line": 3,
+      "show": "the sun low over the sea, the waterline creeping up",
+      "camera": "wide sunset over the water",
+      "hide": "the lifeguard tower plan"
+    },
+    {
+      "line": 4,
+      "show": "the boy stacks a huge sandcastle, walls above their heads",
+      "camera": "crane up the castle walls"
+    },
+    {
+      "line": 5,
+      "show": "the friend walks through the wall, sand bursts, she plops between them",
+      "camera": "medium, sand spray"
+    },
+    {
+      "line": 6,
+      "show": "deep moat dug, seawater poured in with buckets",
+      "camera": "low angle across the moat"
+    },
+    {
+      "line": 7,
+      "show": "she pole-vaults over the moat on her selfie stick",
+      "camera": "follow her arc"
+    },
+    {
+      "line": 8,
+      "show": "tunnel into the dune, a cosy sand cave with a towel and a lantern",
+      "camera": "push into the tunnel"
+    },
+    {
+      "line": 9,
+      "show": "she sits on the dune, the roof collapses onto the couple",
+      "camera": "inside the cave looking up as it falls"
+    },
+    {
+      "line": 10,
+      "show": "the friend laughing, filming the couple buried in sand",
+      "camera": "medium on the friend"
+    },
+    {
+      "line": 11,
+      "show": "the couple dusting off sand, staring at the friend",
+      "camera": "close on the boy's face"
+    },
+    {
+      "line": 12,
+      "show": "the friend on a giant pink inflatable flamingo, paddling, filming",
+      "camera": "reveal the flamingo behind the raft"
+    },
+    {
+      "line": 13,
+      "show": "the friend on a giant pink inflatable flamingo, paddling, filming",
+      "camera": "reveal the flamingo behind the raft"
+    },
+    {
+      "line": 14,
+      "show": "the boy smiles at the rising water",
+      "camera": "close-up",
+      "hide": "the tide covering the sandbar"
+    },
+    {
+      "line": 15,
+      "show": "the beach at low tide with a sandbar and the old lifeguard tower; the sea rising",
+      "camera": "aerial over the sandbar"
+    },
+    {
+      "line": 16,
+      "show": "the couple climb the tower and pull the ladder up",
+      "camera": "low angle on the tower"
+    },
+    {
+      "line": 17,
+      "show": "the tide fills in around the tower; the sandbar vanishes; the flamingo blown back to shore",
+      "camera": "wide, water rising around the tower"
+    },
+    {
+      "line": 18,
+      "show": "the friend on shore; a seagull snatches her phone off the selfie stick",
+      "camera": "medium, the gull flies off with it"
+    },
+    {
+      "line": 19,
+      "show": "the couple on the tower watching the sun sink into the sea",
+      "camera": "aerial pull-back over the sunset sea"
+    }
+  ]
+}

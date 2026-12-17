@@ -1,0 +1,22 @@
+{
+  "channel": "@plottwist2407",
+  "file": "out/croc_swamp/croc_swamp_en.mp4",
+  "title": "TODO: 25-45 chars, Title Case: \"Why X Y\" / \"How X Y\" / \"The X That Y\" / \"This X Y\"",
+  "description": "TODO: the title again, nothing else (channel style)",
+  "tags": [],
+  "queries": [
+    "TODO query 1",
+    "TODO query 2",
+    "TODO query 3"
+  ],
+  "categoryId": "24",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "license": "youtube",
+  "embeddable": true,
+  "metadata_style": "ricks: title carries everything; description = title; no tags, no hashtags; Entertainment (24)"
+}

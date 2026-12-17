@@ -13,7 +13,7 @@ const I = PLACES.island, t0Swim = (wordOf(19, "it") - 3) / 30 + 3;
 export const SPEC: FilmSpec = {
   width: WIDTH, height: HEIGHT, dScale: D_SCALE, words: WORDS, audio: "alcatraz/mix_en.wav",
   camAt: (F) => camAt(F) as ReturnType<FilmSpec["camAt"]>, nightAt, hours: ["afternoon", "night"],
-  mountWorld: (root) => mountSets(root), castAt, characters: "card",  // the benchmark keeps its flat card cast
+  mountWorld: (root) => mountSets(root), castAt, characters: "card", quality: "v1", captionWords: 4,  // the benchmark keeps its flat card cast and the v1 picture
   sea: {
     // the current drags the swimmer out: the water flows +x from the moment he jumps in
     drift: (tt) => { const k = Math.max(0, tt - t0Swim); return [1.6 * k, -0.3 * k]; },

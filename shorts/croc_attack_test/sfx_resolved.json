@@ -1,0 +1,290 @@
+[
+ {
+  "f": 0,
+  "db": -15,
+  "file": "sfx_cache/606210295e51af.wav"
+ },
+ {
+  "f": 0,
+  "db": -27,
+  "file": "sfx_cache/8e80b855e5e670_f0.8_1.2.wav"
+ },
+ {
+  "f": 0,
+  "db": -33,
+  "file": "sfx_cache/77b32f1c8ed581_f0.8_1.2.wav"
+ },
+ {
+  "f": 68,
+  "db": -18,
+  "file": "sfx_cache/36eee8be47caeb.wav"
+ },
+ {
+  "f": 155,
+  "db": -21,
+  "file": "sfx_cache/0282d6e1389fa9.wav"
+ },
+ {
+  "f": 261,
+  "db": -16,
+  "file": "sfx_cache/1739b4356f5a5e.wav"
+ },
+ {
+  "f": 288,
+  "db": -25,
+  "file": "sfx_cache/1edfc5ec787e18_f0.8_1.2.wav"
+ },
+ {
+  "f": 293,
+  "db": -18,
+  "file": "sfx_cache/663cd658464e7e.wav"
+ },
+ {
+  "f": 352,
+  "db": -15,
+  "file": "sfx_cache/1b8f0aaebc67c8.wav"
+ },
+ {
+  "f": 372,
+  "db": -20,
+  "file": "sfx_cache/b2d2699fdf6c37.wav"
+ },
+ {
+  "f": 376,
+  "db": -28,
+  "file": "sfx_cache/be1035796c1bd7_f0.8_1.2.wav"
+ },
+ {
+  "f": 404,
+  "db": -14,
+  "file": "sfx_cache/aca7e90bb3a265_f0_0.6.wav"
+ },
+ {
+  "f": 428,
+  "db": -17,
+  "file": "sfx_cache/e628c050152a1f.wav"
+ },
+ {
+  "f": 482,
+  "db": -15,
+  "file": "sfx_cache/151b5a89fe1339.wav"
+ },
+ {
+  "f": 485,
+  "db": -16,
+  "file": "sfx_cache/016f06e51fb8bf.wav"
+ },
+ {
+  "f": 495,
+  "db": -27,
+  "file": "sfx_cache/ca7b0c11a9875a_f0.6_0.3.wav"
+ },
+ {
+  "f": 613,
+  "db": -17,
+  "file": "sfx_cache/bbf1628fea6333.wav"
+ },
+ {
+  "f": 705,
+  "db": -18,
+  "file": "sfx_cache/2a7e6148791410.wav"
+ },
+ {
+  "f": 754,
+  "db": -16,
+  "file": "sfx_cache/bfca9af9265b1b.wav"
+ },
+ {
+  "f": 781,
+  "db": -11,
+  "file": "sfx_cache/6c52cae29dd6ea.wav"
+ },
+ {
+  "f": 784,
+  "db": -14,
+  "file": "sfx_cache/62e5b9e0c185f9.wav"
+ },
+ {
+  "f": 828,
+  "db": -18,
+  "file": "sfx_cache/5a1091e99d8a11.wav"
+ },
+ {
+  "f": 900,
+  "db": -14,
+  "rate": 0.8,
+  "file": "sfx_cache/40949dab419cc7.wav"
+ },
+ {
+  "f": 914,
+  "db": -15,
+  "rate": 0.75,
+  "file": "sfx_cache/f4f044516371fb.wav"
+ },
+ {
+  "f": 957,
+  "db": -17,
+  "file": "sfx_cache/1025164c391e69.wav"
+ },
+ {
+  "f": 1018,
+  "db": -17,
+  "file": "sfx_cache/0b07a7905454e8.wav"
+ },
+ {
+  "f": 1041,
+  "db": -19,
+  "file": "sfx_cache/d5eb08427918c0.wav"
+ },
+ {
+  "f": 1111,
+  "db": -20,
+  "file": "sfx_cache/1ea91d1be2591e.wav"
+ },
+ {
+  "f": 1153,
+  "db": -24,
+  "file": "sfx_cache/c7d086e47a7173_f0.8_1.2.wav"
+ },
+ {
+  "f": 1245,
+  "db": -10,
+  "file": "sfx_cache/41d8de4686a665.wav"
+ },
+ {
+  "f": 1255,
+  "db": -14,
+  "file": "sfx_cache/148baf0222c321.wav"
+ },
+ {
+  "f": 1288,
+  "db": -14,
+  "file": "sfx_cache/e628c050152a1f.wav"
+ },
+ {
+  "f": 1304,
+  "db": -13,
+  "file": "sfx_cache/4fac67b2e436fc.wav"
+ },
+ {
+  "f": 1368,
+  "db": -13,
+  "file": "sfx_cache/748f3278ed395c.wav"
+ },
+ {
+  "f": 1390,
+  "db": -18,
+  "file": "sfx_cache/2f9219fef8418e.wav"
+ },
+ {
+  "f": 1448,
+  "db": -19,
+  "file": "sfx_cache/7d03832b8df3f7.wav"
+ },
+ {
+  "f": 1515,
+  "db": -22,
+  "file": "sfx_cache/abf3a557ecece2_f1.5_1.5.wav"
+ },
+ {
+  "f": 1609,
+  "db": -29,
+  "file": "sfx_cache/79023c9e8c7815_f0.8_1.2.wav"
+ },
+ {
+  "f": 1677,
+  "db": -18,
+  "file": "sfx_cache/749d76be4724ad.wav"
+ },
+ {
+  "f": 1722,
+  "db": -16,
+  "file": "sfx_cache/fed2bc0fb3586a.wav"
+ },
+ {
+  "f": 1795,
+  "db": -19,
+  "file": "sfx_cache/83838cfae1c87e.wav"
+ },
+ {
+  "f": 1850,
+  "db": -18,
+  "file": "sfx_cache/5ddee6f5bc046f.wav"
+ },
+ {
+  "f": 1903,
+  "db": -17,
+  "file": "sfx_cache/e6beb66638feb9.wav"
+ },
+ {
+  "f": 1942,
+  "db": -21,
+  "file": "sfx_cache/0a4e880db09912.wav"
+ },
+ {
+  "f": 58,
+  "db": -18.2,
+  "pan": -0.38,
+  "file": "vox_cut/000_A_gasp_0.wav"
+ },
+ {
+  "f": 350,
+  "db": -16.5,
+  "pan": -0.03,
+  "file": "vox_cut/001_A_gasp_1.wav"
+ },
+ {
+  "f": 406,
+  "db": -15,
+  "pan": -0.01,
+  "file": "vox_cut/002_A_grunt_0.wav"
+ },
+ {
+  "f": 571,
+  "db": -19.9,
+  "pan": -0.28,
+  "file": "vox_cut/003_A_giggle_1.wav"
+ },
+ {
+  "f": 760,
+  "db": -22.1,
+  "pan": 0.02,
+  "file": "vox_cut/004_A_giggle_0.wav"
+ },
+ {
+  "f": 780,
+  "db": -17.6,
+  "pan": -0.01,
+  "file": "vox_cut/005_A_gasp_1.wav"
+ },
+ {
+  "f": 1006,
+  "db": -17.6,
+  "pan": -0.04,
+  "file": "vox_cut/006_A_grunt_2.wav"
+ },
+ {
+  "f": 1144,
+  "db": -16,
+  "pan": -0.07,
+  "file": "vox_cut/007_A_sigh_0.wav"
+ },
+ {
+  "f": 1228,
+  "db": -18.6,
+  "pan": -0.23,
+  "file": "vox_cut/008_A_gasp_0.wav"
+ },
+ {
+  "f": 1295,
+  "db": -19.2,
+  "pan": -0.21,
+  "file": "vox_cut/009_A_grunt_0.wav"
+ },
+ {
+  "f": 1799,
+  "db": -22.8,
+  "pan": 0.03,
+  "file": "vox_cut/010_A_giggle_0.wav"
+ }
+]

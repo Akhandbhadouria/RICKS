@@ -1,0 +1,315 @@
+{
+  "title": "The Seagull That Saved 7 Men at Sea",
+  "premise": "In 1942 a B-17 carrying Eddie Rickenbacker ditched in the Pacific; eight men drifted on three rafts with four oranges and no water, and a seagull, rain, a stubborn wife and Rickenbacker's anger kept seven of them alive.",
+  "format": "long-form 16:9, 1066 words, one narrator",
+  "stakes": {
+    "line": 27,
+    "hero": "Eddie Rickenbacker and his seven men",
+    "at_risk": "their lives: no water, four oranges, three tiny rafts",
+    "urgency": "a man dies of thirst in days; the search is about to stop"
+  },
+  "big_question": {
+    "question": "what saved these men, if not what you would guess?",
+    "asked": 1,
+    "answered": 123
+  },
+  "head_fake": {
+    "expected": "the hero keeps his men alive by being kind and brave",
+    "setup": 54,
+    "actual": "he keeps them alive by being mean, so they live to spite him",
+    "turn": 55
+  },
+  "rehooks": [
+    {
+      "line": 31,
+      "closes": "the bomber is gone",
+      "opens": "four oranges, eight men: how do you split them?"
+    },
+    {
+      "line": 46,
+      "closes": "the sea is cooking them",
+      "opens": "a plane: will it see them?"
+    },
+    {
+      "line": 54,
+      "closes": "the flares are gone",
+      "opens": "his strange way of keeping them alive"
+    },
+    {
+      "line": 66,
+      "closes": "they are starving",
+      "opens": "something lands on his head"
+    },
+    {
+      "line": 83,
+      "closes": "food and water found",
+      "opens": "the raft flips"
+    },
+    {
+      "line": 94,
+      "closes": "seven left",
+      "opens": "the search is about to stop"
+    },
+    {
+      "line": 100,
+      "closes": "one more week",
+      "opens": "Cherry's gamble: brave or crazy?"
+    },
+    {
+      "line": 108,
+      "closes": "the radioman is dying",
+      "opens": "a smudge on the horizon"
+    },
+    {
+      "line": 130,
+      "closes": "what saved them",
+      "opens": "what was the secret message?"
+    }
+  ],
+  "turns": [
+    3,
+    5,
+    8,
+    11,
+    13,
+    16,
+    18,
+    24,
+    31,
+    39,
+    46,
+    54,
+    56,
+    66,
+    67,
+    71,
+    73,
+    80,
+    83,
+    86,
+    94,
+    100,
+    104,
+    108,
+    113,
+    116,
+    118,
+    129,
+    130
+  ],
+  "mechanism": {
+    "lines": [
+      74,
+      79
+    ],
+    "simile": "the bird's guts turn a useless hook into a fishing line"
+  },
+  "mocker": {
+    "line": 56,
+    "says": "Mean? To starving men?"
+  },
+  "dialogue_lines": [],
+  "plant_payoff": [
+    "24 days lost at sea",
+    "what saved these eight men",
+    "the secret message for MacArthur",
+    "four oranges",
+    "the octant / finding an island"
+  ],
+  "exaggeration": "the seagull landing on the head of the one man who would grab it, played as a slow, silent freeze before the grab",
+  "facts": [
+    {
+      "claim": "Rickenbacker was the top American fighter ace of WWI",
+      "sources": [
+        "https://aerocorner.com/blog/eddie-rickenbacker/",
+        "https://militaryhistorynow.com/2023/05/15/i-guess-his-number-wasnt-up-yet-inside-the-death-defying-life-of-flying-ace-eddie-rickenbacker/"
+      ]
+    },
+    {
+      "claim": "1941 airliner crash near Atlanta; a radio (Walter Winchell) said he was dying; he threw a water pitcher at it (his own account)",
+      "sources": [
+        "https://time.com/archive/6837842/business-eddie-rickenbacker-1890-1973",
+        "https://militaryhistorynow.com/2023/05/15/i-guess-his-number-wasnt-up-yet-inside-the-death-defying-life-of-flying-ace-eddie-rickenbacker/"
+      ]
+    },
+    {
+      "claim": "October 1942, aged 52, carrying a secret message for MacArthur, B-17 from Hawaii toward Canton Island with 8 aboard",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/"
+      ]
+    },
+    {
+      "claim": "first takeoff aborted, crew moved to another B-17; the octant was thrown out of true, causing the navigation error",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://www.baaa-acro.com/index.php/node/542848"
+      ],
+      "note": "cause of the first failure differs (brakes, hydraulic line, ground loop): script says only 'breaks down'"
+    },
+    {
+      "claim": "ditched, eight men in three rafts, four oranges stretched to day eight",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://www.wearethemighty.com/history/how-world-war-i-ace-eddie-rickenbacker-survived-24-days-at-sea/"
+      ]
+    },
+    {
+      "claim": "planes passed overhead without seeing them; sun, cold, sharks",
+      "sources": [
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/",
+        "https://www.defensemedianetwork.com/stories/eddie-rickenbacker-adrift-in-the-pacific-ocean/"
+      ]
+    },
+    {
+      "claim": "he taunted the men; some swore to live for the pleasure of burying him at sea",
+      "sources": [
+        "Rickenbacker, Seven Came Through (1943)",
+        "https://www.wearethemighty.com/history/how-world-war-i-ace-eddie-rickenbacker-survived-24-days-at-sea/"
+      ],
+      "note": "his own account"
+    },
+    {
+      "claim": "day eight: a seagull landed on his head, he caught it, they divided it, used part as bait and caught fish; rain that evening",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/"
+      ]
+    },
+    {
+      "claim": "Bartek read from a New Testament and the men prayed",
+      "sources": [
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/",
+        "https://www.defensemedianetwork.com/stories/eddie-rickenbacker-adrift-in-the-pacific-ocean/"
+      ]
+    },
+    {
+      "claim": "Kaczmarczyk died on day 13 from salt water and starvation, buried at sea",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/"
+      ]
+    },
+    {
+      "claim": "press reported him dead; after two weeks his wife convinced the military to extend the search another week",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://www.wearethemighty.com/history/how-world-war-i-ace-eddie-rickenbacker-survived-24-days-at-sea/"
+      ],
+      "note": "some accounts credit Gen. Hap Arnold"
+    },
+    {
+      "claim": "Cherry paddled off alone; a Navy patrol plane spotted him on the evening of Nov 12",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://dynamic-rsnz.natlib.govt.nz/newspapers/WAITA19421114.2.12"
+      ]
+    },
+    {
+      "claim": "the second raft reached an island; natives took them to a missionary",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://tighar.org/smf/index.php/topic,1426.msg30326.html"
+      ]
+    },
+    {
+      "claim": "Nov 13, a Kingfisher (Lt. Eadie) landed; one man inside, Rickenbacker and another strapped to the wing; taxied to a PT boat in the dark",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://fly.historicwings.com/?p=4756"
+      ],
+      "note": "sources differ on whether Bartek or Adamson rode on the wing; script names only Rickenbacker"
+    },
+    {
+      "claim": "24 days at sea",
+      "sources": [
+        "https://www.wearethemighty.com/history/how-world-war-i-ace-eddie-rickenbacker-survived-24-days-at-sea/",
+        "https://nevadaappeal.com/news/2014/aug/14/war-hero-survives-24-days-at-sea-in-a-life-raft"
+      ],
+      "note": "counts vary 22-24 by how days are counted"
+    },
+    {
+      "claim": "he went on and delivered the message to MacArthur; never disclosed its content",
+      "sources": [
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/",
+        "https://www.defensemedianetwork.com/stories/eddie-rickenbacker-adrift-in-the-pacific-ocean/"
+      ]
+    },
+    {
+      "claim": "race car driver called Fast Eddie, raced in the Indianapolis 500; 26 victories, top US ace, Medal of Honor",
+      "sources": [
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196753/capt-edward-v-rickenbacker/",
+        "https://www.aol.com/columbus-eddie-rickenbacker-race-car-100101240.html"
+      ]
+    },
+    {
+      "claim": "fired all 18 flares at a passing plane with no response",
+      "sources": [
+        "https://www.americanheritage.com/lost-sea-24-days",
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/"
+      ]
+    },
+    {
+      "claim": "rafts tied together with rope",
+      "sources": [
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/",
+        "https://www.defensemedianetwork.com/stories/eddie-rickenbacker-adrift-in-the-pacific-ocean/"
+      ],
+      "note": "from search results, not read in full"
+    },
+    {
+      "claim": "after the rain the lead raft (Cherry) capsized; flares, medical kit and gear lost",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://www.americanheritage.com/lost-sea-24-days"
+      ]
+    },
+    {
+      "claim": "Whittaker and De Angelis paddled to an island in time to save the unconscious radioman",
+      "sources": [
+        "https://www.americanheritage.com/lost-sea-24-days",
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html"
+      ]
+    },
+    {
+      "claim": "Kingfisher taxied over 30 minutes in the dark to a PT boat; survivors treated at the Navy hospital, Pago Pago, American Samoa",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://www.americanheritage.com/lost-sea-24-days"
+      ]
+    },
+    {
+      "claim": "Rickenbacker lost dozens of pounds (40-80 lb by source)",
+      "sources": [
+        "https://www.americanheritage.com/lost-sea-24-days",
+        "https://www.foxnews.com/us/this-world-war-i-ace-went-on-to-survive-two-plane-crashes-and-22-days-lost-at-sea"
+      ]
+    },
+    {
+      "claim": "called the Ace of Aces",
+      "sources": [
+        "https://www.kirtland.af.mil/News/Article-Display/Article/389317/this-week-in-history-rickenbacker-attacks-7-german-aircraft/",
+        "https://www.historynet.com/americas-top-wwi-ace"
+      ]
+    },
+    {
+      "claim": "seagull used as bait, two fish caught",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://historynet.com/eddie-rickenbacker-and-six-other-people-survive-a-b-17-crash-and-three-weeks-lost-in-the-pacific-ocean/"
+      ]
+    },
+    {
+      "claim": "seven of eight survived; Rickenbacker wrote Seven Came Through (1943)",
+      "sources": [
+        "https://pacificwrecks.com/aircraft/b-17/40-3089.html",
+        "https://www.americanheritage.com/lost-sea-24-days"
+      ]
+    }
+  ],
+  "simplified": [
+    "'the Army handed him a secret message' (it came via Secretary of War Stimson)",
+    "first plane 'breaks down' instead of naming the disputed failure",
+    "Cherry's day number and the second raft's date left out, because sources disagree"
+  ]
+}

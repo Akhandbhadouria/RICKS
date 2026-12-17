@@ -1,0 +1,53 @@
+// turtle · SOUND EFFECTS (earshot, audio/sfx_earshot.py): every cue is computed from the SAME frame numbers as the animation.
+// Levels (db) against the voice: hits -8..-12, actions -13..-17, steps -17..-20, whooshes -18..-22, beds -24..-30. Frame 0 lands on a sound.
+import { wordOf, SENT, FRAMES, FPS, CAM_KEYS, BOOM_F } from "./layout";
+export type Cue = { f: number; sound: string; db?: number; dur?: number; events?: number; seed?: number; rate?: number; pitch?: number; pan?: number; fade_in?: number; fade_out?: number; note?: string };
+const s = (f: number) => f / FPS;
+const moveDur = (f: number) => { const i = CAM_KEYS.findIndex((k) => k.f >= f); const a = CAM_KEYS[Math.max(0, i - 1)], b = CAM_KEYS[i] ?? a; return Math.max(0.5, s(b.f - a.f)); };
+const whoosh = (f: number, db = -20, note = "camera move"): Cue => ({ f, sound: "whoosh/soft", dur: Math.min(2.5, moveDur(f + 2) * 0.9), db, note });
+export const SFX: Cue[] = [
+  { f: 0, sound: "waves/sand", dur: s(FRAMES), db: -29, fade_in: 0.2, fade_out: 2, note: "harbor water" },
+  { f: 0, sound: "hit/wood", db: -12, note: "frame 0: a knock on the shell" },
+  { f: wordOf(0, "together") - 2, sound: "hit/wood", db: -9, rate: 0.8, note: "the two shells shut" },
+  { f: wordOf(0, "submarine"), sound: "shine/glint", db: -18 },
+  whoosh(SENT[1] - 6, -20, "out to the warship"),
+  { f: wordOf(1, "warship"), sound: "boom/deep", db: -15, note: "the warship looms" },
+  { f: wordOf(1, "navy"), sound: "pop/pluck", db: -18, note: "the friend's shrug" },
+  { f: wordOf(2, "floats"), sound: "water/plop", db: -15 },
+  { f: wordOf(3, "valve"), sound: "ratchet/wrench", dur: 1.0, db: -16, fade_out: 0.3, note: "the valve turns" },
+  { f: wordOf(3, "river"), sound: "water/pour", dur: 2, db: -13, note: "the river comes in" },
+  { f: wordOf(3, "sink") - 4, sound: "splash/plunge", db: -12 },
+  { f: wordOf(3, "sink") + 4, sound: "underwater/deep", dur: s(SENT[15] - wordOf(3, "sink")), db: -26, fade_in: 1, fade_out: 1, note: "under the surface" },
+  { f: wordOf(3, "sink") + 10, sound: "bubble/rise", db: -16 },
+  { f: wordOf(4, "ballast"), sound: "water/drop", db: -16 },
+  { f: wordOf(4, "pump"), sound: "thump/soft", events: 4, dur: 1.6, db: -12, note: "the foot pump strokes" },
+  { f: wordOf(4, "rise"), sound: "bubble/rise", db: -15 },
+  { f: wordOf(5, "oars") - 4, sound: "water/plop", db: -17, note: "the oars sink away" },
+  { f: wordOf(6, "crank"), sound: "ratchet/wrench", dur: 2.4, db: -15, fade_out: 0.4, note: "cranking" },
+  { f: wordOf(6, "blade"), sound: "whoosh/soft", dur: 1.2, db: -18, note: "the screw spins" },
+  { f: wordOf(7, "dark") - 2, sound: "thump/soft", db: -14, note: "lights out" },
+  { f: wordOf(7, "candle") - 4, sound: "match/strike", db: -14 },
+  { f: wordOf(8, "foxfire"), sound: "shine/sweep", db: -15, note: "the foxfire glows" },
+  { f: wordOf(8, "logs"), sound: "tock/wood", db: -17 },
+  { f: wordOf(9, "hatch"), sound: "splash/small", db: -16, note: "the hatch breaks the surface" },
+  whoosh(wordOf(9, "waves") + 6, -19, "towards the warship"),
+  { f: SENT[10], sound: "crowd/boo", dur: 2.4, db: -25, fade_out: 0.6, note: "the deck crew jeers (under their laughs)" },
+  { f: wordOf(11, "slow"), sound: "sting/soft", db: -18 },
+  { f: wordOf(12, "drill"), sound: "drill/electric", rate: 0.7, dur: 1.6, db: -17, fade_out: 0.3, note: "the hand drill bites" },
+  { f: wordOf(12, "hang"), sound: "hit/wood", db: -14, note: "the keg hooked on" },
+  { f: wordOf(12, "clock"), sound: "clock/ticktock", dur: 2.2, db: -15, fade_out: 0.4 },
+  { f: wordOf(13, "gauge"), sound: "tick/metal", db: -15 },
+  { f: wordOf(13, "keel"), sound: "shield/block", db: -16, note: "the lead keel" },
+  { f: wordOf(13, "fish"), sound: "pop/bubble", events: 3, dur: 0.6, db: -15, note: "the fish at the window" },
+  { f: wordOf(14, "built"), sound: "sting/reveal", db: -14 },
+  whoosh(SENT[15] - 6, -19, "up and out"),
+  { f: SENT[15], sound: "clock/tick", db: -16 },
+  { f: wordOf(16, "lee"), sound: "ratchet/wrench", dur: 1.8, db: -16, fade_out: 0.4 },
+  { f: wordOf(16, "eagle"), sound: "door/creak", db: -19, rate: 0.7, note: "the flagship's timbers creak overhead" },
+  { f: wordOf(16, "harbor"), sound: "bubble/rise", db: -17 },
+  { f: wordOf(16, "metal"), sound: "hit/metal", db: -11, note: "the drill skids on iron" },
+  { f: wordOf(17, "go"), sound: "bubble/rise", db: -15 },
+  { f: BOOM_F - 1, sound: "explosion/huge", db: -7, note: "the East River blast" },
+  { f: BOOM_F + 20, sound: "splash/big", db: -13 },
+  whoosh(BOOM_F + 30, -19, "aerial pull-back"),
+];

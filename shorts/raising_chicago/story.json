@@ -1,0 +1,234 @@
+{
+  "title": "How Chicago Lifted a Hotel Full of Guests",
+  "premise": "1850s-60s Chicago was too flat to drain, so it laid sewers on top of the streets, buried them, and jacked whole brick buildings up to the new street level with thousands of hand-turned jackscrews, often with people still inside.",
+  "stakes": {
+    "line": 2,
+    "hero": "you, the owner of a brick hotel in a muddy young Chicago",
+    "at_risk": "your hotel: first a sewage swamp out front, then a front door buried below the new street",
+    "urgency": "guests are leaving and your rival says tear it down"
+  },
+  "big_question": {
+    "question": "How do you save a brick hotel that's sinking into a mud swamp, and how could anyone lift one?",
+    "asked": 1,
+    "answered": 12
+  },
+  "head_fake": {
+    "expected": "the hotel is ruined and has to be torn down",
+    "setup": 6,
+    "actual": "you lift the entire building, guests and all",
+    "turn": 7
+  },
+  "rehooks": [
+    {
+      "line": 3,
+      "closes": "why the planks fail",
+      "opens": "how do you drain a city that sits on the lake?"
+    },
+    {
+      "line": 5,
+      "closes": "the street drains",
+      "opens": "the door is now underground: what now?"
+    },
+    {
+      "line": 9,
+      "closes": "the jackscrews are in",
+      "opens": "one man pushes only a hundred pounds: how can it work?"
+    },
+    {
+      "line": 14,
+      "closes": "the crews turn together",
+      "opens": "one late crew cracks the walls"
+    },
+    {
+      "line": 18,
+      "closes": "the hotel is saved",
+      "opens": "the sewage now flows into the drinking water"
+    }
+  ],
+  "turns": [
+    2,
+    3,
+    5,
+    7,
+    9,
+    10,
+    14,
+    15,
+    18,
+    19
+  ],
+  "mechanism": {
+    "lines": [
+      12,
+      14
+    ],
+    "simile": "a screw is a ramp wrapped around a pole"
+  },
+  "mocker": {
+    "line": 6,
+    "says": "Just tear it down."
+  },
+  "dialogue_lines": [
+    6
+  ],
+  "plant_payoff": [
+    "sink (line 1: wagons sink) returns as the hotel rising (line 15) and the river reversed (line 19)",
+    "sewage (line 2) returns at line 18"
+  ],
+  "exaggeration": "guests climbing down a ladder to check in: in reality doors ended up below the new street and people used steps down; the ladder makes the problem readable at a glance",
+  "facts": [
+    {
+      "claim": "Chicago's streets sat barely above lake level, so sewers dug under them could not drain",
+      "sources": [
+        "https://www.asce.org/about-civil-engineering/history-and-heritage/notable-civil-engineers/ellis-sylvester-chesbrough",
+        "https://www.wttw.com/node/31148"
+      ]
+    },
+    {
+      "claim": "Sewers were laid on top of the existing streets, covered with fill (largely dredged from the river), and new streets were built on top",
+      "sources": [
+        "https://www.wttw.com/node/31148",
+        "https://www.smithsonianmag.com/history/how-chicago-transformed-from-midwestern-outpost-town-to-towering-city-180970526/"
+      ]
+    },
+    {
+      "claim": "Brick buildings were lifted to the new grade with thousands of jackscrews turned by hundreds of men, and businesses kept operating",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Raising_of_Chicago",
+        "https://www.enjoyillinois.com/illinois-200/raising-chicago/"
+      ]
+    },
+    {
+      "claim": "In 1861 the Tremont House was raised (about six feet) while its guests stayed inside",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tremont_House_(Chicago)",
+        "https://www.wttw.com/node/1011"
+      ]
+    },
+    {
+      "claim": "A screw is an inclined plane wrapped around a cylinder; it trades a long turning distance for a large lifting force (mechanical advantage)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Screw_(simple_machine)",
+        "https://www.britannica.com/technology/screw"
+      ]
+    },
+    {
+      "claim": "The new sewers emptied into the Chicago River, which flowed into Lake Michigan, the city's drinking water; in 1900 the river's flow was reversed",
+      "sources": [
+        "https://www.ocw.mit.edu/courses/11-013j-american-urban-history-spring-2025/mit11_013j_s25_river_ran_backwards.pdf",
+        "https://www.asce.org/about-civil-engineering/history-and-heritage/notable-civil-engineers/ellis-sylvester-chesbrough"
+      ]
+    }
+  ],
+  "simplified": "'You' (one hotel owner) stands for the many owners who raised buildings; the city's engineer (Ellis Chesbrough) is 'the city'. Street raising varied from a few feet to about ten feet; the script says no number. 'About a hundred pounds' is a typical sustained push, not a measured figure. Crews worked to a signal so the building rose evenly; 'whistle' is the picture of that signal. The rival is invented. The planks squirting sewage is the period's mud-and-plank-road problem shown as one gag.",
+  "beats": [
+    {
+      "line": 1,
+      "show": "close-up: YOU on the hotel porch, a wagon sinking axle-deep in mud; you drop planks across",
+      "camera": "close-up f0 on your face → pull back on 'planks' to the muddy street and hotel",
+      "hide": "jackscrews, sewers"
+    },
+    {
+      "line": 2,
+      "show": "a wagon rolls over the planks; brown sewage squirts up through the cracks onto a gentleman's trousers",
+      "camera": "low angle at the planks on 'squirt'",
+      "hide": "jackscrews"
+    },
+    {
+      "line": 3,
+      "show": "aerial: the flat town right next to the lake, water almost level with the street",
+      "camera": "crane up to aerial on 'lake'",
+      "hide": "jackscrews"
+    },
+    {
+      "line": 4,
+      "show": "workers lay a big brick sewer pipe ON the street; carts dump river dirt over it, burying it",
+      "camera": "medium follow along the pipe; tilt down on 'buries'",
+      "hide": "the raised hotel"
+    },
+    {
+      "line": 5,
+      "show": "the new street is a story high; your front door sits in a pit; a guest with luggage climbs down a ladder",
+      "camera": "over-shoulder of the guest down to the door on 'ladder'",
+      "hide": "the lift"
+    },
+    {
+      "line": 6,
+      "show": "the RIVAL hotelier across the street laughs and points",
+      "camera": "medium on the rival",
+      "hide": "the jackscrews"
+    },
+    {
+      "line": 7,
+      "show": "you face the camera, determined, hands on the hotel's wall",
+      "camera": "push in on your face on 'lift'",
+      "hide": "how it is done"
+    },
+    {
+      "line": 8,
+      "show": "cutaway under the hotel: rows of jackscrews under the timber beams, each with a long iron lever",
+      "camera": "ground cutaway reveal on 'jackscrews'",
+      "hide": "the building moving"
+    },
+    {
+      "line": 9,
+      "show": "one worker strains at a lever; it does not move",
+      "camera": "close-up on the straining worker",
+      "hide": "the building moving"
+    },
+    {
+      "line": 11,
+      "show": "x-ray: a paper ramp wraps around a pole and becomes a screw thread",
+      "camera": "macro on one jackscrew; the thread lights up as a ramp on 'ramp'",
+      "hide": ""
+    },
+    {
+      "line": 12,
+      "show": "the lever end sweeps a big circle while the beam above rises a hair",
+      "camera": "top-down on the lever circle, then side close-up on the hair-thin gap",
+      "hide": ""
+    },
+    {
+      "line": 13,
+      "show": "hundreds of workers in rows under the hotel; a foreman blows a whistle; all levers turn together",
+      "camera": "wide dolly along the rows on 'whistle'",
+      "hide": ""
+    },
+    {
+      "line": 14,
+      "show": "one sleepy crew turns late; a corner rises, a crack zigzags up the wall; everyone freezes",
+      "camera": "quick pan to the crack on 'crack'",
+      "hide": ""
+    },
+    {
+      "line": 15,
+      "show": "the whole hotel rises; in a window, guests sip coffee, cups perfectly still",
+      "camera": "slow crane up the facade to the window on 'coffee'",
+      "hide": ""
+    },
+    {
+      "line": 16,
+      "show": "masons build the new foundation; the door now opens onto the street; the rival's jaw drops",
+      "camera": "medium at the door on street level",
+      "hide": ""
+    },
+    {
+      "line": 17,
+      "show": "the giant Tremont House (a five-story brick hotel) rising on its screws, guests waving",
+      "camera": "wide low angle on 'Tremont'",
+      "hide": ""
+    },
+    {
+      "line": 18,
+      "show": "the sewer outlet pours into the river; the river flows into the lake; a man drinks a glass of lake water",
+      "camera": "aerial follow of the flow to the lake",
+      "hide": ""
+    },
+    {
+      "line": 19,
+      "show": "the river's current reverses, arrows on the water turn around, flowing away from the lake",
+      "camera": "aerial pull-back over the whole city on 'backward'",
+      "hide": ""
+    }
+  ]
+}

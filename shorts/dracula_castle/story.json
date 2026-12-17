@@ -1,0 +1,45 @@
+{
+  "title": "How to Escape Dracula's Castle",
+  "series": "Legends survival (public-domain villains), Ep 1",
+  "premise": "A guest trapped in Count Dracula's castle tries fix after fix; the escape uses the novel's own rule: a vampire can only cross running water at the slack or flood of the tide, and a mountain river has no tide.",
+  "stakes": { "line": 2, "hero": "you, a lone traveller, the Count's guest", "at_risk": "your life: you are trapped in his home, where no invitation can protect you", "urgency": "every night he comes closer" },
+  "big_question": { "question": "If the wolves aren't the worst part, how do you get out of his castle alive?", "asked": 1, "answered": 14 },
+  "head_fake": { "expected": "you take the gate key while he sleeps by day", "setup": 10, "actual": "his eyes open as you reach for it", "turn": 11 },
+  "rehooks": [
+    { "line": 4, "closes": "the doors are locked, so you try the window", "opens": "something is on the wall" },
+    { "line": 7, "closes": "the garlic and the cross stop him", "opens": "he only smiles: you will stay" },
+    { "line": 11, "closes": "you found him asleep with the key", "opens": "his eyes open" },
+    { "line": 13, "closes": "night falls again", "opens": "he climbs toward your window" }
+  ],
+  "turns": [2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 16, 17],
+  "mechanism": { "lines": [14, 15], "simile": "a wall he can't climb" },
+  "mocker": { "line": 8, "says": "You will stay as long as I wish." },
+  "dialogue_lines": [8],
+  "plant_payoff": ["the wolves of the hook howl again on the last night", "the bedsheet rope (line 9) is the way down the cliff", "the Count's wall-climbing (line 5) is the threat at the window and stops dead at the water"],
+  "exaggeration": "the drop from the cliff into the river is survivable in one jump: compressed for the story",
+  "facts": [
+    { "claim": "in Dracula (1897) a vampire may not enter anywhere at first unless invited", "sources": ["https://www.gutenberg.org/ebooks/345", "https://en.wikipedia.org/wiki/Count_Dracula"] },
+    { "claim": "in the novel Jonathan Harker sees the Count crawl face down the castle wall like a lizard", "sources": ["https://www.gutenberg.org/ebooks/345", "https://en.wikipedia.org/wiki/Dracula"] },
+    { "claim": "in the novel the Count sleeps in a box of earth in the castle chapel", "sources": ["https://www.gutenberg.org/ebooks/345", "https://en.wikipedia.org/wiki/Dracula"] },
+    { "claim": "in the novel garlic and the crucifix repel the vampire", "sources": ["https://www.gutenberg.org/ebooks/345", "https://en.wikipedia.org/wiki/Count_Dracula"] },
+    { "claim": "Van Helsing: he can only pass running water at the slack or the flood of the tide; his power ceases at the coming of the day", "sources": ["https://www.gutenberg.org/ebooks/345", "https://en.wikipedia.org/wiki/Count_Dracula"] }
+  ],
+  "simplified": "fictional 'you' story set in the public-domain novel's world; the Count is designed from the novel's description (pale old man, long white moustache, black from head to foot), not from any film; the escape by river is our invention built on the novel's own rule.",
+  "beats": [
+    { "line": 1, "show": "hero's face at the castle gate at dusk, wolves' eyes in the forest behind", "camera": "close-up f0 → pull back to the castle on its cliff above the gorge on 'castle'", "hide": "the river below" },
+    { "line": 2, "show": "the Count at the door, smiling, beckoning him in", "camera": "medium on the doorway", "hide": "" },
+    { "line": 3, "show": "hero locks his door; morning: he tries door after door in a corridor, all locked", "camera": "follow along the corridor", "hide": "" },
+    { "line": 4, "show": "hero leans out of the tower window, sheer drop", "camera": "high over his shoulder down the cliff", "hide": "the river (too dark/misty to read)" },
+    { "line": 5, "show": "the Count crawling head-first down the wall", "camera": "low looking up the wall on 'lizard'", "hide": "" },
+    { "line": 6, "show": "garlic over the bed, cross on the door; the Count stops in the doorway", "camera": "from inside the room toward the door", "hide": "" },
+    { "line": 8, "show": "the Count smiling in the doorway", "camera": "close-up on his face", "hide": "" },
+    { "line": 9, "show": "hero tearing sheets, knotting a rope; daylight through the window", "camera": "medium on the hands and the rope", "hide": "" },
+    { "line": 10, "show": "the chapel: the Count in a box of earth", "camera": "slow push over the box", "hide": "" },
+    { "line": 11, "show": "hand reaching for the key on the belt; the eyes snap open", "camera": "close-up on the eyes on 'open'", "hide": "" },
+    { "line": 13, "show": "night: wolves at the gate, the Count climbing the tower wall toward the window", "camera": "wide of the tower at night", "hide": "" },
+    { "line": 14, "show": "the river far below rushing through the gorge", "camera": "crane down the cliff to the river on 'running water'", "hide": "" },
+    { "line": 16, "show": "the rope down the cliff, the hero dropping into the river", "camera": "follow the fall", "hide": "" },
+    { "line": 17, "show": "the Count at the water's edge, unable to step in", "camera": "low across the water at the Count", "hide": "" },
+    { "line": 19, "show": "sunrise over the mountains, the hero floating away down the gorge, the castle small behind", "camera": "end on an aerial pull-back", "hide": "" }
+  ]
+}

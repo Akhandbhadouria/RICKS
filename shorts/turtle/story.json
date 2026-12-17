@@ -1,0 +1,272 @@
+{
+  "title": "The Barrel That Attacked A Warship",
+  "premise": "In 1776 David Bushnell's one-man wooden submarine, the Turtle, tried to bolt a clockwork gunpowder bomb to the British flagship in New York Harbor: the first submarine attack in history.",
+  "format": "build-ladder (If you X, you have Y → But/So rungs → 'This is called' → 'not a mistake' twist → Add a…, a…, and a funny animal → Congratulations! → This really happened)",
+  "stakes": {
+    "line": 2,
+    "hero": "you, a colonist with no navy",
+    "at_risk": "your harbor and your city: a giant British warship blocks it",
+    "urgency": "the warship is already in the harbor"
+  },
+  "big_question": {
+    "question": "how can a wooden barrel sink a warship?",
+    "asked": 1,
+    "answered": 13
+  },
+  "head_fake": {
+    "expected": "the submarine has to be fast and fight the warship like a ship would (ram it, fire at it)",
+    "setup": 10,
+    "actual": "being slow is the point: you sneak under, drill a screw, hang a clock bomb and leave before it goes off",
+    "turn": 12
+  },
+  "rehooks": [
+    {
+      "line": 3,
+      "closes": "you have a submarine",
+      "opens": "but wood floats"
+    },
+    {
+      "line": 6,
+      "closes": "you can dive and rise",
+      "opens": "but no wind, no oars"
+    },
+    {
+      "line": 8,
+      "closes": "you can move",
+      "opens": "but it's pitch dark"
+    },
+    {
+      "line": 10,
+      "closes": "you can see",
+      "opens": "only thirty minutes of air"
+    },
+    {
+      "line": 11,
+      "closes": "you reach the warship",
+      "opens": "how can a barrel sink a warship?"
+    },
+    {
+      "line": 14,
+      "closes": "the bomb works",
+      "opens": "a confused fish at the window"
+    },
+    {
+      "line": 15,
+      "closes": "the gags",
+      "opens": "you built the Turtle"
+    },
+    {
+      "line": 16,
+      "closes": "you built it",
+      "opens": "it really happened"
+    },
+    {
+      "line": 17,
+      "closes": "the attack begins",
+      "opens": "his drill hit metal"
+    }
+  ],
+  "turns": [
+    3,
+    4,
+    6,
+    8,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "mechanism": {
+    "lines": [
+      12,
+      13
+    ],
+    "simile": "like a corkscrew"
+  },
+  "mocker": {
+    "line": 11,
+    "says": "But how can a wooden barrel sink a warship?"
+  },
+  "dialogue_lines": [],
+  "plant_payoff": [
+    "turtle (hook) → You have built the Turtle",
+    "warship blocking your harbor → crank it under the flagship Eagle in New York Harbor",
+    "clock bomb → it exploded in the East River"
+  ],
+  "exaggeration": "a confused fish presses its face to the porthole and stares at the pilot cranking like mad",
+  "facts": [
+    {
+      "claim": "David Bushnell's Turtle (1775-76) was a one-man wooden submersible named for looking like two turtle shells joined",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Turtle_(submersible)",
+        "https://portal.ct.gov/OMA/In-the-News/2014-News/Long-Before-Nuclear-Power",
+        "https://www.battlefields.org/learn/articles/bushnells-turtle-revolutionary-submarine"
+      ]
+    },
+    {
+      "claim": "Turtle was the first submersible to use water ballast to dive and rise, with a foot-operated pump",
+      "sources": [
+        "https://www.history.navy.mil/research/histories/ship-histories/danfs/t/turtle-i.html",
+        "https://en.wikipedia.org/wiki/Turtle_(submersible)"
+      ]
+    },
+    {
+      "claim": "It was moved by a hand-cranked screw propeller (first use of a screw propeller in a submersible)",
+      "sources": [
+        "https://www.history.navy.mil/research/histories/ship-histories/danfs/t/turtle-i.html",
+        "https://en.wikipedia.org/wiki/Turtle_(submersible)"
+      ]
+    },
+    {
+      "claim": "Foxfire (bioluminescent fungus) lit the compass and depth-gauge needles",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Foxfire",
+        "https://en.wikipedia.org/wiki/Turtle_(submersible)"
+      ]
+    },
+    {
+      "claim": "It held enough air for about 30 minutes",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Turtle_(submersible)",
+        "https://www.smithsonianmag.com/history/to-defeat-the-royal-navy-during-the-american-revolution-a-rebel-inventor-designed-a-secret-weapon-a-bomb-carrying-submarine-180989400/"
+      ]
+    },
+    {
+      "claim": "It travelled partly surfaced and submerged for the attack; brass depth gauge and lead ballast",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Turtle_(submersible)",
+        "https://www.battlefields.org/learn/articles/bushnells-turtle-revolutionary-submarine"
+      ]
+    },
+    {
+      "claim": "The weapon was a gunpowder charge with a clockwork timer, attached with a screw drilled into the hull",
+      "sources": [
+        "https://www.history.navy.mil/research/histories/ship-histories/danfs/t/turtle-i.html",
+        "https://www.history.com/this-day-in-history/september-7/worlds-first-submarine-attack"
+      ]
+    },
+    {
+      "claim": "On 7 Sept 1776 Sgt. Ezra Lee took Turtle under HMS Eagle, the British flagship, in New York Harbor; the screw struck metal and would not hold",
+      "sources": [
+        "https://www.history.com/this-day-in-history/september-7/worlds-first-submarine-attack",
+        "https://www.history.navy.mil/research/histories/ship-histories/danfs/t/turtle-i.html",
+        "https://www.battlefields.org/learn/articles/bushnells-turtle-revolutionary-submarine"
+      ]
+    },
+    {
+      "claim": "Lee released the charge, which exploded in the East River; the world's first submarine attack",
+      "sources": [
+        "https://www.history.com/this-day-in-history/september-7/worlds-first-submarine-attack",
+        "https://www.history.navy.mil/research/histories/ship-histories/danfs/t/turtle-i.html"
+      ]
+    }
+  ],
+  "simplified": [
+    "'seal two wooden shells': it was oak staves bound with iron hoops and tar",
+    "'his drill hit metal': sources differ on whether it was iron or copper sheathing or a fitting, so the script says only metal",
+    "'wood floats': the hull also carried fixed lead ballast; water ballast decided dive or rise",
+    "'after you're gone': the clock was set to give the pilot time to escape"
+  ],
+  "beats": [
+    {
+      "line": 1,
+      "show": "two wooden turtle shells clamp shut around a pilot; the egg-shaped Turtle bobs at a wooden dock",
+      "camera": "close-up on the hatch f0 → pull back on 'submarine'",
+      "hide": "the warship and the bomb"
+    },
+    {
+      "line": 2,
+      "show": "a huge three-masted British warship anchored across the harbor, cannons out; the colonist's empty dock",
+      "camera": "over-the-shoulder from the Turtle to the warship",
+      "hide": "how it attacks"
+    },
+    {
+      "line": 3,
+      "show": "the Turtle floats high like a cork, the pilot pushes down, it bobs back",
+      "camera": "medium on the waterline",
+      "hide": "-"
+    },
+    {
+      "line": 4,
+      "show": "a valve turns, river water fills the bottom tank, the Turtle sinks to the hatch",
+      "camera": "half-water cutaway: above and below the surface",
+      "hide": "-"
+    },
+    {
+      "line": 5,
+      "show": "the pilot's foot pumps; water squirts out; the Turtle rises; sign-like label 'water ballast' is NOT shown (no text)",
+      "camera": "cutaway inside the hull",
+      "hide": "-"
+    },
+    {
+      "line": 6,
+      "show": "underwater, still sails don't help, oars flail uselessly",
+      "camera": "underwater wide",
+      "hide": "-"
+    },
+    {
+      "line": 7,
+      "show": "the pilot cranks; the spiral blade at the front spins; the Turtle screws forward",
+      "camera": "follow alongside underwater",
+      "hide": "-"
+    },
+    {
+      "line": 8,
+      "show": "pitch dark inside; a candle flame shrinks as air runs out",
+      "camera": "close-up on the pilot's face in the dark",
+      "hide": "-"
+    },
+    {
+      "line": 9,
+      "show": "green glowing foxfire on the compass needle and depth gauge",
+      "camera": "macro on the compass",
+      "hide": "-"
+    },
+    {
+      "line": 10,
+      "show": "the Turtle cruises at night with the hatch just above the waves toward the warship's lanterns",
+      "camera": "low over the water, behind the Turtle",
+      "hide": "-"
+    },
+    {
+      "line": 11,
+      "show": "British sailors on deck laugh at a floating barrel",
+      "camera": "up the warship's side to the sailors",
+      "hide": "the drill and the bomb"
+    },
+    {
+      "line": 13,
+      "show": "under the warship's belly: the drill screw turns, the keg hangs, a clock ticks; the Turtle cranks away",
+      "camera": "underwater low angle up at the hull, then follow the Turtle away",
+      "hide": "-"
+    },
+    {
+      "line": 14,
+      "show": "brass depth gauge, lead keel, a fish presses its face to the porthole",
+      "camera": "close-up through the porthole",
+      "hide": "-"
+    },
+    {
+      "line": 15,
+      "show": "the pilot pops the hatch and grins",
+      "camera": "push in on the hatch",
+      "hide": "-"
+    },
+    {
+      "line": 17,
+      "show": "night, New York Harbor, the Turtle under HMS Eagle; the drill hits a metal plate and skids",
+      "camera": "underwater close on the drill",
+      "hide": "-"
+    },
+    {
+      "line": 18,
+      "show": "the keg drifts off; a huge water explosion in the East River; the Turtle bobs away",
+      "camera": "aerial pull-back over the harbor",
+      "hide": "-"
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "channel": "@plottwist2407",
-  "file": "out/tent_hideout/tent_hideout_en.mp4",
-  "title": "TODO: 25-45 chars, Title Case: \"Why X Y\" / \"How X Y\" / \"The X That Y\" / \"This X Y\"",
-  "description": "TODO: the title again, nothing else (channel style)",
+  "file": "out/tent_hideout/tent_hideout_vq17_en.mp4",
+  "title": "The Tent That Became a Waterfall Hideout",
+  "description": "The Tent That Became a Waterfall Hideout",
   "tags": [],
   "queries": [
-    "TODO query 1",
-    "TODO query 2",
-    "TODO query 3"
+    "secret hideout behind waterfall",
+    "camping tent hideout",
+    "underground tent cabin"
   ],
   "categoryId": "24",
   "defaultLanguage": "en",

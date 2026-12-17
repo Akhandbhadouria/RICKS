@@ -17,6 +17,12 @@
 //  6. A moving subject: follow keys every ~25 f computed from the SAME function that moves it (see swimAt in the benchmark).
 //  7. The 9:16 frame is only ~29° wide at fov 50: aim at the subject, not near it. Fov 44-62; 0.5° handheld roll at most.
 //  8. Ending: crane/aerial pull-back over the whole world; the last word lands on the widest view.
+// LEARNED ON azure_outage (2026-12-15, approved):
+//  9. A character working on an object (a robot, a bolt): stand them BESIDE it (≈0.45 m to one side), never in front, and aim
+//     close-ups at a two-shot point between face and object from the other side, so the head never hides the subject.
+// 10. Over-the-shoulder keys (shot.overShoulder) keep the hero in frame during machine shots; pick the `side` away from posts
+//     and rails (a camera within 0.5 m of a post shows a wall, inside it a black frame).
+// 11. A shot of the town/clock/insert with nobody in it is fine, but declare it in checks.ts `allowEmpty` with the reason.
 import { pathAt, type CamKey } from "../camera_path";
 
 type V3 = [number, number, number];

@@ -1,0 +1,191 @@
+{
+  "title": "The Hammock That Put Her Dad to Sleep",
+  "premise": "A couple wants one quiet night under the stars; her dad follows every hideout until a gentle hammock rocks him to sleep.",
+  "stakes": {
+    "line": 3,
+    "hero": "you and your girlfriend",
+    "at_risk": "one quiet night together in the hammock",
+    "urgency": "he follows every move, and the night is short"
+  },
+  "big_question": {
+    "question": "how do you tire out a dad who never sleeps?",
+    "asked": 1,
+    "answered": 17
+  },
+  "head_fake": {
+    "expected": "the rope bridge to the roof finally gets you away",
+    "setup": 7,
+    "actual": "he crosses it without spilling his lemonade",
+    "turn": 8
+  },
+  "rehooks": [
+    {
+      "line": 2,
+      "closes": "who is watching",
+      "opens": "the flashlight and lemonade"
+    },
+    {
+      "line": 4,
+      "closes": "the quiet night",
+      "opens": "the floodlight"
+    },
+    {
+      "line": 6,
+      "closes": "the tree platform",
+      "opens": "the ladder"
+    },
+    {
+      "line": 8,
+      "closes": "the rope bridge",
+      "opens": "he crosses it"
+    },
+    {
+      "line": 11,
+      "closes": "running away",
+      "opens": "a new plan"
+    },
+    {
+      "line": 14,
+      "closes": "the science",
+      "opens": "offering him the hammock"
+    },
+    {
+      "line": 17,
+      "closes": "the push",
+      "opens": "he is asleep"
+    }
+  ],
+  "turns": [
+    4,
+    6,
+    8,
+    11,
+    17
+  ],
+  "mechanism": {
+    "lines": [
+      12,
+      17
+    ],
+    "simile": "a slow swing works on a grown man like a cradle on a baby"
+  },
+  "mocker": {
+    "line": 9,
+    "says": "Nice knots, son."
+  },
+  "dialogue_lines": [
+    9
+  ],
+  "plant_payoff": [
+    "the lemonade (line 2) is still in his hand when he snores (line 17)",
+    "the knots he praises (line 9) hold the hammock he falls asleep in (line 15)",
+    "the hammock they wanted (line 3) is where dad falls asleep (line 15), and the stars are theirs (line 18)"
+  ],
+  "exaggeration": "he climbs a tree and walks a rope bridge without spilling a drop of lemonade",
+  "facts": [
+    {
+      "claim": "slow rocking (0.25 Hz, about once every four seconds) helps adults fall asleep faster and sleep deeper",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/21683897/",
+        "https://archive-ouverte.unige.ch/unige:116636",
+        "https://www.sciencedaily.com/releases/2019/01/190124110844.htm"
+      ]
+    }
+  ],
+  "simplified": "a comedy story, not a true event; the real claim is the rocking studies (Bayer 2011 nap study, Perrault 2019 whole-night study, both at 0.25 Hz)",
+  "beats": [
+    {
+      "line": 1,
+      "show": "close on the couple sneaking out the back door; a flashlight beam swings onto them from the porch",
+      "camera": "close-up, pull back to the porch and dad on 'porch'"
+    },
+    {
+      "line": 2,
+      "show": "dad on the porch with a flashlight and a tall glass of lemonade, staring; a flash of the old tent in the yard",
+      "camera": "medium on dad"
+    },
+    {
+      "line": 3,
+      "show": "the couple at the hammock behind the garage, the first stars above",
+      "camera": "wide night sky",
+      "hide": "the hammock plan"
+    },
+    {
+      "line": 4,
+      "show": "dad slams the floodlight switch; the yard goes white, the couple squint",
+      "camera": "snap to the floodlight on the house wall"
+    },
+    {
+      "line": 5,
+      "show": "the boy hammers boards into a platform up in the oak",
+      "camera": "crane up the oak"
+    },
+    {
+      "line": 6,
+      "show": "dad drags a ladder, climbs, his head pops up over the platform edge",
+      "camera": "low angle up the ladder"
+    },
+    {
+      "line": 7,
+      "show": "the boy throws a rope, ties a wobbly rope bridge from the oak to the garage roof",
+      "camera": "follow the rope across"
+    },
+    {
+      "line": 8,
+      "show": "dad walks the swaying bridge, flashlight in one hand, lemonade in the other, not spilling a drop",
+      "camera": "side-on, follow dad across"
+    },
+    {
+      "line": 9,
+      "show": "dad on the roof grins and gives a thumbs-up at the knots",
+      "camera": "medium on dad",
+      "hide": "what the knots will be used for"
+    },
+    {
+      "line": 10,
+      "show": "the couple sit on the roof edge, defeated, dad sipping lemonade beside them",
+      "camera": "close on the boy"
+    },
+    {
+      "line": 11,
+      "show": "the boy looks from dad to the hammock below and smiles",
+      "camera": "slow push in on the boy"
+    },
+    {
+      "line": 12,
+      "show": "the hammock gently swinging; a simple brain-wave squiggle slowing in a thought bubble",
+      "camera": "close on the hammock"
+    },
+    {
+      "line": 13,
+      "show": "a pendulum-slow swing, the hammock rocking once every four seconds",
+      "camera": "side view of the swing"
+    },
+    {
+      "line": 14,
+      "show": "the boy climbs down and holds the hammock open for dad",
+      "camera": "medium"
+    },
+    {
+      "line": 15,
+      "show": "dad waves 'not tired', then lies down, tugging the knots",
+      "camera": "medium on dad"
+    },
+    {
+      "line": 16,
+      "show": "the boy pushes the hammock: one, two, three",
+      "camera": "follow the swing"
+    },
+    {
+      "line": 17,
+      "show": "dad snoring, lemonade still upright in his hand, a little 'Z' of breath",
+      "camera": "close-up on dad",
+      "hide": "the couple on the roof"
+    },
+    {
+      "line": 18,
+      "show": "the couple lie on the garage roof under a sky full of stars; dad asleep below",
+      "camera": "crane up to the stars, aerial pull back"
+    }
+  ]
+}
