@@ -1,13 +1,27 @@
 {
   "channel": "@plottwist2407",
   "file": "out/hammock_hideout/hammock_hideout_en.mp4",
-  "title": "TODO: 25-45 chars, Title Case: \"Why X Y\" / \"How X Y\" / \"The X That Y\" / \"This X Y\"",
-  "description": "TODO: the title again, nothing else (channel style)",
-  "tags": [],
+  "title": "The Hammock That Put Her Dad to Sleep (Part 3)",
+  "description": "Part 3 of our funny cartoon hideout story: my girlfriend's overprotective dad watches every date from the porch, so we rock him to sleep in a hammock. Scientists found slow rocking helps you fall asleep faster. #Shorts",
+  "tags": [
+    "hammock",
+    "rocking to sleep",
+    "overprotective dad",
+    "girlfriend's dad",
+    "date night",
+    "backyard hideout",
+    "treehouse",
+    "rope bridge",
+    "sleep science",
+    "funny cartoon",
+    "animated story",
+    "part 3",
+    "plot twist story"
+  ],
   "queries": [
-    "TODO query 1",
-    "TODO query 2",
-    "TODO query 3"
+    "rocking helps you fall asleep",
+    "overprotective girlfriend dad funny",
+    "hammock hideout cartoon"
   ],
   "categoryId": "24",
   "defaultLanguage": "en",
@@ -18,5 +32,5 @@
   "containsSyntheticMedia": false,
   "license": "youtube",
   "embeddable": true,
-  "metadata_style": "ricks: title carries everything; description = title; no tags, no hashtags; Entertainment (24)"
+  "metadata_style": "seo: Ricks-style title + short keyword description + tags (the user's choice since 2026-12-16)"
 }

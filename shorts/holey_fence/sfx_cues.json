@@ -1,0 +1,1179 @@
+[
+ {
+  "f": 0,
+  "sound": "hit/wood",
+  "db": -18,
+  "note": "frame 0: his hand on the fence"
+ },
+ {
+  "f": 0,
+  "sound": "wind/mountain",
+  "dur": 12,
+  "loop": 15.4,
+  "db": -29,
+  "fade_in": 0.5,
+  "fade_out": 0.6,
+  "note": "a clear cold day"
+ },
+ {
+  "f": 17,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "back to the whole fence",
+  "dur": 0.7
+ },
+ {
+  "f": 50,
+  "sound": "own/gust",
+  "db": -19,
+  "note": "a first breath of wind",
+  "dur": 1.4
+ },
+ {
+  "f": 99,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "a knock on it",
+  "seed": 3
+ },
+ {
+  "f": 104,
+  "sound": "hit/wood",
+  "db": -15,
+  "note": "and another",
+  "seed": 5
+ },
+ {
+  "f": 115,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "down to the track",
+  "dur": 0.9,
+  "seed": 1
+ },
+ {
+  "f": 135,
+  "sound": "own/fall",
+  "db": -15,
+  "note": "snow on the track",
+  "dur": 1.1
+ },
+ {
+  "f": 173,
+  "sound": "own/hoot",
+  "db": -13,
+  "note": "the passenger train",
+  "dur": 1.1
+ },
+ {
+  "f": 177,
+  "sound": "own/chuff",
+  "db": -15,
+  "note": "chuff",
+  "seed": 0
+ },
+ {
+  "f": 184,
+  "sound": "own/chuff",
+  "db": -15,
+  "note": "chuff",
+  "seed": 1
+ },
+ {
+  "f": 191,
+  "sound": "own/chuff",
+  "db": -15,
+  "note": "chuff",
+  "seed": 2
+ },
+ {
+  "f": 198,
+  "sound": "own/chuff",
+  "db": -15,
+  "note": "chuff",
+  "seed": 3
+ },
+ {
+  "f": 203,
+  "sound": "own/hiss",
+  "db": -18,
+  "note": "steam",
+  "dur": 0.8
+ },
+ {
+  "f": 205,
+  "sound": "own/chuff",
+  "db": -15,
+  "note": "chuff",
+  "seed": 4
+ },
+ {
+  "f": 211,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "up to the fence",
+  "dur": 0.7,
+  "seed": 2
+ },
+ {
+  "f": 212,
+  "sound": "own/chuff",
+  "db": -15,
+  "note": "chuff",
+  "seed": 0
+ },
+ {
+  "f": 242,
+  "sound": "own/cloth",
+  "db": -17,
+  "note": "he bends with laughing"
+ },
+ {
+  "f": 251,
+  "sound": "own/cloth",
+  "db": -18,
+  "note": "again",
+  "seed": 1
+ },
+ {
+  "f": 271,
+  "sound": "pop/soft",
+  "db": -13,
+  "note": "the whistle slips out"
+ },
+ {
+  "f": 285,
+  "sound": "own/brass",
+  "db": -10,
+  "note": "it lands in the snow"
+ },
+ {
+  "f": 317,
+  "sound": "own/step",
+  "db": -18,
+  "note": "he turns",
+  "seed": 2
+ },
+ {
+  "f": 345,
+  "sound": "thump/soft",
+  "db": -14,
+  "note": "cheese"
+ },
+ {
+  "f": 359,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "down to the rails",
+  "dur": 0.8,
+  "seed": 3
+ },
+ {
+  "f": 371,
+  "sound": "own/brick",
+  "db": -12,
+  "note": "brick on brick",
+  "seed": 0,
+  "pan": -0.36
+ },
+ {
+  "f": 377,
+  "sound": "own/brick",
+  "db": -13.5,
+  "note": "brick on brick",
+  "seed": 1,
+  "pan": 0.24
+ },
+ {
+  "f": 382,
+  "sound": "own/brick",
+  "db": -15,
+  "note": "brick on brick",
+  "seed": 2,
+  "pan": 0
+ },
+ {
+  "f": 388,
+  "sound": "own/brick",
+  "db": -12,
+  "note": "brick on brick",
+  "seed": 3,
+  "pan": -0.24
+ },
+ {
+  "f": 393,
+  "sound": "own/brick",
+  "db": -13.5,
+  "note": "brick on brick",
+  "seed": 4,
+  "pan": 0.36
+ },
+ {
+  "f": 399,
+  "sound": "own/brick",
+  "db": -15,
+  "note": "brick on brick",
+  "seed": 5,
+  "pan": 0.12
+ },
+ {
+  "f": 405,
+  "sound": "own/brick",
+  "db": -12,
+  "note": "brick on brick",
+  "seed": 0,
+  "pan": -0.12
+ },
+ {
+  "f": 410,
+  "sound": "own/brick",
+  "db": -13.5,
+  "note": "brick on brick",
+  "seed": 1,
+  "pan": -0.36
+ },
+ {
+  "f": 416,
+  "sound": "own/brick",
+  "db": -15,
+  "note": "brick on brick",
+  "seed": 2,
+  "pan": 0.24
+ },
+ {
+  "f": 421,
+  "sound": "own/brick",
+  "db": -12,
+  "note": "brick on brick",
+  "seed": 3,
+  "pan": 0
+ },
+ {
+  "f": 422,
+  "sound": "own/deep",
+  "db": -14,
+  "note": "solid",
+  "dur": 0.7
+ },
+ {
+  "f": 427,
+  "sound": "own/brick",
+  "db": -13.5,
+  "note": "brick on brick",
+  "seed": 4,
+  "pan": -0.24
+ },
+ {
+  "f": 433,
+  "sound": "own/brick",
+  "db": -15,
+  "note": "brick on brick",
+  "seed": 5,
+  "pan": 0.36
+ },
+ {
+  "f": 438,
+  "sound": "own/brick",
+  "db": -12,
+  "note": "brick on brick",
+  "seed": 0,
+  "pan": 0.12
+ },
+ {
+  "f": 444,
+  "sound": "own/brick",
+  "db": -12,
+  "note": "he pats it",
+  "seed": 2
+ },
+ {
+  "f": 451,
+  "sound": "own/deep",
+  "db": -16,
+  "note": "not one gap",
+  "dur": 0.6,
+  "seed": 1
+ },
+ {
+  "f": 473,
+  "sound": "own/swell",
+  "db": -14,
+  "note": "it comes",
+  "dur": 1
+ },
+ {
+  "f": 483,
+  "sound": "own/howl",
+  "dur": 12,
+  "loop": 4.966666666666667,
+  "db": -17,
+  "fade_in": 0.7,
+  "fade_out": 0.5,
+  "note": "screaming through the holes"
+ },
+ {
+  "f": 483,
+  "sound": "own/storm",
+  "dur": 12,
+  "loop": 47.2,
+  "db": -25,
+  "fade_in": 1,
+  "fade_out": 1.2,
+  "note": "the storm"
+ },
+ {
+  "f": 489,
+  "sound": "own/gust",
+  "db": -10,
+  "note": "the wind arrives",
+  "dur": 1.8,
+  "seed": 1
+ },
+ {
+  "f": 545,
+  "sound": "own/deep",
+  "db": -15,
+  "note": "like a castle",
+  "dur": 0.8,
+  "seed": 2
+ },
+ {
+  "f": 595,
+  "sound": "own/gust",
+  "db": -13,
+  "note": "straight through",
+  "dur": 1.3,
+  "seed": 2
+ },
+ {
+  "f": 620,
+  "sound": "door/creak",
+  "db": -16,
+  "note": "the fence creaks"
+ },
+ {
+  "f": 624,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "to the station",
+  "dur": 0.7,
+  "seed": 4
+ },
+ {
+  "f": 640,
+  "sound": "own/pour",
+  "db": -9,
+  "note": "tea",
+  "dur": 1
+ },
+ {
+  "f": 665,
+  "sound": "own/clink",
+  "db": -13,
+  "note": "cheers"
+ },
+ {
+  "f": 683,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "against his teeth",
+  "seed": 1,
+  "rate": 1.15
+ },
+ {
+  "f": 721,
+  "sound": "own/deep",
+  "db": -14,
+  "note": "midnight",
+  "dur": 1.2,
+  "seed": 3
+ },
+ {
+  "f": 733,
+  "sound": "own/lamp",
+  "db": -18,
+  "note": "the lantern swings"
+ },
+ {
+  "f": 749,
+  "sound": "own/sift",
+  "dur": 12,
+  "loop": 6.166666666666667,
+  "db": -20,
+  "fade_in": 0.4,
+  "fade_out": 0.5,
+  "note": "snow runs over the rails"
+ },
+ {
+  "f": 768,
+  "sound": "own/fall",
+  "db": -13,
+  "note": "a rail goes under",
+  "dur": 1.3,
+  "seed": 1
+ },
+ {
+  "f": 799,
+  "sound": "own/fall",
+  "db": -14,
+  "note": "the other rail",
+  "dur": 1.2,
+  "seed": 2
+ },
+ {
+  "f": 841,
+  "sound": "own/gust",
+  "db": -13,
+  "note": "it comes from up there",
+  "dur": 1.5,
+  "seed": 3
+ },
+ {
+  "f": 863,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 0,
+  "pan": -0.12
+ },
+ {
+  "f": 869,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 1,
+  "pan": 0.12
+ },
+ {
+  "f": 875,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 2,
+  "pan": -0.12
+ },
+ {
+  "f": 881,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 3,
+  "pan": 0.12
+ },
+ {
+  "f": 887,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 4,
+  "pan": -0.12
+ },
+ {
+  "f": 887,
+  "sound": "own/lamp",
+  "db": -14,
+  "note": "the lantern",
+  "seed": 1
+ },
+ {
+  "f": 893,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 5,
+  "pan": 0.12
+ },
+ {
+  "f": 899,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 0,
+  "pan": -0.12
+ },
+ {
+  "f": 905,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 1,
+  "pan": 0.12
+ },
+ {
+  "f": 911,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he runs",
+  "seed": 2,
+  "pan": -0.12
+ },
+ {
+  "f": 915,
+  "sound": "own/deep",
+  "db": -10,
+  "note": "he freezes",
+  "dur": 1.2,
+  "seed": 4
+ },
+ {
+  "f": 959,
+  "sound": "own/nail",
+  "db": -11,
+  "note": "nailed",
+  "seed": 0
+ },
+ {
+  "f": 966,
+  "sound": "own/nail",
+  "db": -12,
+  "note": "shut",
+  "seed": 1
+ },
+ {
+  "f": 983,
+  "sound": "hit/wood",
+  "db": -13,
+  "note": "every",
+  "seed": 7
+ },
+ {
+  "f": 993,
+  "sound": "own/deep",
+  "db": -13,
+  "note": "hole",
+  "dur": 0.9,
+  "seed": 5
+ },
+ {
+  "f": 1042,
+  "sound": "own/hoot",
+  "db": -12,
+  "note": "far below, the train",
+  "dur": 1.5,
+  "seed": 1,
+  "pan": -0.45
+ },
+ {
+  "f": 1083,
+  "sound": "metal/drop",
+  "db": -15,
+  "note": "the hammer",
+  "max": 0.5
+ },
+ {
+  "f": 1098,
+  "sound": "own/whoosh",
+  "db": -16,
+  "note": "up",
+  "dur": 0.35,
+  "seed": 5
+ },
+ {
+  "f": 1107,
+  "sound": "own/nail",
+  "db": -10,
+  "note": "under the plank",
+  "seed": 2
+ },
+ {
+  "f": 1118,
+  "sound": "own/plank",
+  "db": -7,
+  "note": "one"
+ },
+ {
+  "f": 1125,
+  "sound": "own/plank",
+  "db": -10,
+  "note": "ten",
+  "seed": 1,
+  "pan": -0.25
+ },
+ {
+  "f": 1127,
+  "sound": "own/plank",
+  "db": -10,
+  "note": "ten",
+  "seed": 2,
+  "pan": 0
+ },
+ {
+  "f": 1128,
+  "sound": "own/plank",
+  "db": -10,
+  "note": "ten",
+  "seed": 3,
+  "pan": 0.25
+ },
+ {
+  "f": 1130,
+  "sound": "own/plank",
+  "db": -10,
+  "note": "ten",
+  "seed": 4,
+  "pan": -0.25
+ },
+ {
+  "f": 1132,
+  "sound": "own/plank",
+  "db": -10,
+  "note": "ten",
+  "seed": 5,
+  "pan": 0
+ },
+ {
+  "f": 1136,
+  "sound": "hit/wood",
+  "db": -11,
+  "note": "fifty",
+  "seed": 6,
+  "pan": -0.4
+ },
+ {
+  "f": 1138,
+  "sound": "own/plank",
+  "db": -11,
+  "note": "fifty",
+  "seed": 7,
+  "pan": -0.2
+ },
+ {
+  "f": 1139,
+  "sound": "hit/wood",
+  "db": -11,
+  "note": "fifty",
+  "seed": 8,
+  "pan": 0
+ },
+ {
+  "f": 1141,
+  "sound": "own/plank",
+  "db": -11,
+  "note": "fifty",
+  "seed": 9,
+  "pan": 0.2
+ },
+ {
+  "f": 1143,
+  "sound": "hit/wood",
+  "db": -11,
+  "note": "fifty",
+  "seed": 10,
+  "pan": 0.4
+ },
+ {
+  "f": 1144,
+  "sound": "own/plank",
+  "db": -11,
+  "note": "fifty",
+  "seed": 11,
+  "pan": -0.4
+ },
+ {
+  "f": 1146,
+  "sound": "hit/wood",
+  "db": -11,
+  "note": "fifty",
+  "seed": 12,
+  "pan": -0.2
+ },
+ {
+  "f": 1148,
+  "sound": "own/plank",
+  "db": -11,
+  "note": "fifty",
+  "seed": 13,
+  "pan": 0
+ },
+ {
+  "f": 1152,
+  "sound": "own/gust",
+  "db": -9,
+  "note": "they fly",
+  "dur": 1.6,
+  "seed": 4
+ },
+ {
+  "f": 1155,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "the rest",
+  "seed": 9,
+  "pan": -0.5
+ },
+ {
+  "f": 1159,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "the rest",
+  "seed": 10,
+  "pan": -0.25
+ },
+ {
+  "f": 1163,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "the rest",
+  "seed": 11,
+  "pan": 0
+ },
+ {
+  "f": 1167,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "the rest",
+  "seed": 12,
+  "pan": 0.25
+ },
+ {
+  "f": 1169,
+  "sound": "own/howl",
+  "dur": 12,
+  "loop": 4.2,
+  "db": -13,
+  "fade_in": 0.35,
+  "fade_out": 0.8,
+  "note": "through the holes",
+  "seed": 1
+ },
+ {
+  "f": 1171,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "the rest",
+  "seed": 13,
+  "pan": 0.5
+ },
+ {
+  "f": 1174,
+  "sound": "hit/wood",
+  "db": -16,
+  "note": "planks land",
+  "seed": 14,
+  "rate": 0.8,
+  "pan": -0.375
+ },
+ {
+  "f": 1175,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "the rest",
+  "seed": 14,
+  "pan": -0.5
+ },
+ {
+  "f": 1180,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "the rest",
+  "seed": 15,
+  "pan": -0.25
+ },
+ {
+  "f": 1181,
+  "sound": "hit/wood",
+  "db": -16,
+  "note": "planks land",
+  "seed": 15,
+  "rate": 0.8,
+  "pan": -0.125
+ },
+ {
+  "f": 1188,
+  "sound": "hit/wood",
+  "db": -16,
+  "note": "planks land",
+  "seed": 16,
+  "rate": 0.8,
+  "pan": 0.125
+ },
+ {
+  "f": 1195,
+  "sound": "hit/wood",
+  "db": -16,
+  "note": "planks land",
+  "seed": 17,
+  "rate": 0.8,
+  "pan": 0.375
+ },
+ {
+  "f": 1238,
+  "sound": "own/fall",
+  "db": -9,
+  "note": "the snow drops",
+  "dur": 1.7,
+  "seed": 3
+ },
+ {
+  "f": 1254,
+  "sound": "own/fall",
+  "db": -12,
+  "note": "right behind it",
+  "dur": 1.3,
+  "seed": 4
+ },
+ {
+  "f": 1299,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "both in one look",
+  "dur": 0.8,
+  "seed": 6
+ },
+ {
+  "f": 1316,
+  "sound": "hit/wood",
+  "db": -14,
+  "note": "holes",
+  "seed": 4
+ },
+ {
+  "f": 1353,
+  "sound": "own/brick",
+  "db": -11,
+  "note": "bricks",
+  "seed": 4
+ },
+ {
+  "f": 1391,
+  "sound": "own/brook",
+  "dur": 12,
+  "loop": 2.433333333333333,
+  "db": -14,
+  "fade_in": 0.4,
+  "fade_out": 0.4,
+  "note": "the brook"
+ },
+ {
+  "f": 1396,
+  "sound": "own/gust",
+  "db": -15,
+  "note": "wind",
+  "dur": 1.2,
+  "seed": 5
+ },
+ {
+  "f": 1441,
+  "sound": "own/fall",
+  "db": -16,
+  "note": "sand",
+  "dur": 0.7,
+  "seed": 5,
+  "rate": 1.5
+ },
+ {
+  "f": 1464,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "to the wall",
+  "dur": 0.6,
+  "seed": 7
+ },
+ {
+  "f": 1478,
+  "sound": "own/deep",
+  "db": -13,
+  "note": "the wall",
+  "dur": 0.7,
+  "seed": 6
+ },
+ {
+  "f": 1487,
+  "sound": "own/fall",
+  "db": -11,
+  "note": "it fills up",
+  "dur": 1.6,
+  "seed": 6
+ },
+ {
+  "f": 1526,
+  "sound": "own/gust",
+  "db": -10,
+  "note": "right over",
+  "dur": 1.7,
+  "seed": 6
+ },
+ {
+  "f": 1563,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "to the fence",
+  "dur": 0.6,
+  "seed": 8
+ },
+ {
+  "f": 1571,
+  "sound": "own/howl",
+  "dur": 12,
+  "loop": 2.4,
+  "db": -18,
+  "fade_in": 0.3,
+  "fade_out": 0.9,
+  "note": "through the holes",
+  "seed": 2
+ },
+ {
+  "f": 1614,
+  "sound": "door/creak",
+  "db": -17,
+  "note": "slower",
+  "seed": 1
+ },
+ {
+  "f": 1643,
+  "sound": "own/sift",
+  "dur": 12,
+  "loop": 2.2333333333333334,
+  "db": -17,
+  "fade_in": 0.5,
+  "fade_out": 0.7,
+  "note": "it lets go of its snow",
+  "seed": 1
+ },
+ {
+  "f": 1676,
+  "sound": "own/fall",
+  "db": -14,
+  "note": "a hand in the snow",
+  "dur": 0.9,
+  "seed": 7
+ },
+ {
+  "f": 1706,
+  "sound": "own/fall",
+  "db": -11,
+  "note": "the load",
+  "dur": 1.5,
+  "seed": 8
+ },
+ {
+  "f": 1743,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "down to the rails",
+  "dur": 0.8,
+  "seed": 9
+ },
+ {
+  "f": 1790,
+  "sound": "own/swell",
+  "db": -13,
+  "note": "the headlight"
+ },
+ {
+  "f": 1796,
+  "sound": "own/rumble",
+  "db": -14,
+  "note": "something comes",
+  "dur": 2.2
+ },
+ {
+  "f": 1816,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 0,
+  "pan": -0.3
+ },
+ {
+  "f": 1821,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 1,
+  "pan": -0.3
+ },
+ {
+  "f": 1826,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 2,
+  "pan": -0.3
+ },
+ {
+  "f": 1831,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 3,
+  "pan": -0.3
+ },
+ {
+  "f": 1836,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 4,
+  "pan": -0.3
+ },
+ {
+  "f": 1841,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 0,
+  "pan": -0.3
+ },
+ {
+  "f": 1841,
+  "sound": "own/hoot",
+  "db": -10,
+  "note": "the train",
+  "dur": 1.3,
+  "seed": 2,
+  "pan": -0.2
+ },
+ {
+  "f": 1845,
+  "sound": "own/roar",
+  "db": -7,
+  "note": "it roars past"
+ },
+ {
+  "f": 1846,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 1,
+  "pan": -0.3
+ },
+ {
+  "f": 1851,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 2,
+  "pan": -0.3
+ },
+ {
+  "f": 1856,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 3,
+  "pan": -0.3
+ },
+ {
+  "f": 1861,
+  "sound": "own/chuff",
+  "db": -13,
+  "note": "chuff",
+  "seed": 4,
+  "pan": -0.3
+ },
+ {
+  "f": 1897,
+  "sound": "own/hiss",
+  "db": -15,
+  "note": "steam",
+  "dur": 1.2,
+  "seed": 1,
+  "pan": 0.4
+ },
+ {
+  "f": 1903,
+  "sound": "wind/mountain",
+  "dur": 12,
+  "loop": 9.5,
+  "db": -28,
+  "fade_in": 0.8,
+  "fade_out": 0.3,
+  "note": "a still morning"
+ },
+ {
+  "f": 1913,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "a new day",
+  "dur": 0.7,
+  "seed": 10
+ },
+ {
+  "f": 1944,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he looks around",
+  "seed": 3
+ },
+ {
+  "f": 1958,
+  "sound": "own/step",
+  "db": -15,
+  "note": "and there",
+  "seed": 4
+ },
+ {
+  "f": 1992,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "no wall",
+  "dur": 0.8,
+  "seed": 11
+ },
+ {
+  "f": 2010,
+  "sound": "own/fall",
+  "db": -16,
+  "note": "only snow",
+  "dur": 0.8,
+  "seed": 9
+ },
+ {
+  "f": 2061,
+  "sound": "own/fall",
+  "db": -16,
+  "note": "no station",
+  "dur": 0.8,
+  "seed": 10
+ },
+ {
+  "f": 2071,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he walks over",
+  "seed": 0
+ },
+ {
+  "f": 2078,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he walks over",
+  "seed": 1
+ },
+ {
+  "f": 2085,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he walks over",
+  "seed": 2
+ },
+ {
+  "f": 2092,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he walks over",
+  "seed": 3
+ },
+ {
+  "f": 2099,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he walks over",
+  "seed": 4
+ },
+ {
+  "f": 2142,
+  "sound": "own/cloth",
+  "db": -17,
+  "note": "he bends down",
+  "seed": 2
+ },
+ {
+  "f": 2162,
+  "sound": "own/pea",
+  "db": -6,
+  "note": "one tiny whistle",
+  "dur": 0.75
+ }
+]

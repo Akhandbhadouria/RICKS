@@ -1,0 +1,54 @@
+// Stage 1 approval sheet. node shorts/killer_reindeer/cast_sheet.mjs → out/killer_reindeer/cast/cast_sheet.jpg
+import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { head, layers, path, oval, svg, wrap, type Body, type Mood } from "../../kit/character/toon/vector/art";
+import { sample } from "../../kit/character/toon/vector/pose";
+import { santaHead, santaLayers } from "./santa";
+import { buildDeer, DEER, DEER_SCALE, type DeerPose } from "./reindeer";
+const W = 2000, load = (s: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s); });
+const carrot = (x: number, y: number, a: number) => wrap(path("M-9 -30 Q0 -36 9 -30 Q8 4 0 34 Q-8 4 -9 -30Z", "#F08A24", 3.4) + path("M-7 -16 h7 M1 -4 h5 M-4 8 h5", "none", 2, "#B95E10") + path("M0 -32 Q-14 -44 -12 -56 M0 -32 Q0 -50 2 -60 M0 -32 Q12 -42 15 -52", "none", 8) + path("M0 -32 Q-14 -44 -12 -56 M0 -32 Q0 -50 2 -60 M0 -32 Q12 -42 15 -52", "none", 4, "#4F9A3C"), x, y, a);
+const flask = (x: number, y: number, a: number) => wrap(path("M-14 -26 H14 V32 Q0 37 -14 32Z", "#2F7F86", 3.4) + path("M-14 -4 H14 V8 H-14Z", "#F4E3BE", 2.6) + path("M-11 -42 H11 V-26 H-11Z", "#D8D3C8", 3.2), x, y, a);
+const body = (action: string, yaw: number, mood: Mood, talk = 0): Body => { const b = sample(action, yaw, 0.4); b.face = { mood, turn: yaw, talk }; if (Math.cos(yaw * Math.PI / 180) < -0.24) { /* seen from behind the near/far sides swap */ } return b; };
+async function main() {
+  const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.08; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight("#fff", 2), rim = new THREE.DirectionalLight("#fff", 1); key.position.set(3, 5, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(key, key.target, rim);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: "#eef3f8", roughness: 0.95 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const deer = buildDeer(); scene.add(deer); const cam = new THREE.PerspectiveCamera(28, 1, 0.05, 60);
+  const only = new URLSearchParams(location.search).get("only");
+  const light = (night: boolean) => { const bg = new THREE.Color(night ? "#0f2444" : "#e4ebee"); scene.background = bg; scene.fog = new THREE.Fog(bg, 6, 22); scene.environmentIntensity = night ? 0.16 : 0.5; key.color.set(night ? "#a9c8ff" : "#fff3e2"); key.intensity = night ? 2.1 : 2.4; rim.color.set(night ? "#ffb872" : "#cfe2ff"); rim.intensity = night ? 1.5 : 0.8; rim.position.set(-4, 2.5, night ? -2 : -3); };
+  const snap = (p: DeerPose, yaw: number, from: number[], to: number[], w: number, h: number, night = false, fov = 28) => { light(night); deer.pose(p); deer.rotation.y = yaw; gl.setSize(w, h); cam.aspect = w / h; cam.fov = fov; cam.updateProjectionMatrix(); cam.position.fromArray(from); cam.lookAt(new THREE.Vector3().fromArray(to)); gl.render(scene, cam); const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d")!.drawImage(gl.domElement, 0, 0); return c; };
+  type Cell = { w: number; img: CanvasImageSource; label: string }; const out = document.createElement("canvas"), rows: { title: string; sub: string; h: number; cells: Cell[] }[] = [];
+  const person = async (L: typeof layers | typeof santaLayers, b: Body, extra = "", over = "", w = 250) => { const p = L(b); return load(svg(`<rect x="-200" y="-300" width="400" height="500" fill="#E4EBEE"/>` + oval(0, 124, 58, 8, "rgba(40,60,70,.18)") + wrap(p.body + extra + p.face + p.hands + over, 0, 0), `${-w * 0.46} -262 ${w * 0.92} 405`, w * 2, 880)); };
+  const face = (h: string, w = 216) => load(svg(`<rect x="-200" y="-300" width="400" height="500" fill="#E4EBEE"/>` + h, `-80 ${-80 * 440 / w + (w > 250 ? 6 : -10)} 160 ${160 * 440 / w}`, w * 2, 880));
+  if (!only) {
+    const cup = body("Hold", 24, "Suspicious"); cup.hands = [[-30, -38], [18, -44]]; cup.grips = ["grip", "grip"];
+    const run = body("Run", 62, "Shocked"), steal = body("Explain", 20, "Happy"); steal.hands[0] = [-84, -96]; steal.grips = ["grip", "loose"]; steal.elbows[0] = [-74, -52];
+    rows.push({ title: "01  YOU, the carrot thief", sub: "Channel lead, unchanged: white face, chestnut hair, sleeveless charcoal shirt, olive shorts, white high-tops", h: 440, cells: [
+      { w: 250, img: await person(layers, body("Idle", 0, "Neutral")), label: "FRONT" }, { w: 230, img: await person(layers, body("Idle", 180, "Neutral"), "", "", 230), label: "BACK" }, { w: 270, img: await person(layers, steal, "", carrot(-86, -112, -24), 270), label: "THE THEFT" }, { w: 280, img: await person(layers, run, "", "", 280), label: "RUNNING" }, { w: 250, img: await person(layers, cup, "", flask(-6, -58, 8)), label: "HOT COCOA" },
+      { w: 216, img: await face(head({ mood: "Scared", turn: 8 })), label: "HEARS THE CLICKS" }, { w: 216, img: await face(head({ mood: "Shocked", turn: -6, talk: 0.5 })), label: "SPOTTED" }, { w: 216, img: await face(head({ mood: "Suspicious", turn: 14 })), label: "THE IDEA" }] });
+    const wave = body("Explain", 14, "Laughing", 0.4); wave.hands[0] = [-92, -104]; wave.elbows[0] = [-86, -54]; wave.hands[1] = [66, -4]; wave.elbows[1] = [72, -34];
+    const st = (yaw: number, m: Mood) => { const b = body("Idle", yaw, m), q = 1 - 0.45 * Math.abs(Math.sin(yaw * Math.PI / 180)); b.hands = [[-70 * q, 2], [70 * q, 2]]; b.elbows = [[-74 * q, -32], [74 * q, -32]]; b.feet = [[-26, 120], [26, 120]]; return b; };
+    rows.push({ title: "03  SANTA, no help at all", sub: "Warm brown skin, long white hair and beard, red fur-trimmed coat, green mittens. Big round build against the skinny lead", h: 440, cells: [
+      { w: 290, img: await person(santaLayers, st(0, "Neutral"), "", "", 290), label: "FRONT" }, { w: 300, img: await person(santaLayers, wave, "", "", 300), label: "\"RELAX, SHE'S FRIENDLY!\"" }, { w: 280, img: await person(santaLayers, st(180, "Neutral"), "", "", 280), label: "BACK" }, { w: 280, img: await person(santaLayers, st(50, "Happy"), "", "", 280), label: "THREE-QUARTER" },
+      { w: 270, img: await face(santaHead({ mood: "Laughing", turn: 6, talk: 0.6 }), 270), label: "LAUGHING" }, { w: 270, img: await face(santaHead({ mood: "Shocked", turn: -8, talk: 0.6 }), 270), label: "OH NO" }] });
+  }
+  const a = { title: "02  SANTA'S REINDEER, the hunter", sub: "Original design: sculpted body, real fur, ice-blue winter eyes, sharp antlers, snapped red harness with one bell missing", h: 560, cells: [
+    { w: 640, img: snap(DEER.stand, Math.PI / 2, [0, 1.35, 6.6], [0.2, 1.28, 0], 1280, 1120), label: "SIDE" }, { w: 400, img: snap(DEER.stand, 0, [0, 1.35, 6.6], [0, 1.28, 0], 800, 1120), label: "FRONT" }, { w: 500, img: snap(DEER.stand, 0.72, [0, 1.35, 6.6], [0.1, 1.28, 0], 1000, 1120), label: "THREE-QUARTER" }, { w: 340, img: snap(DEER.stand, Math.PI - 0.25, [0, 1.35, 6.6], [0, 1.28, 0], 680, 1120), label: "BACK" }] };
+  const b = { title: "", sub: "", h: 560, cells: [
+    { w: 640, img: snap(DEER.charge, 1.05, [0, 1.0, 6.4], [0.25, 1.22, 0], 1280, 1120, true), label: "CHARGING, in the film's moonlight" }, { w: 400, img: snap({ ...DEER.stalk, glow: 0.8 }, 0.12, [0.1, 0.95, 4.3], [0.1, 1.1, 0.6], 800, 1120, true), label: "STALKING" }, { w: 400, img: snap({ ...DEER.stand, anger: 1, ears: 1, jaw: 0.35, glow: 0.45 }, 0.62, [0.5, 1.55, 3.0], [0.62, 1.62, 0.8], 800, 1120, true, 30), label: "FURIOUS" }, { w: 440, img: snap(DEER.lick, 0.95, [0.6, 0.95, 5.2], [0.42, 0.72, 0.2], 880, 1120), label: "BEATEN BY SALT" }] };
+  deer.scale.setScalar(DEER_SCALE); const line = snap(DEER.stand, 1.15, [0, 1.6, 9.5], [0, 1.5, 0], 1940, 700, false, 21); deer.scale.setScalar(1);
+  if (!only) { const g = line.getContext("2d")!, at = (x: number, y: number) => { const v = new THREE.Vector3(x, y, 0.3).project(cam); return [(v.x + 1) * 970, (1 - v.y) * 350]; };
+    for (const [L, x, m] of [[layers, -2.1, 1.9], [santaLayers, 2.3, 1.98]] as [typeof layers, number, number][]) { const b = body("Idle", x < 0 ? 24 : -24, x < 0 ? "Scared" : "Happy"); if (x > 0) { b.hands = [[-66, 2], [66, 2]]; b.elbows = [[-72, -32], [72, -32]]; } const p = L(b), [cx, y0] = at(x, 0), y1 = at(x, m)[1], h = (y0 - y1) * 420 / 340; g.drawImage(await load(svg(oval(0, 124, 58, 8, "rgba(40,60,70,.22)") + p.body + p.face + p.hands, "-150 -262 300 420", 900, 1260)), cx - h * 150 / 420, y0 - h * 388 / 420, h * 300 / 420, h); } }
+  if (only) rows.push(a, b); else { rows.splice(1, 0, a, b); rows.push({ title: "TOGETHER, at film scale", sub: "", h: 700, cells: [{ w: 1940, img: line, label: "You 1.9 m   /   the reindeer 1.5 m at the shoulder, 3 m to the antler tips   /   Santa 2.0 m" }] }); }
+  const pad = 30, gap = 14, H = 110 + rows.reduce((s, r) => s + r.h + 44 + (r.title ? 74 : 0), 0) + 20; out.width = W; out.height = H; const g = out.getContext("2d")!;
+  g.fillStyle = "#F6F2E8"; g.fillRect(0, 0, W, H); g.fillStyle = "#172632"; g.font = "bold 44px Arial"; g.fillText("What if Santa's reindeer wants to kill you?", pad, 62); g.font = "22px Arial"; g.fillStyle = "#51636d"; g.fillText("Complete cast for approval", pad, 94);
+  let y = 110; for (const r of rows) {
+    if (r.title) { g.fillStyle = "#172632"; g.font = "bold 28px Arial"; g.fillText(r.title, pad, y + 34); g.fillStyle = "#51636d"; g.font = "19px Arial"; g.fillText(r.sub, pad, y + 60); y += 74; }
+    const tot = r.cells.reduce((s, c) => s + c.w, 0), k = (W - pad * 2 - gap * (r.cells.length - 1)) / tot; let x = pad;
+    for (const c of r.cells) { const w = c.w * k; g.save(); g.beginPath(); g.roundRect(x, y, w, r.h, 12); g.clip(); g.fillStyle = "#E4EBEE"; g.fillRect(x, y, w, r.h); const iw = (c.img as HTMLCanvasElement).width, ih = (c.img as HTMLCanvasElement).height, s = (c.img instanceof HTMLImageElement ? Math.min : Math.max)(w / iw, r.h / ih); g.drawImage(c.img, x + (w - iw * s) / 2, y + (r.h - ih * s) / 2, iw * s, ih * s); g.restore(); g.fillStyle = "#172632"; g.font = "bold 17px Arial"; g.textAlign = "center"; g.fillText(c.label, x + w / 2, y + r.h + 25); g.textAlign = "start"; x += w + gap; }
+    y += r.h + 44;
+  }
+  const blob = await new Promise<Blob>((k) => out.toBlob((q) => k(q!), "image/jpeg", 0.93)); await fetch("/sheet", { method: "POST", body: blob });
+}
+main().catch((e) => fetch("/error", { method: "POST", body: String(e?.stack ?? e) }));

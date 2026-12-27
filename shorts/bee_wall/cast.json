@@ -1,0 +1,101 @@
+{
+ "short": "bee_wall",
+ "scene": "city",
+ "members": [
+  {
+   "id": "hero",
+   "role": "casual",
+   "gender": "boy",
+   "age": "young",
+   "from": "you",
+   "note": "main character: 90s red check shirt, white PLOT TWIST 2407 tee, blue jeans",
+   "bean": {
+    "name": "hero",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#dc2430",
+    "clothes": "#faf8f3",
+    "hair": "#070608",
+    "hat": "#c81f2b",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.05,
+    "main": "nineties",
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "sidepart",
+     "top": "flannel",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [],
+     "nose": "none",
+     "print": "none",
+     "build": 0.36,
+     "accent": "#d8202e",
+     "bottomColor": "#3f73b8",
+     "shoes": "#f6f3ee",
+     "metal": "#f3cf5a",
+     "sleeveColor": "#dc2430",
+     "band": "#a81822",
+     "bag": "#15151a",
+     "frame": "#3a1620"
+    }
+   }
+  },
+  {
+   "id": "landlord",
+   "role": "parent",
+   "gender": "boy",
+   "age": "old",
+   "from": "landlord",
+   "note": "the landlord: brown bowler hat with a wine-red band, bottle-green cardigan, brown trousers, grey hair, moustache, round glasses, name badge on a lanyard",
+   "bean": {
+    "name": "landlord",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#2f7d5b",
+    "clothes": "#f6ecd6",
+    "hair": "#a7a3a6",
+    "hat": "#5b3a2a",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.062,
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "balding",
+     "top": "cardigan",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "bowler",
+     "extras": [
+      "lanyard"
+     ],
+     "nose": "line",
+     "print": "none",
+     "build": 0.47,
+     "accent": "#7a2f3a",
+     "bottomColor": "#5b3a2a",
+     "shoes": "#3a2a2c",
+     "metal": "#f2c14e",
+     "sleeveColor": "#2f7d5b",
+     "band": "#7a2f3a",
+     "bag": "#5a7a4a",
+     "frame": "#3a2622",
+     "glasses": "round",
+     "moustache": true,
+     "beard": false,
+     "tie": false
+    }
+   }
+  }
+ ],
+ "notPeople": [
+  "royal",
+  "parent"
+ ]
+}

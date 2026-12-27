@@ -15,18 +15,17 @@ export { V5, V5_ENV_LIGHTING, type V5EnvPreset, type V5Lighting, type V5Mustache
 
 // ---------------- styles ----------------
 export type Hair = "swoop" | "short" | "spiky" | "bob" | "bun" | "curly" | "ponytail" | "long" | "pigtails" | "receding" | "bald" | "none" | "widow";
-export type Outfit = "jacket" | "hoodie" | "explorer" | "engineer" | "scientist" | "historical" | "futuristic" | "sheriff" | "miner" | "tycoon" | "railway" | "shirt" | "pinshirt" | "sweater" | "dress" | "prisoner" | "warden" | "guard" | "tech" | "soldier" | "vampire";
+export type Outfit = "jacket" | "hoodie" | "explorer" | "engineer" | "scientist" | "historical" | "futuristic" | "sheriff" | "miner" | "tycoon" | "railway" | "shirt" | "pinshirt" | "sweater" | "dress" | "prisoner" | "warden" | "guard" | "tech" | "soldier" | "vampire" | "hazmat" | "firefighter" | "puffer" | "biohoodie" | "saree" | "vest";
 export type Shoe = "sneaker" | "redSneaker" | "boot" | "dress" | "tech";
 export type Gear = "hardhat" | "goggles" | "glasses" | "visor" | "backpack" | "cape" | "coat" | "hood" | "toolbelt";
 /** look: "v5" (approved 2026-12-14 v5.3: organic pebble-oval head, cool porcelain skin, flat 2D pill torso, slim stick limbs,
  *  L-bend feet, C-mitten hands, environment-aware cel-glow + chin AO; kit/character/toon/look5.ts), "v3", "v2", or "v1". */
 /** "v6" = v5 + the tent_hideout R&D upgrades (iter17, approved 2026-12-15): same-hue cloth shadows with a crisp terminator and sheen,
  *  rounder fuller heads, thicker ink, features lower and tighter, flat white faces, bold redrawn hoodie/pinshirt/dress, key light from the sun. */
-export type ToonLook = "v1" | "v2" | "v3" | "v5" | "v6";
-export interface ToonStyle { skin?: string; skinColor?: string; hair?: Hair; hairColor?: string; mustache?: V5Mustache; outfit?: Outfit; shoe?: Shoe; gear?: Gear[]; glasses?: boolean; sweat?: boolean; intenseEyes?: boolean; /** v5/v6: a girl's look: lashes + blush */ lashes?: boolean; /** v6: cape lined red with a standing collar, pointed ears, fangs (look5.ts) */ vampire?: boolean; /** v5/v6: a flared skirt in this colour */ skirt?: string; /** v6: the dress outfit's colour */ dressColor?: string; /** v5/v6: a hair bow in this colour */ hairBow?: string; width?: number; pants?: string | null; seed?: number; /** v2: this character's own build (default: from its seed) */ build?: Build;
+export type ToonLook = "v1" | "v2" | "v3" | "v5" | "v6" | "ric";
+export interface ToonStyle { vectorPreview?: boolean; skin?: string; skinColor?: string; hair?: Hair; hairColor?: string; mustache?: V5Mustache; outfit?: Outfit; shoe?: Shoe; gear?: Gear[]; glasses?: boolean; sweat?: boolean; intenseEyes?: boolean; /** v5/v6: a girl's look: lashes + blush */ lashes?: boolean; /** v6: cape lined red with a standing collar, pointed ears, fangs (look5.ts) */ vampire?: boolean; /** v6 zombie types (look5.ts) */ zombie?: "classic" | "decayed" | "radiation" | "mutant" | "fire" | "frozen" | "swamp" | "infected" | "armored" | "boss"; torn?: boolean; skirtLen?: number; skirtFlare?: number; /** v5/v6: a flared skirt in this colour */ skirt?: string; /** v6: the dress outfit's colour */ dressColor?: string; /** v5/v6: a hair bow in this colour */ hairBow?: string; width?: number; pants?: string | null; seed?: number; /** v2: this character's own build (default: from its seed) */ build?: Build;
   look?: ToonLook; hat?: V5Hat | null; hatColor?: string; costume?: Costume; env?: V5EnvPreset; lighting?: V5Lighting; lightDir?: V3; night?: number }
-/** the look a style gets when it names none: "v6" (v5.3 design + iter17 upgrades, approved 2026-12-15; look5.ts RIG_V6). */
-export let DEFAULT_LOOK: ToonLook = "v6";   // approved 2026-12-15; v5 (2026-12-14) / v3 / v2 / v1 preserved for pinLook
+export let DEFAULT_LOOK: ToonLook = "ric";
 export const setDefaultLook = (l: ToonLook) => { DEFAULT_LOOK = l; };
 /** keep a finished short on the look it was made with: every actor style without a look gets this one */
 export const pinLook = <A extends { style: unknown }, R extends { actors: A[] }>(look: ToonLook, castAt: (F: number) => R) => (F: number): R => {
@@ -39,7 +38,7 @@ export type ToonPose = Pose3 & { gripR?: "fist" | "point" | "open"; gripL?: "fis
 export const TOON = { headR: 0.56, torso: 0.95, upperArm: 0.4, forearm: 0.36, thigh: 0.46, shin: 0.46, limb: 0.05, ankleUp: 0.15, drop: 0.23, shoulderH: 0.8, shoulderX: 0.37, hipX: 0.15, width: 1.08, shoe: 1.25 };
 /** look v3: the body sits only 0.05 D lower than the pose (v2: 0.23), on 1.1 D legs: props in a v3 hand use toonDrop(style) */
 export const TOON3 = { drop: 0.05, thigh: 0.55, shin: 0.55 };
-export const toonDrop = (s?: { look?: ToonLook }) => { const l = s?.look ?? DEFAULT_LOOK; return l === "v5" || l === "v6" ? V5.drop : l === "v3" ? TOON3.drop : TOON.drop; };
+export const toonDrop = (s?: { look?: ToonLook }) => { const l = s?.look ?? DEFAULT_LOOK; return l === "ric" || l === "v5" || l === "v6" ? V5.drop : l === "v3" ? TOON3.drop : TOON.drop; };
 export const SKINS = { peach: "#F2C9A6", light: "#F7D9C0", tan: "#D9A47A", brown: "#9C6A48", deep: "#6E4630" };
 
 // ---------------- shared materials / geometry ----------------
@@ -255,11 +254,11 @@ const flatMat = (c: string) => { let m = flatCache.get(c); if (!m) { m = illustr
 // ---------------- the builder ----------------
 export function buildToon(pose: ToonPose, sty: ToonStyle): THREE.Group {
   const look = sty.look ?? DEFAULT_LOOK;
-  if (look === "v5" || look === "v6") {
+  if (look === "ric" || look === "v5" || look === "v6") {
     const oDef = OUTFITS[sty.outfit ?? "jacket"];
-    const v5Sty = { ...sty, hat: sty.hat === undefined ? (oDef?.hat ?? null) : sty.hat, gear: [...(oDef?.gear ?? []), ...(sty.gear ?? [])] };
-    const root = buildToonV5(pose, v5Sty, oDef?.paint, look === "v6" ? RIG_V6 : {});
-    if (pose.fx) fxSprite(root, pose.fx);
+    const v5Sty = { ...sty, hat: sty.hat === undefined ? (oDef?.hat ?? null) : sty.hat, gear: [...(oDef?.gear ?? []), ...(sty.gear ?? [])].filter((g) => !(g === "glasses" && sty.glasses === false)) };   // glasses: false drops an outfit's glasses
+    const root = buildToonV5(pose, v5Sty, oDef?.paint, look === "ric" ? { ...RIG_V6, ric: true } : look === "v6" ? RIG_V6 : {});
+    if (pose.fx) fxSprite(look === "ric" ? root.getObjectByName("ricHead")! : root, pose.fx);
     return root;
   }
   const v2 = look !== "v1", L3 = look === "v3", seed0 = sty.seed ?? 1; setShapeMode(L3);
@@ -445,7 +444,7 @@ function buildHair(head: THREE.Group, style: Hair, color: string, add: (g: THREE
 
 /** cartoon effect next to the head: yellow pop lines (surprise, excitement) or a question mark */
 const fxTex = new Map<string, THREE.Texture>();
-function fxSprite(head: THREE.Group, kind: "pop" | "question") {
+function fxSprite(head: THREE.Object3D, kind: "pop" | "question") {
   let t = fxTex.get(kind);
   if (!t) { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!;
     if (kind === "pop") { g.strokeStyle = "#F5C518"; g.lineCap = "round"; g.lineWidth = 22; for (const [a, b, cx, cy] of [[60, 200, 120, 40], [130, 210, 200, 100], [40, 120, 60, 30]] as number[][]) { g.beginPath(); g.moveTo(a, b); g.lineTo(cx, cy); g.stroke(); } }

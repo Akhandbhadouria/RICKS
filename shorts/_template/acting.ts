@@ -1,34 +1,26 @@
-// _template · THE ACTING: who is where and their pose, as a PURE function of the frame (kit/film/acting.ts).
-// Each BEAT (a stretch of narration) has its actors; each GROUP of beats is on stage in a window wide enough for the camera
-// to arrive and leave (open it 20-40 f before the camera gets there).
-import { actingKit, beats, type Actor, type Prop } from "../../kit/film/acting";
-import { faceChange, ramp } from "../../kit/character/motion";
-import { BAKER, T_SURPRISED as SHOCK, T_HAPPY as GRIN, T_LOOK_UP as LOOK_UP, T_SAD as SAD } from "./cast";
-import { toonDrop } from "../../kit/character/toon/build_toon";
-import { PLACES, D_SCALE, TOWER, BAKERY, SENT, FRAMES, wordOf, camAt, WALK } from "./layout";
+// _template · WHO IS WHERE: every person as keys on the narration's words (kit/film/people.ts: `f` = the frame it is reached, `d` = frames of change before it, `d: 1` = a cut to another place while
+// the camera looks elsewhere). Then withLife: breathing, weight, eyes, talking hands, startles, idle business. A new act for everyone on screen every 1 to 1.5 s, on a word. Acts: kit/film/acts.ts.
+import type { Actor, Prop } from "../../kit/film/acting"; import { peopleKit, stressed, type Key } from "../../kit/film/people"; import { withLife } from "../../kit/character/life";
+import { who, B_NEUTRAL as NEU, B_SMILE as SMI, B_LAUGH as LAU, B_SURPRISED as SUR, B_LOOK_UP as UP, B_SAD as SAD, B_SQUINT as SQU } from "./cast";
+import { camAt, D_SCALE as D, SENT as S, WORDS, wordOf as W, WALK, walkAt, floorAt, PLACES, TOWER, BAKERY, CLIMB, climbAt } from "./layout";
 export type { Actor, Prop };
-const { D, at, camTurn, towards, stance, walker, actor } = actingKit({ places: PLACES, dScale: D_SCALE, camAt });
-const BS = BAKER.style;
-
-const BEAT_S: Record<string, [number, number]> = { lot: [0, 2], walk: [2, 3], tower: [3, 5], top: [5, 6] };
-const GROUPS = [{ beats: ["lot"], on: [0, SENT[2] + 10] as [number, number] }, { beats: ["walk", "tower"], on: [SENT[2] - 10, SENT[4] + 20] as [number, number] }, { beats: ["top"], on: [SENT[5] - 3, FRAMES] as [number, number] }];
-export const { beat, liveBeats } = beats([...SENT, FRAMES + 3], BEAT_S, GROUPS);
-
-export function castAt(F: number): { actors: Actor[]; props: Prop[] } {
-  const A: Actor[] = [], props: Prop[] = [];
-  for (const s of liveBeats(F)) switch (s.id) {
-    case "lot": { const p = at("lot", 0, 0, 1.4), gone = wordOf(0, "gone");
-      A.push(actor("tom", stance({ p, turn: camTurn(F, p) * 0.6, f: F, face: faceChange(faceChange(BAKER.face, SHOCK, ramp(F, gone - 6, gone + 2)), SAD, ramp(F, SENT[1] + 20, SENT[1] + 32)),
-        handR: [0.3, 0.9 * ramp(F, gone, gone + 6), 0.25], handL: [-0.3, 0.9 * ramp(F, gone, gone + 6), 0.25] }), BS, D(PLACES.lot[1]))); break; }
-    case "walk": case "tower": { const end = WALK.f1, w0 = WALK.from, w1 = WALK.to;
-      if (F < end) { A.push(actor("tom", walker(F, [D(w0[0]), D(w0[1]), D(w0[2])], [D(w1[0]), D(w1[1]), D(w1[2])], WALK.f0, WALK.steps, BAKER.face), BS, D(w0[1]))); break; }
-      const p: [number, number, number] = [D(w1[0]), D(w1[1]), D(w1[2])], tw = at("tower", 0, 0, 0);
-      A.push(actor("tom", stance({ p, turn: towards([p[0], p[2]], [tw[0], tw[2]]), f: F, face: faceChange(LOOK_UP, SHOCK, ramp(F, wordOf(3, "roof") - 4, wordOf(3, "roof") + 3)), head: { tilt: -0.25, dy: 0 } }), BS, p[1])); break; }
-    case "top": { const p = at("tower", 0.6, TOWER.h + 0.4, BAKERY.d / 2 + 0.7), warm = wordOf(5, "warm");
-      const st = stance({ p, turn: camTurn(F, p), f: F, face: faceChange(SHOCK, GRIN, ramp(F, warm - 4, warm + 4)), handR: [0.35, 0.55, 0.3] });
-      A.push(actor("tom", { ...st, gripR: "open" }, BS, p[1]));
-      // the loaf sits in his right hand: the toon rig draws the hands toonDrop() lower than the pose says (v3: 0.05 D)
-      props.push({ kind: "bread", a: [st.handR[0] * D_SCALE, (st.handR[1] - toonDrop() + 0.12) * D_SCALE, st.handR[2] * D_SCALE] }); break; }
-  }
-  return { actors: A, props };
-}
+const T = PLACES.tower, TOP = T[1] + TOWER.h + 0.4, WAY = Math.atan2(WALK.to[0] - WALK.from[0], WALK.to[2] - WALK.from[2]), UPTO = Math.atan2(T[0] - WALK.to[0], T[2] - WALK.to[2]), DOOR = T[2] + BAKERY.d / 2 + 0.75;
+const PEOPLE: Record<string, Key[]> = {
+  hero: [
+    { f: 0, at: [0, 1.4], yaw: 0.2, act: "search", face: SQU }, { f: W(0, "bakery"), act: "stand", face: SUR, yaw: 0.45 }, { f: W(0, "gone.") + 2, act: "both", face: SUR, d: 7 }, { f: S[1] + 6, act: "shrug", face: SQU }, { f: W(1, "burned,"), act: "hips", face: SAD }, { f: W(1, "square") + 4, act: "bend", face: SUR, yaw: 0.9 }, { f: W(1, "stood.") - 8, act: "wear", face: SAD, yaw: 0.6 }, { f: S[2] - 6, act: "shrug", face: SAD },
+    { f: S[2] + 8, act: "listen", face: NEU, yaw: 1.0 }, { f: WALK.f0, at: [WALK.from[0], WALK.from[2]], act: "stand", face: SMI, yaw: WAY, d: 12 }, { f: WALK.f0 + 8, act: "walk", face: SMI, yaw: WAY, path: (F) => { const p = walkAt(F); return { x: p[0], y: p[1], z: p[2] }; }, d: 6 },
+    { f: WALK.f1 + 8, at: [WALK.to[0], WALK.to[2]], path: null, act: "stand", face: UP, yaw: UPTO, d: 9 }, { f: W(3, "roof,"), act: "both", face: SUR, d: 8 }, { f: W(3, "sixty") + 4, act: "point", face: SUR },
+    // up the ladder: a new hold every 8 frames; the cut to the ladder happens below the frame
+    { f: CLIMB.f0 - 8, path: climbAt, act: "climbR", face: UP, yaw: Math.PI, d: 1 }, ...Array.from({ length: Math.floor((CLIMB.f1 - CLIMB.f0) / 8) }, (_, i): Key => ({ f: CLIMB.f0 + 8 * i, act: i % 2 ? "climbR" : "climbL", d: 6 })),
+    { f: W(5, "open") + 2, path: null, at: [T[0] + 0.6, DOOR + 0.2], y: TOP, yaw: Math.PI, act: "stand", face: SMI, d: 14 }, { f: W(5, "door,"), act: "pull", face: SUR, yaw: Math.PI - 0.3 }, { f: W(5, "bread"), act: "squeeze", face: SUR, yaw: 0.35, hold: "bread", d: 12 }, { f: W(5, "warm.") + 2, act: "squeeze", face: LAU, yaw: 0.3 },
+  ],
+  parent: [
+    { f: 0, at: [2.5, 0.7], yaw: -0.5, act: "stand", face: SMI }, { f: W(0, "gone.") + 12, act: "fear", face: SUR }, { f: W(1, "square"), act: "search", face: SQU, yaw: -0.9 }, { f: S[2] + 6, act: "point", face: SMI, yaw: 1.1 }, { f: W(2, "field,"), act: "jab", face: SMI, yaw: 1.3 }, { f: W(2, "follow"), act: "wave", face: LAU, yaw: 0.9 }, { f: W(3, "roof,"), act: "hips", face: SUR },
+  ],
+};
+export const P = peopleKit({ people: PEOPLE, who, dScale: D, camAt, floorAt }), { personAt, sees } = P;
+type V3 = [number, number, number]; const lens = (F: number) => camAt(F).pos as V3;
+/** what everybody attends to: each other, the thing the line names, or the viewer */
+const look = (id: string, F: number): V3 | null => id === "hero" ? F < W(0, "gone.") ? lens(F) : F < S[1] + 20 ? [0, 0, -1] : F < S[2] ? lens(F) : F < WALK.f0 ? P.head("parent", F) : F < CLIMB.f1 ? [T[0], TOP, T[2]] : F < W(5, "bread") ? [T[0], TOP + 1.2, T[2]] : lens(F) : F < S[2] ? P.head("hero", F) : F < W(2, "follow") ? [T[0], 6, T[2]] : P.head("hero", F);
+export const castAt = withLife(P.castAt, { dScale: D, look, speech: [{ id: "parent", f0: S[2], f1: W(2, "field,") + 8, beats: stressed(WORDS, S[2], W(2, "field,")), hand: "L" }], events: [{ f: W(0, "gone.") - 2, at: [0, 0], power: 0.6 }],
+  hold: (id, F) => personAt(id, F)?.hold === "bread" ? "both" : null, idle: { hero: ["hip", "rub", "peek"], parent: ["chin", "rock"] }, energy: { hero: 1.1, parent: 1 } });

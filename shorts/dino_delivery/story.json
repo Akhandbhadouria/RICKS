@@ -1,0 +1,176 @@
+{
+ "title": "11 Pizza Boys Entered This Dinosaur Park",
+ "premise": "A raptor has learned that one button on a dropped phone makes food walk in; delivery boy 12, who cannot see without his glasses, is that food.",
+ "stakes": {
+  "line": 2,
+  "hero": "delivery boy number twelve",
+  "at_risk": "his life and his pay",
+  "urgency": "30 minutes on the app timer"
+ },
+ "big_question": {
+  "question": "Who ordered the pizza?",
+  "asked": 4,
+  "answered": 105
+ },
+ "head_fake": {
+  "expected": "a standing-still T. rex scene like the movies, and then chili that saves him",
+  "setup": 75,
+  "actual": "she sees and smells him perfectly, and birds barely feel chili",
+  "turn": 81
+ },
+ "rehooks": [
+  {
+   "line": 12,
+   "closes": "how he lost his glasses",
+   "opens": "what the one lens will show him later"
+  },
+  {
+   "line": 15,
+   "closes": "the scooter's joke",
+   "opens": "why the horn matters"
+  },
+  {
+   "line": 46,
+   "closes": "who waves up there",
+   "opens": "who number twelve is"
+  },
+  {
+   "line": 57,
+   "closes": "the horn found friends",
+   "opens": "who else heard it"
+  },
+  {
+   "line": 86,
+   "closes": "why the T. rex does not try the door",
+   "opens": "who lives in building nine"
+  },
+  {
+   "line": 115,
+   "closes": "three raptors, no luck left",
+   "opens": "what the ding does"
+  },
+  {
+   "line": 155,
+   "closes": "the cage worked",
+   "opens": "where the raptors are"
+  }
+ ],
+ "turns": [
+  8,
+  30,
+  49,
+  61,
+  74,
+  100,
+  118,
+  126,
+  133,
+  155
+ ],
+ "mechanism": {
+  "lines": [
+   104,
+   106,
+   118
+  ],
+  "simile": "like a pigeon that learned to press a button"
+ },
+ "mocker": {
+  "line": 8,
+  "says": "One second over thirty minutes, and it comes out of your pay!"
+ },
+ "dialogue_lines": [
+  8,
+  9,
+  10,
+  16,
+  27,
+  28,
+  42,
+  44,
+  62,
+  69,
+  83,
+  96,
+  121,
+  144,
+  150
+ ],
+ "plant_payoff": [
+  "the broken lens (12 → 98)",
+  "the horn and the remote key (14 → 132)",
+  "the ding (16 → 116-122)",
+  "eleven scooters, twelve lights (45 → 103)",
+  "still angry (37 → 138)",
+  "out of your pay (8 → 142)"
+ ],
+ "exaggeration": "Invented: the park, living dinosaurs, a raptor using an app, every lucky escape.",
+ "facts": [
+  {
+   "claim": "Parasaurolophus crest resonated at low pitch like a trombone",
+   "sources": [
+    "https://newsreleases.sandia.gov/scientists-use-digital-paleontology-to-produce-voice-of-parasaurolophus-dinosaur/",
+    "https://www.sandia.gov/labnews/1997/12/19/dinosaur-story/"
+   ]
+  },
+  {
+   "claim": "Parasaurolophus weighed about as much as a truck (2.5 to 5 t)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Parasaurolophus",
+    "https://www.nhm.ac.uk/discover/dino-directory/parasaurolophus.html"
+   ]
+  },
+  {
+   "claim": "T. rex had hawk-class binocular vision and a strong sense of smell; standing still would not help",
+   "sources": [
+    "https://www.mentalfloss.com/science/paleontology/it-true-t-rex-could-only-see-things-were-moving",
+    "https://gizmodo.com/jurassic-park-lied-to-you-t-rex-had-great-eyesight-rea-1577352103"
+   ]
+  },
+  {
+   "claim": "T. rex attacked live duck-billed dinosaurs",
+   "sources": [
+    "https://www.livescience.com/38182-tyrannosaur-tooth-in-hadrosaur-tail.html",
+    "https://www.nationalgeographic.com/animals/article/130228-duckbill-tyrannosaurus-dinosaur-wound-scar-science"
+   ]
+  },
+  {
+   "claim": "A large ankylosaurid tail club could break bone",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2726940/",
+    "https://pubmed.ncbi.nlm.nih.gov/19707581/"
+   ]
+  },
+  {
+   "claim": "Birds barely react to capsaicin",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7229161/",
+    "https://www.discovermagazine.com/planet-earth/certain-animals-tolerate-spicy-foods-better-than-others"
+   ]
+  },
+  {
+   "claim": "Compsognathus was chicken-sized (adults up to a turkey)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Compsognathus",
+    "https://dinochecker.com/dinosaurs/COMPSOGNATHUS"
+   ]
+  },
+  {
+   "claim": "Spinosaurus skull about 1.5 to 1.75 m",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Spinosaurus",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4703214/table/pone.0144695.t002"
+   ]
+  },
+  {
+   "claim": "Pigeons learn to press a key for food",
+   "sources": [
+    "https://www.simplypsychology.org/what-is-a-skinner-box.html",
+    "https://www.smithsonianmag.com/science-nature/bf-skinner-the-man-who-taught-pigeons-to-play-ping-pong-and-rats-to-pull-levers-5363946/"
+   ]
+  }
+ ],
+ "simplified": "Ankylosaur club study is on close relatives; hadrosaur bite evidence is Edmontosaurus; chili line is an inference from birds; raptor is Utahraptor-sized with feathers by phylogeny.",
+ "beats": [],
+ "status": "facts and frame of the story only; beats per line are written with the frame sheets"
+}

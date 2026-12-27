@@ -13,6 +13,7 @@ export type Mouth = "smirk" | "line" | "wavy" | "teeth" | "o" | "laugh" | "smile
 /** Mouth shape while talking (sheet §6): width and height in D; teeth, tongue, round = flags. */
 export interface MouthShape { w: number; h: number; teeth?: number; tongue?: number; round?: number }
 export interface Face {
+  /** bean characters (kit/character/bean): the mood by name; other rigs ignore it */ mood?: string;
   eyes: Eyes;
   lid?: number;        // 0..1, height of the "moon" eye's half moon
   blink?: number;      // 0..1, blink (squashes the eye down to a line)
@@ -34,6 +35,8 @@ export interface Face {
   cigar?: { t: number; side?: 1 | -1; ang?: number; smoke?: number; ember?: number; nose?: number; kind?: "cigar" | "cigarette"; unlit?: boolean };   // ember 0-1 = glows (a puff); nose 0-1 = smoke out of the nose
   // cigar in the corner of the mouth: t = frame (moves the smoke), ang = pitch (rad), smoke = 0-1
   look?: [number, number];
+  /** toon v5/v6 with glasses: 0..1 the lenses flash opaque white (2026-12-17) */ glint?: number;
+  /** toon v5/v6 with glasses: dark sunglasses lenses (2026-12-18) */ shades?: boolean;
   pupil?: number;      // "ref" eyes: pupil size (1 = as drawn on the reference; 0.6 = shocked pin pupils)                                    // "big" eyes: pupil offset (−1..1)
 }
 

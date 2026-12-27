@@ -1,0 +1,178 @@
+{
+  "title": "The Jet That Chased Midnight",
+  "premise": "Travel west to repeat New Year.",
+  "stakes": {
+    "line": 3,
+    "hero": "partygoer",
+    "at_risk": "24 countdown streak",
+    "urgency": "one hour"
+  },
+  "big_question": {
+    "asked": 1,
+    "answered": 15,
+    "question": "How can you attend every party?"
+  },
+  "head_fake": {
+    "setup": 9,
+    "turn": 10,
+    "expected": "Speed wins",
+    "actual": "Fuel runs low"
+  },
+  "turns": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    17,
+    19,
+    20,
+    5
+  ],
+  "rehooks": [
+    {
+      "line": 7,
+      "closes": "traffic",
+      "opens": "speed"
+    },
+    {
+      "line": 13,
+      "closes": "fuel",
+      "opens": "landing"
+    }
+  ],
+  "mechanism": {
+    "lines": [
+      14,
+      17
+    ]
+  },
+  "mocker": {
+    "line": 5,
+    "says": "See you next year!"
+  },
+  "dialogue_lines": [
+    5
+  ],
+  "plant_payoff": [
+    "24 midnights and horn"
+  ],
+  "exaggeration": "Flying disco and endless bill",
+  "simplified": "Fictional compatible jet and ideal hourly offsets. Rewind resets the failed attempt. No actual itinerary claimed.",
+  "facts": [
+    {
+      "claim": "Repeat New Year going west",
+      "sources": [
+        "https://www.visitfloridabeaches.com/blog/What-To-Do-New-Years-Eve-In-Florida",
+        "https://wheretogonext.me/where-in-america-can-you-celebrate-new-years-eve-twice-in-one-night/"
+      ]
+    },
+    {
+      "claim": "Equatorial rotation faster than conventional airliner, within supersonic reach",
+      "sources": [
+        "https://sealevel.jpl.nasa.gov/ocean-observation/understanding-climate/the-earth/",
+        "https://flyawaysimulation.com/ask/answers/aircraft-keep-up-sunset-sunrise/",
+        "https://www.britishairways.com/content/en/ca/information/about-ba/history-and-heritage/celebrating-concorde"
+      ]
+    },
+    {
+      "claim": "Compatible aircraft refuel in flight",
+      "sources": [
+        "https://www.nato.int/nato_static_fl2014/assets/pdf/2021/2/pdf/2102-factsheet-mrtt-c1.pdf",
+        "https://www.spangdahlem.af.mil/News/Article/730079/kansas-coyotes-refuel-spangdahlem-fighters/"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "line": 1,
+      "show": "party horn and midnight clock",
+      "camera": "push past horn",
+      "hide": "disco"
+    },
+    {
+      "line": 2,
+      "show": "two city clocks one hour apart",
+      "camera": "crane west",
+      "hide": "disco"
+    },
+    {
+      "line": 4,
+      "show": "hero jumps in car",
+      "camera": "follow driver",
+      "hide": "disco"
+    },
+    {
+      "line": 5,
+      "show": "bike passes stopped traffic",
+      "camera": "track cyclist",
+      "hide": "disco"
+    },
+    {
+      "line": 6,
+      "show": "horn vs fireworks then clock reverses",
+      "camera": "pull through windshield",
+      "hide": "disco"
+    },
+    {
+      "line": 7,
+      "show": "airliner falls behind",
+      "camera": "rise above clouds",
+      "hide": "disco"
+    },
+    {
+      "line": 9,
+      "show": "jet gains on midnight",
+      "camera": "track wing",
+      "hide": "disco"
+    },
+    {
+      "line": 10,
+      "show": "fuel warning wipes smile",
+      "camera": "push to gauge",
+      "hide": "disco"
+    },
+    {
+      "line": 12,
+      "show": "tanker connects",
+      "camera": "follow boom",
+      "hide": "disco"
+    },
+    {
+      "line": 13,
+      "show": "parties below",
+      "camera": "look down past wing",
+      "hide": "disco"
+    },
+    {
+      "line": 15,
+      "show": "DJ reveals cabin",
+      "camera": "dive through window",
+      "hide": "bill"
+    },
+    {
+      "line": 16,
+      "show": "watch resets",
+      "camera": "macro on dial",
+      "hide": "bill"
+    },
+    {
+      "line": 17,
+      "show": "countdown and confetti",
+      "camera": "pull to dancers",
+      "hide": "bill"
+    },
+    {
+      "line": 20,
+      "show": "receipt unrolls past horn",
+      "camera": "match opening",
+      "hide": ""
+    }
+  ]
+}

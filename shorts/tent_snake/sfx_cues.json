@@ -1,0 +1,821 @@
+[
+ {
+  "f": 0,
+  "sound": "own/storm",
+  "dur": 12,
+  "loop": 71.96666666666667,
+  "db": -31,
+  "fade_in": 0.2,
+  "fade_out": 0.8,
+  "note": "a light wind over the dunes"
+ },
+ {
+  "f": 0,
+  "sound": "own/cloth",
+  "db": -17,
+  "note": "frame 0: the tent stirs"
+ },
+ {
+  "f": 39,
+  "sound": "own/cloth",
+  "db": -15,
+  "note": "he bends down",
+  "seed": 1
+ },
+ {
+  "f": 48,
+  "sound": "own/deep",
+  "db": -17,
+  "note": "the track",
+  "dur": 0.6
+ },
+ {
+  "f": 65,
+  "sound": "own/cloth",
+  "db": -17,
+  "note": "he points",
+  "seed": 2
+ },
+ {
+  "f": 100,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "a fortress",
+  "dur": 0.6
+ },
+ {
+  "f": 126,
+  "sound": "own/gust",
+  "db": -15,
+  "note": "the wide desert",
+  "dur": 1.4
+ },
+ {
+  "f": 157,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "down to the sand",
+  "dur": 0.8,
+  "seed": 1
+ },
+ {
+  "f": 171,
+  "sound": "own/slither",
+  "db": -11,
+  "note": "it winds along",
+  "seed": 0
+ },
+ {
+  "f": 191,
+  "sound": "own/slither",
+  "db": -11,
+  "note": "it winds along",
+  "seed": 1
+ },
+ {
+  "f": 211,
+  "sound": "own/slither",
+  "db": -11,
+  "note": "it winds along",
+  "seed": 2
+ },
+ {
+  "f": 226,
+  "sound": "own/rattle",
+  "db": -10,
+  "note": "the rattle",
+  "dur": 0.7
+ },
+ {
+  "f": 263,
+  "sound": "own/zip",
+  "db": -7,
+  "note": "the zip closes",
+  "dur": 0.7333333333333333
+ },
+ {
+  "f": 291,
+  "sound": "own/cloth",
+  "db": -16,
+  "note": "he stands up, proud",
+  "seed": 3
+ },
+ {
+  "f": 322,
+  "sound": "own/deep",
+  "db": -16,
+  "note": "one",
+  "dur": 0.5,
+  "seed": 1
+ },
+ {
+  "f": 329,
+  "sound": "own/deep",
+  "db": -14,
+  "note": "two",
+  "dur": 0.6,
+  "seed": 2
+ },
+ {
+  "f": 345,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he goes over",
+  "seed": 0,
+  "pan": -0.1
+ },
+ {
+  "f": 353,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he goes over",
+  "seed": 1,
+  "pan": 0.1
+ },
+ {
+  "f": 378,
+  "sound": "own/cloth",
+  "db": -15,
+  "note": "the cowboy swings",
+  "seed": 4
+ },
+ {
+  "f": 386,
+  "sound": "own/whoosh",
+  "db": -12,
+  "note": "the rope flies",
+  "dur": 0.6,
+  "seed": 2
+ },
+ {
+  "f": 400,
+  "sound": "own/cloth",
+  "db": -10,
+  "note": "caught",
+  "seed": 5
+ },
+ {
+  "f": 401,
+  "sound": "own/rope",
+  "db": -14,
+  "note": "the coil",
+  "dur": 0.35
+ },
+ {
+  "f": 452,
+  "sound": "thump/soft",
+  "db": -15,
+  "note": "kid"
+ },
+ {
+  "f": 465,
+  "sound": "own/step",
+  "db": -16,
+  "note": "round the tent",
+  "seed": 0,
+  "pan": -0.1
+ },
+ {
+  "f": 475,
+  "sound": "own/step",
+  "db": -16,
+  "note": "round the tent",
+  "seed": 1,
+  "pan": 0.1
+ },
+ {
+  "f": 479,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "the rope falls into the sand",
+  "seed": 3,
+  "dur": 0.5
+ },
+ {
+  "f": 485,
+  "sound": "own/step",
+  "db": -16,
+  "note": "round the tent",
+  "seed": 2,
+  "pan": -0.1
+ },
+ {
+  "f": 491,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "the rope falls into the sand",
+  "seed": 4,
+  "dur": 0.5
+ },
+ {
+  "f": 503,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "the rope falls into the sand",
+  "seed": 5,
+  "dur": 0.5
+ },
+ {
+  "f": 511,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "done",
+  "dur": 0.5,
+  "seed": 3
+ },
+ {
+  "f": 561,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "along the tracks",
+  "dur": 0.7,
+  "seed": 4
+ },
+ {
+  "f": 575,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "over the rope",
+  "seed": 6
+ },
+ {
+  "f": 613,
+  "sound": "own/rope",
+  "db": -10,
+  "note": "he pulls",
+  "seed": 1
+ },
+ {
+  "f": 621,
+  "sound": "own/rope",
+  "db": -10,
+  "note": "and pulls",
+  "seed": 2
+ },
+ {
+  "f": 629,
+  "sound": "own/rope",
+  "db": -11,
+  "note": "up",
+  "seed": 3
+ },
+ {
+  "f": 641,
+  "sound": "own/cloth",
+  "db": -10,
+  "note": "the tent hangs",
+  "seed": 6
+ },
+ {
+  "f": 661,
+  "sound": "night/crickets",
+  "dur": 12,
+  "loop": 2,
+  "db": -27,
+  "fade_in": 0.5,
+  "fade_out": 0.6,
+  "note": "night"
+ },
+ {
+  "f": 667,
+  "sound": "own/rope",
+  "db": -14,
+  "note": "it swings",
+  "seed": 4,
+  "dur": 0.9
+ },
+ {
+  "f": 679,
+  "sound": "own/gust",
+  "db": -14,
+  "note": "wind",
+  "dur": 1.3,
+  "seed": 1
+ },
+ {
+  "f": 698,
+  "sound": "own/rope",
+  "db": -14,
+  "note": "back",
+  "seed": 5,
+  "dur": 0.9
+ },
+ {
+  "f": 749,
+  "sound": "own/rope",
+  "db": -17,
+  "note": "he leans out",
+  "seed": 6
+ },
+ {
+  "f": 769,
+  "sound": "own/slither",
+  "db": -14,
+  "note": "right under him",
+  "seed": 7
+ },
+ {
+  "f": 781,
+  "sound": "own/deep",
+  "db": -13,
+  "note": "under his feet",
+  "dur": 0.7,
+  "seed": 3
+ },
+ {
+  "f": 828,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he stamps",
+  "seed": 1
+ },
+ {
+  "f": 836,
+  "sound": "own/step",
+  "db": -13,
+  "note": "and again",
+  "seed": 2
+ },
+ {
+  "f": 852,
+  "sound": "own/dig",
+  "db": -9,
+  "note": "the spade bites",
+  "seed": 0
+ },
+ {
+  "f": 860,
+  "sound": "own/fall",
+  "db": -17,
+  "note": "sand flies",
+  "seed": 0,
+  "dur": 0.5
+ },
+ {
+  "f": 890,
+  "sound": "own/pour",
+  "db": -9,
+  "note": "the last water",
+  "dur": 1.1333333333333333
+ },
+ {
+  "f": 894,
+  "sound": "own/brook",
+  "db": -17,
+  "note": "it runs round",
+  "dur": 1.6
+ },
+ {
+  "f": 934,
+  "sound": "night/crickets",
+  "dur": 12,
+  "loop": 1.7333333333333334,
+  "db": -23,
+  "fade_in": 0.4,
+  "fade_out": 0.3,
+  "note": "nothing happens"
+ },
+ {
+  "f": 960,
+  "sound": "own/rope",
+  "db": -19,
+  "note": "only the ropes",
+  "seed": 7,
+  "dur": 0.9
+ },
+ {
+  "f": 989,
+  "sound": "own/step",
+  "db": -14,
+  "note": "he hops down",
+  "seed": 0,
+  "pan": -0.1
+ },
+ {
+  "f": 997,
+  "sound": "own/step",
+  "db": -14,
+  "note": "he hops down",
+  "seed": 1,
+  "pan": 0.1
+ },
+ {
+  "f": 1024,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "down to it",
+  "dur": 0.6,
+  "seed": 5
+ },
+ {
+  "f": 1034,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "the tiny one",
+  "seed": 8,
+  "dur": 0.6
+ },
+ {
+  "f": 1056,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "the tiny one",
+  "seed": 9,
+  "dur": 0.6
+ },
+ {
+  "f": 1078,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "the tiny one",
+  "seed": 10,
+  "dur": 0.6
+ },
+ {
+  "f": 1083,
+  "sound": "own/brook",
+  "db": -17,
+  "note": "stopped by the water",
+  "dur": 0.8,
+  "seed": 1
+ },
+ {
+  "f": 1116,
+  "sound": "own/swell",
+  "db": -14,
+  "note": "wait",
+  "dur": 0.6
+ },
+ {
+  "f": 1134,
+  "sound": "own/deep",
+  "db": -9,
+  "note": "your side",
+  "dur": 1.1,
+  "seed": 4
+ },
+ {
+  "f": 1174,
+  "sound": "own/cloth",
+  "db": -16,
+  "note": "he shrugs",
+  "seed": 7
+ },
+ {
+  "f": 1221,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "close to the sand",
+  "dur": 0.7,
+  "seed": 6
+ },
+ {
+  "f": 1232,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "mark after mark",
+  "seed": 11,
+  "dur": 0.4
+ },
+ {
+  "f": 1244,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "mark after mark",
+  "seed": 12,
+  "dur": 0.4
+ },
+ {
+  "f": 1256,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "mark after mark",
+  "seed": 13,
+  "dur": 0.4
+ },
+ {
+  "f": 1268,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "mark after mark",
+  "seed": 14,
+  "dur": 0.4
+ },
+ {
+  "f": 1283,
+  "sound": "own/clink",
+  "db": -20,
+  "note": "the hook",
+  "rate": 0.8
+ },
+ {
+  "f": 1306,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "that way",
+  "seed": 4,
+  "dur": 0.6
+ },
+ {
+  "f": 1324,
+  "sound": "own/step",
+  "db": -15,
+  "note": "he looks round",
+  "seed": 3
+ },
+ {
+  "f": 1336,
+  "sound": "own/step",
+  "db": -15,
+  "note": "and round",
+  "seed": 4
+ },
+ {
+  "f": 1347,
+  "sound": "own/whoosh",
+  "db": -16,
+  "note": "up over the camp",
+  "dur": 0.9,
+  "seed": 7
+ },
+ {
+  "f": 1372,
+  "sound": "own/deep",
+  "db": -11,
+  "note": "away from the tent",
+  "dur": 1,
+  "seed": 5
+ },
+ {
+  "f": 1433,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "down to the wall",
+  "dur": 0.8,
+  "seed": 8
+ },
+ {
+  "f": 1443,
+  "sound": "own/slither",
+  "db": -12,
+  "note": "a baby comes out",
+  "seed": 15,
+  "dur": 0.6
+ },
+ {
+  "f": 1479,
+  "sound": "own/swell",
+  "db": -16,
+  "note": "closer",
+  "dur": 0.6,
+  "seed": 1
+ },
+ {
+  "f": 1499,
+  "sound": "own/step",
+  "db": -17,
+  "note": "it drops on the sand",
+  "seed": 0,
+  "max": 0.2
+ },
+ {
+  "f": 1510,
+  "sound": "own/slither",
+  "db": -12,
+  "note": "a baby comes out",
+  "seed": 16,
+  "dur": 0.6
+ },
+ {
+  "f": 1550,
+  "sound": "own/slither",
+  "db": -12,
+  "note": "a baby comes out",
+  "seed": 17,
+  "dur": 0.6
+ },
+ {
+  "f": 1595,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "into the dark",
+  "dur": 0.8,
+  "seed": 9
+ },
+ {
+  "f": 1620,
+  "sound": "own/slither",
+  "db": -12,
+  "note": "babies",
+  "seed": 20
+ },
+ {
+  "f": 1648,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "all of them",
+  "seed": 21,
+  "dur": 1.2
+ },
+ {
+  "f": 1679,
+  "sound": "own/rattle",
+  "db": -18,
+  "note": "the mother",
+  "dur": 0.6,
+  "seed": 1
+ },
+ {
+  "f": 1726,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "back to the camp",
+  "dur": 0.7,
+  "seed": 10
+ },
+ {
+  "f": 1793,
+  "sound": "own/cloth",
+  "db": -13,
+  "note": "the bag breathes",
+  "seed": 8
+ },
+ {
+  "f": 1804,
+  "sound": "own/deep",
+  "db": -10,
+  "note": "your sleeping bag",
+  "dur": 1.1,
+  "seed": 6
+ },
+ {
+  "f": 1816,
+  "sound": "own/cloth",
+  "db": -13,
+  "note": "something moves in it",
+  "seed": 9
+ },
+ {
+  "f": 1856,
+  "sound": "own/cloth",
+  "db": -13,
+  "note": "it shakes",
+  "seed": 10
+ },
+ {
+  "f": 1863,
+  "sound": "own/cloth",
+  "db": -12,
+  "note": "it shakes",
+  "seed": 11
+ },
+ {
+  "f": 1870,
+  "sound": "own/cloth",
+  "db": -11,
+  "note": "it shakes",
+  "seed": 12
+ },
+ {
+  "f": 1872,
+  "sound": "own/rattle",
+  "db": -6,
+  "note": "the mother rattles",
+  "dur": 1.5,
+  "seed": 2
+ },
+ {
+  "f": 1877,
+  "sound": "own/cloth",
+  "db": -10,
+  "note": "it shakes",
+  "seed": 13
+ },
+ {
+  "f": 1900,
+  "sound": "own/step",
+  "db": -13,
+  "note": "he backs off",
+  "seed": 5
+ },
+ {
+  "f": 1908,
+  "sound": "own/rattle",
+  "db": -11,
+  "note": "her tent now",
+  "dur": 0.8,
+  "seed": 3
+ },
+ {
+  "f": 1927,
+  "sound": "own/whoosh",
+  "db": -14,
+  "note": "off",
+  "dur": 0.6,
+  "seed": 11
+ },
+ {
+  "f": 1928,
+  "sound": "own/step",
+  "db": -10,
+  "note": "he runs",
+  "seed": 0,
+  "pan": -0.1
+ },
+ {
+  "f": 1934,
+  "sound": "own/step",
+  "db": -10,
+  "note": "he runs",
+  "seed": 1,
+  "pan": 0.1
+ },
+ {
+  "f": 1940,
+  "sound": "own/step",
+  "db": -10,
+  "note": "he runs",
+  "seed": 2,
+  "pan": -0.1
+ },
+ {
+  "f": 1942,
+  "sound": "own/brook",
+  "db": -12,
+  "note": "through the ditch",
+  "dur": 0.5,
+  "seed": 2
+ },
+ {
+  "f": 1946,
+  "sound": "own/step",
+  "db": -10,
+  "note": "he runs",
+  "seed": 3,
+  "pan": 0.1
+ },
+ {
+  "f": 1952,
+  "sound": "own/step",
+  "db": -10,
+  "note": "he runs",
+  "seed": 4,
+  "pan": -0.1
+ },
+ {
+  "f": 1958,
+  "sound": "own/step",
+  "db": -10,
+  "note": "he runs",
+  "seed": 5,
+  "pan": 0.1
+ },
+ {
+  "f": 1972,
+  "sound": "own/fall",
+  "db": -14,
+  "note": "he slides to a stop",
+  "dur": 0.6,
+  "seed": 3
+ },
+ {
+  "f": 2019,
+  "sound": "own/rope",
+  "db": -17,
+  "note": "his circle of rope",
+  "seed": 8,
+  "dur": 0.6
+ },
+ {
+  "f": 2059,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "another one goes to his boots",
+  "seed": 24,
+  "dur": 0.5
+ },
+ {
+  "f": 2071,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "another one goes to his boots",
+  "seed": 25,
+  "dur": 0.5
+ },
+ {
+  "f": 2080,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "another one goes to his boots",
+  "seed": 26,
+  "dur": 0.5
+ },
+ {
+  "f": 2096,
+  "sound": "own/rattle",
+  "db": -12,
+  "note": "at his boots",
+  "dur": 0.5,
+  "seed": 4
+ }
+]

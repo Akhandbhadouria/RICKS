@@ -1,0 +1,41 @@
+[
+ {
+  "id": "landlord",
+  "role": "parent",
+  "gender": "boy",
+  "age": "old",
+  "from": "landlord",
+  "note": "the landlord: brown bowler hat with a wine-red band, bottle-green cardigan, brown trousers, grey hair, moustache, round glasses, name badge on a lanyard",
+  "set": {
+   "name": "landlord",
+   "body": "#2f7d5b",
+   "clothes": "#f6ecd6",
+   "hair": "#a7a3a6",
+   "look": {
+    "hair": "balding",
+    "top": "cardigan",
+    "bottom": "trousers",
+    "sleeves": "long",
+    "hat": "bowler",
+    "extras": [
+     "lanyard"
+    ],
+    "glasses": "round",
+    "moustache": true,
+    "beard": false,
+    "tie": false,
+    "print": "none",
+    "nose": "line",
+    "build": 0.47,
+    "accent": "#7a2f3a",
+    "bottomColor": "#5b3a2a",
+    "sleeveColor": "#2f7d5b",
+    "shoes": "#3a2a2c",
+    "metal": "#f2c14e",
+    "band": "#7a2f3a",
+    "frame": "#3a2622"
+   },
+   "hat": "#5b3a2a"
+  }
+ }
+]

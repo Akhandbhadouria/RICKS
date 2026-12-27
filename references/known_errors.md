@@ -23,6 +23,7 @@ Purpose: every row came from a real failure; read it when setting up a project a
 |---|---|---|
 | A second-language render crashes on one frame with `createLinearGradient non-finite` | a retimed cut gives fractional frames (`canon(f)`); an array indexed with a decimal gives `undefined` → NaN | `Math.floor` on every index by frame, phase or step |
 | Black squares | NaN in an effect or in the sound | find the division or the index; never a zero-length fade or tail |
+| One frame with a big black square (snow train, f14 and f47) | one NaN pixel of a fabric material, spread by bloom and blur; `blackdetect` misses it because only part of the frame is black | fixed in kit: the guard pass after `RenderPass` in `kit/film/postfx.ts`. Still scan the finished film for solid near-black areas, not only for black frames |
 | Blotches on a varnish or lacquer layer | `polygonOffset` −1/−1 loses the depth test | `polygonOffset` −2/−24 |
 | Ink lines flicker on cars and smooth objects | crease lines on noisy normals | only silhouette and depth-jump lines, smoothed normals, minimum roughness on the specular |
 | "The lamp flickers" | animated intensity by default | fixed lights; only flames flicker ±4 % |
@@ -86,3 +87,16 @@ Purpose: every row came from a real failure; read it when setting up a project a
 | A house or wall swallows the interior set | outer shell boxed at the room's centre | put the outer box behind the room (z − d/2 − 3) and keep the open side toward the camera |
 | Camera inside a character's head on a close-up | close-up key at the subject's own position | key from `shot.*` with an offset, then check the still; `allowEmpty` only for real inserts |
 | Hindi dub far too long on a long-form film (lines run into each other) | calm storyteller --style + literal translation | ~25 % shorter Hindi lines + a "fast, punchy" --style (rickenbacker: 488 s → 286 s take) |
+| Objects vanish / "Unexpected export" / a SyntaxError after a small edit | an inline `// comment` inserted before more code on the same line swallowed it (hit 5 times) | put comments on their own line or use `/* */`; typecheck right after every scripted edit |
+| A mid-flight still shows a wall, a shelf or a hat | the spline passes through a set piece or an actor between two keys | key positions in the open (aisles, between posts); render the in-between frames, not only the keys |
+| Quota error from Gemini TTS ("10 requests per day") | free tier of `gemini-3.8-flash-tts` used up | `--model gemini-3.8-flash-lite-tts` (its own quota) |
+| `CAST CHECKS FAIL` in checks.ts | cast.json was copied from another short, or the narration changed after it was made | `npx tsx scripts/cast_short.ts <name>`; people already there keep their look |
+| `ENVIRONMENT CHECKS FAIL` in checks.ts | env.json was copied, the narration visits a new place, or a planned place is not built | `npx tsx scripts/env_short.ts <name>`, then `plan("<id>")` in sets.ts, or an `"own"` set that uses the kit (`references/environment.md` section 2) |
+| Trees, clouds or ground look like plastic balls and boxes | the agent modelled them itself and labelled the places `"own"` to pass the check | `env.place(plan("<id>"), ...)`; sky, space, sea and launchpad exist since 2026-12-27; the check now refuses a label |
+| `a "sea" place needs the film's water` | the film is inland | `sea: {}` in the FilmSpec (Film.tsx) |
+| One frame flashes slightly at regular distances in a render | the first frame of each render tab was lit before the HDR skies had loaded | fixed for films with `kit/env` (`scene.userData.settle` in `kit/film/Short.tsx`); older films keep their look |
+| Rain falls inside a room, or a floor is wet | one Environment has one weather | `outside: (F) => 0 or 1` in `new Environment`, `outdoors: false` in `surface` |
+| The cast has a person nobody sees, or one is missing | the script reader takes "the manager" as a person and skips "scientists say" | put it right in `cast_add.json`, or delete the entry from cast.json |
+| Bean colours look washed out or too dark | the material was told the wrong tone curve | with a custom post chain pass `aces: true` (ACES afterwards) or `false` to `BeanStage.frame` |
+| The narrator speaks at double speed in the finished film | the recording is 24 kHz and the mixer read it as 48 kHz; the level meters look normal | `ffmpeg -i voice.wav -ar 48000 -ac 1 out.wav` first (`shorts/holey_fence/mix.py` now refuses another rate); always transcribe the finished mp4 and compare the line times with the recording |
+| `No module named earshot` | the venv points to a folder that is no longer on this computer | `shorts/holey_fence/foley.py` makes the effects without it (`"own/..."` ids) and reuses saved takes from other shorts |

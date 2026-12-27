@@ -1,0 +1,75 @@
+[
+ {
+  "id": "brother",
+  "role": "kid",
+  "gender": "boy",
+  "age": "young",
+  "from": "Your little brother",
+  "set": {
+   "name": "little brother",
+   "body": "#17a398",
+   "clothes": "#fff1c4",
+   "hair": "#8a3f1d",
+   "size": 0.7,
+   "look": {
+    "hair": "swept",
+    "top": "stripes",
+    "bottom": "trousers",
+    "sleeves": "long",
+    "hat": "none",
+    "extras": [],
+    "glasses": null,
+    "freckles": true,
+    "print": "none",
+    "build": 0.37,
+    "accent": "#ff8a2b",
+    "bottomColor": "#17a398",
+    "sleeveColor": "#17a398",
+    "shoes": "#ff8a2b",
+    "nose": "line"
+   }
+  }
+ },
+ {
+  "id": "nun",
+  "role": "casual",
+  "gender": "girl",
+  "age": "adult",
+  "from": "The ghost nun under it",
+  "set": {
+   "name": "ghost nun",
+   "face": "scary",
+   "tint": [
+    0.8,
+    0.93,
+    1.17
+   ],
+   "body": "#201d29",
+   "clothes": "#e9e4da",
+   "hair": "#14121a",
+   "hat": "#191721",
+   "size": 1.06,
+   "look": {
+    "hair": "veil",
+    "top": "robe",
+    "bottom": "trousers",
+    "sleeves": "long",
+    "hat": "none",
+    "extras": [],
+    "glasses": null,
+    "lashes": false,
+    "freckles": false,
+    "beard": false,
+    "moustache": false,
+    "print": "none",
+    "build": 0.34,
+    "accent": "#2b2736",
+    "bottomColor": "#17151d",
+    "sleeveColor": "#201d29",
+    "shoes": "#121017",
+    "frame": "#17111a",
+    "nose": "none"
+   }
+  }
+ }
+]

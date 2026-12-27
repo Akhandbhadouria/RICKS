@@ -1,0 +1,4 @@
+// the cast in the desert: node shorts/tent_snake/meet.mjs [scale] [frames...] -> out/tent_snake/meet_<n>.jpg
+import { renderStill, selectComposition } from "@remotion/renderer"; import { serve } from "../../scripts/film_public.mjs";
+const scale = Number(process.argv[2] ?? 1), L = process.argv.length > 3 ? process.argv.slice(3).map(Number) : [0, 1, 2, 3, 4], serveUrl = await serve("tent_snake"), o = { serveUrl, inputProps: {}, chromiumOptions: { gl: "angle" }, timeoutInMilliseconds: 180000, onBrowserLog: (l) => { if (l.type === "error") console.log(l.text.slice(0, 300)); } }, composition = await selectComposition({ ...o, id: "Meet" });
+const work = async () => { while (L.length) { const f = L.shift(); await renderStill({ ...o, composition, frame: f, output: `out/tent_snake/meet_${f}.jpg`, imageFormat: "jpeg", jpegQuality: 92, scale }); } }; await Promise.all([work(), work()]); process.exit(0);

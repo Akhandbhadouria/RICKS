@@ -128,7 +128,7 @@ def one_take(lines, a, cache):
     open(txt, "w", encoding="utf-8").write("\n".join(lines))
     py312 = os.path.join(ROOT, ".venv312", "bin", "python")
     if not os.path.isfile(al):
-        subprocess.run([py312, "-I", os.path.join(ROOT, "audio", "align_lines.py"), take, txt, al, "--lang", a.lang],
+        subprocess.run([py312, "-I", os.path.join(ROOT, "audio", "align_lines.py"), take, txt, al, "--lang", {"eng": "en", "hin": "hi", "hx": "hi", "hd": "hi"}.get(a.lang, a.lang)],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if os.path.isfile(al):
         spans = json.load(open(al))

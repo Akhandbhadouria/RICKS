@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023", "DOM", "DOM.Iterable"] },
+  "include": ["kit", "examples", "checkers", "shorts/_template"],
+  "exclude": ["kit/character/toon/ric/v2", "kit/character/toon/test", "node_modules"]
+}

@@ -1,0 +1,100 @@
+{
+ "short": "tent_snake",
+ "scene": "city",
+ "members": [
+  {
+   "id": "hero",
+   "role": "casual",
+   "gender": "boy",
+   "age": "young",
+   "from": "you",
+   "note": "main character: 90s red check shirt, white PLOT TWIST 2407 tee, blue jeans",
+   "bean": {
+    "name": "hero",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#dc2430",
+    "clothes": "#faf8f3",
+    "hair": "#070608",
+    "hat": "#c81f2b",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.05,
+    "main": "nineties",
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "sidepart",
+     "top": "flannel",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [],
+     "nose": "none",
+     "print": "none",
+     "build": 0.36,
+     "accent": "#d8202e",
+     "bottomColor": "#3f73b8",
+     "shoes": "#f6f3ee",
+     "metal": "#f3cf5a",
+     "sleeveColor": "#dc2430",
+     "band": "#a81822",
+     "bag": "#15151a",
+     "frame": "#3a1620"
+    }
+   }
+  },
+  {
+   "id": "cowboy",
+   "role": "elder",
+   "gender": "boy",
+   "age": "old",
+   "from": "The old cowboy next door",
+   "note": "tan duster over a turquoise shirt, wide felt hat; bald on top, moustache",
+   "bean": {
+    "name": "old cowboy",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#a86a30",
+    "clothes": "#35b9ae",
+    "hair": "#85807c",
+    "hat": "#f0dca6",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.06,
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "balding",
+     "top": "duster",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "cowboy",
+     "extras": [],
+     "nose": "line",
+     "build": 0.4,
+     "accent": "#d8342c",
+     "bottomColor": "#3a2723",
+     "shoes": "#6b3a1e",
+     "metal": "#f4c93c",
+     "sleeveColor": "#a86a30",
+     "band": "#8a5220",
+     "bag": "#4a3230",
+     "frame": "#efe8da",
+     "moustache": true,
+     "beard": false,
+     "glasses": null,
+     "print": "none",
+     "tie": false
+    }
+   }
+  }
+ ],
+ "notPeople": [
+  "farmer",
+  "kid",
+  "parent"
+ ]
+}

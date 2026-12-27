@@ -1,0 +1,93 @@
+{
+ "short": "_template",
+ "scene": "city",
+ "members": [
+  {
+   "id": "hero",
+   "role": "casual",
+   "gender": "boy",
+   "age": "young",
+   "from": "you",
+   "note": "main character: 90s red check shirt, white PLOT TWIST 2407 tee, blue jeans",
+   "bean": {
+    "name": "hero",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#dc2430",
+    "clothes": "#faf8f3",
+    "hair": "#070608",
+    "hat": "#c81f2b",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.05,
+    "main": "nineties",
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "sidepart",
+     "top": "flannel",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [],
+     "nose": "none",
+     "print": "none",
+     "build": 0.36,
+     "accent": "#d8202e",
+     "bottomColor": "#3f73b8",
+     "shoes": "#f6f3ee",
+     "metal": "#f3cf5a",
+     "sleeveColor": "#dc2430",
+     "band": "#a81822",
+     "bag": "#15151a",
+     "frame": "#3a1620"
+    }
+   }
+  },
+  {
+   "id": "parent",
+   "role": "parent",
+   "gender": "girl",
+   "age": "adult",
+   "from": "neighbor",
+   "note": "cardigan over a shirt; side braid",
+   "bean": {
+    "name": "parent",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#4f7a5c",
+    "clothes": "#fdf0d5",
+    "hair": "#d9a441",
+    "hat": "#c98a2f",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#6a1f33",
+    "ratio": 1.062,
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "braid",
+     "top": "cardigan",
+     "bottom": "skirt",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [
+      "earrings"
+     ],
+     "lashes": true,
+     "nose": "dot",
+     "build": 0.365,
+     "accent": "#c98a2f",
+     "bottomColor": "#4a4440",
+     "shoes": "#3a2a2c",
+     "metal": "#f2c14e",
+     "sleeveColor": "#4f7a5c",
+     "band": "#fdf0d5",
+     "bag": "#c98a2f",
+     "frame": "#2f3f5c"
+    }
+   }
+  }
+ ]
+}

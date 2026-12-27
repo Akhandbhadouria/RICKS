@@ -1,5 +1,15 @@
 {
   "title": "The X That Y (25-45 chars, states the paradox, never the answer)",
+  "idea": {
+    "personal": "TODO the fear from the viewer's own life (bed, tent, home, family)",
+    "specific": "TODO the exact threat: size, number, place (7-meter crocodile, not crocodile)"
+  },
+  "first_second": "TODO what the viewer sees of the danger before 1 s",
+  "first_trouble": {
+    "line": 2,
+    "word": "TODO the spoken word where it first goes wrong",
+    "what": "TODO what goes wrong"
+  },
   "premise": "one sentence: the real mechanism and the paradox",
   "stakes": {
     "line": 2,

@@ -1,0 +1,362 @@
+[
+ {
+  "n": 1,
+  "f": 0,
+  "s": 0,
+  "t": "What if you could celebrate New Year 24 times in a single day?"
+ },
+ {
+  "n": 2,
+  "f": 25,
+  "s": 0,
+  "t": "What if you could celebrate New Year 24 times in a single day?"
+ },
+ {
+  "n": 3,
+  "f": 46,
+  "s": 0,
+  "t": "What if you could celebrate New Year 24 times in a single day?"
+ },
+ {
+  "n": 4,
+  "f": 92,
+  "s": 0,
+  "t": "What if you could celebrate New Year 24 times in a single day?"
+ },
+ {
+  "n": 5,
+  "f": 127,
+  "s": 1,
+  "t": "If you celebrate midnight and immediately travel west, you could reach another city where it's still December 31st!"
+ },
+ {
+  "n": 6,
+  "f": 151,
+  "s": 1,
+  "t": "If you celebrate midnight and immediately travel west, you could reach another city where it's still December 31st!"
+ },
+ {
+  "n": 7,
+  "f": 196,
+  "s": 1,
+  "t": "If you celebrate midnight and immediately travel west, you could reach another city where it's still December 31st!"
+ },
+ {
+  "n": 8,
+  "f": 239,
+  "s": 1,
+  "t": "If you celebrate midnight and immediately travel west, you could reach another city where it's still December 31st!"
+ },
+ {
+  "n": 9,
+  "f": 280,
+  "s": 1,
+  "t": "If you celebrate midnight and immediately travel west, you could reach another city where it's still December 31st!"
+ },
+ {
+  "n": 10,
+  "f": 313,
+  "s": 2,
+  "t": "So you jump into your car."
+ },
+ {
+  "n": 11,
+  "f": 328,
+  "s": 2,
+  "t": "So you jump into your car."
+ },
+ {
+  "n": 12,
+  "f": 343,
+  "s": 2,
+  "t": "So you jump into your car."
+ },
+ {
+  "n": 13,
+  "f": 383,
+  "s": 3,
+  "t": "But you get stuck in traffic, and everyone celebrates New Year while you're still honking!"
+ },
+ {
+  "n": 14,
+  "f": 395,
+  "s": 3,
+  "t": "But you get stuck in traffic, and everyone celebrates New Year while you're still honking!"
+ },
+ {
+  "n": 15,
+  "f": 418,
+  "s": 3,
+  "t": "But you get stuck in traffic, and everyone celebrates New Year while you're still honking!"
+ },
+ {
+  "n": 16,
+  "f": 432,
+  "s": 3,
+  "t": "But you get stuck in traffic, and everyone celebrates New Year while you're still honking!"
+ },
+ {
+  "n": 17,
+  "f": 479,
+  "s": 3,
+  "t": "But you get stuck in traffic, and everyone celebrates New Year while you're still honking!"
+ },
+ {
+  "n": 18,
+  "f": 505,
+  "s": 4,
+  "t": "So you get an airplane and fly toward the next time zone."
+ },
+ {
+  "n": 19,
+  "f": 532,
+  "s": 4,
+  "t": "So you get an airplane and fly toward the next time zone."
+ },
+ {
+  "n": 20,
+  "f": 551,
+  "s": 4,
+  "t": "So you get an airplane and fly toward the next time zone."
+ },
+ {
+  "n": 21,
+  "f": 580,
+  "s": 4,
+  "t": "So you get an airplane and fly toward the next time zone."
+ },
+ {
+  "n": 22,
+  "f": 643,
+  "s": 5,
+  "t": "But the airplane isn't fast enough to keep up with every midnight!"
+ },
+ {
+  "n": 23,
+  "f": 665,
+  "s": 5,
+  "t": "But the airplane isn't fast enough to keep up with every midnight!"
+ },
+ {
+  "n": 24,
+  "f": 689,
+  "s": 5,
+  "t": "But the airplane isn't fast enough to keep up with every midnight!"
+ },
+ {
+  "n": 25,
+  "f": 743,
+  "s": 6,
+  "t": "So you switch to a supersonic jet and start racing against the Earth's rotation."
+ },
+ {
+  "n": 26,
+  "f": 761,
+  "s": 6,
+  "t": "So you switch to a supersonic jet and start racing against the Earth's rotation."
+ },
+ {
+  "n": 27,
+  "f": 784,
+  "s": 6,
+  "t": "So you switch to a supersonic jet and start racing against the Earth's rotation."
+ },
+ {
+  "n": 28,
+  "f": 813,
+  "s": 6,
+  "t": "So you switch to a supersonic jet and start racing against the Earth's rotation."
+ },
+ {
+  "n": 29,
+  "f": 883,
+  "s": 7,
+  "t": "But you keep running out of fuel, and landing wastes precious time!"
+ },
+ {
+  "n": 30,
+  "f": 939,
+  "s": 7,
+  "t": "But you keep running out of fuel, and landing wastes precious time!"
+ },
+ {
+  "n": 31,
+  "f": 989,
+  "s": 8,
+  "t": "So you arrange for another airplane to refuel you in midair!"
+ },
+ {
+  "n": 32,
+  "f": 1001,
+  "s": 8,
+  "t": "So you arrange for another airplane to refuel you in midair!"
+ },
+ {
+  "n": 33,
+  "f": 1019,
+  "s": 8,
+  "t": "So you arrange for another airplane to refuel you in midair!"
+ },
+ {
+  "n": 34,
+  "f": 1049,
+  "s": 8,
+  "t": "So you arrange for another airplane to refuel you in midair!"
+ },
+ {
+  "n": 35,
+  "f": 1067,
+  "s": 8,
+  "t": "So you arrange for another airplane to refuel you in midair!"
+ },
+ {
+  "n": 36,
+  "f": 1115,
+  "s": 9,
+  "t": "But landing at every party is impossible."
+ },
+ {
+  "n": 37,
+  "f": 1157,
+  "s": 10,
+  "t": "So you turn your airplane into a flying nightclub!"
+ },
+ {
+  "n": 38,
+  "f": 1195,
+  "s": 10,
+  "t": "So you turn your airplane into a flying nightclub!"
+ },
+ {
+  "n": 39,
+  "f": 1208,
+  "s": 10,
+  "t": "So you turn your airplane into a flying nightclub!"
+ },
+ {
+  "n": 40,
+  "f": 1226,
+  "s": 10,
+  "t": "So you turn your airplane into a flying nightclub!"
+ },
+ {
+  "n": 41,
+  "f": 1248,
+  "s": 10,
+  "t": "So you turn your airplane into a flying nightclub!"
+ },
+ {
+  "n": 42,
+  "f": 1260,
+  "s": 10,
+  "t": "So you turn your airplane into a flying nightclub!"
+ },
+ {
+  "n": 43,
+  "f": 1303,
+  "s": 11,
+  "t": "Now, every time you catch another midnight, the countdown begins, the music drops, and the party starts all over again!"
+ },
+ {
+  "n": 44,
+  "f": 1337,
+  "s": 11,
+  "t": "Now, every time you catch another midnight, the countdown begins, the music drops, and the party starts all over again!"
+ },
+ {
+  "n": 45,
+  "f": 1360,
+  "s": 11,
+  "t": "Now, every time you catch another midnight, the countdown begins, the music drops, and the party starts all over again!"
+ },
+ {
+  "n": 46,
+  "f": 1372,
+  "s": 11,
+  "t": "Now, every time you catch another midnight, the countdown begins, the music drops, and the party starts all over again!"
+ },
+ {
+  "n": 47,
+  "f": 1381,
+  "s": 11,
+  "t": "Now, every time you catch another midnight, the countdown begins, the music drops, and the party starts all over again!"
+ },
+ {
+  "n": 48,
+  "f": 1405,
+  "s": 11,
+  "t": "Now, every time you catch another midnight, the countdown begins, the music drops, and the party starts all over again!"
+ },
+ {
+  "n": 49,
+  "f": 1445,
+  "s": 11,
+  "t": "Now, every time you catch another midnight, the countdown begins, the music drops, and the party starts all over again!"
+ },
+ {
+  "n": 50,
+  "f": 1474,
+  "s": 12,
+  "t": "And if you catch all 24 midnights, congratulations!"
+ },
+ {
+  "n": 51,
+  "f": 1503,
+  "s": 12,
+  "t": "And if you catch all 24 midnights, congratulations!"
+ },
+ {
+  "n": 52,
+  "f": 1543,
+  "s": 12,
+  "t": "And if you catch all 24 midnights, congratulations!"
+ },
+ {
+  "n": 53,
+  "f": 1615,
+  "s": 13,
+  "t": "You've celebrated an entire year's worth of New Year parties in just one day!"
+ },
+ {
+  "n": 54,
+  "f": 1652,
+  "s": 13,
+  "t": "You've celebrated an entire year's worth of New Year parties in just one day!"
+ },
+ {
+  "n": 55,
+  "f": 1686,
+  "s": 13,
+  "t": "You've celebrated an entire year's worth of New Year parties in just one day!"
+ },
+ {
+  "n": 56,
+  "f": 1711,
+  "s": 14,
+  "t": "Good luck explaining that fuel bill!"
+ },
+ {
+  "n": 57,
+  "f": 1746,
+  "s": 14,
+  "t": "Good luck explaining that fuel bill!"
+ },
+ {
+  "n": 58,
+  "f": 1762,
+  "s": 14,
+  "t": "Good luck explaining that fuel bill!"
+ },
+ {
+  "n": 59,
+  "f": 1782,
+  "s": 14,
+  "t": "Good luck explaining that fuel bill!"
+ },
+ {
+  "n": 60,
+  "f": 1805,
+  "s": 14,
+  "t": "Good luck explaining that fuel bill!"
+ }
+]

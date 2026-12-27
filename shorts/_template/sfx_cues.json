@@ -8,7 +8,7 @@
  {
   "f": 0,
   "sound": "wind/trees",
-  "dur": 32.766666666666666,
+  "dur": 32.266666666666666,
   "db": -28,
   "fade_in": 0.3,
   "fade_out": 2,
@@ -21,145 +21,124 @@
   "pan": -0.4
  },
  {
-  "f": 140,
+  "f": 106,
   "sound": "impact/swell",
   "db": -13,
   "note": "the shock"
  },
  {
-  "f": 224,
+  "f": 189,
   "sound": "whoosh/soft",
   "dur": 2.5,
   "db": -20,
   "note": "camera move"
  },
  {
-  "f": 342,
+  "f": 385,
   "sound": "step/grass",
   "seed": 0,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 353,
+  "f": 396,
   "sound": "step/grass",
   "seed": 1,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 364,
+  "f": 407,
   "sound": "step/grass",
   "seed": 2,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 374,
+  "f": 417,
   "sound": "step/grass",
   "seed": 3,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 385,
+  "f": 428,
   "sound": "step/grass",
   "seed": 4,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 395,
+  "f": 438,
   "sound": "step/grass",
   "seed": 5,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 406,
+  "f": 449,
   "sound": "step/grass",
   "seed": 6,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 417,
+  "f": 460,
   "sound": "step/grass",
   "seed": 7,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 427,
+  "f": 462,
+  "sound": "whoosh/soft",
+  "dur": 1.1700000000000002,
+  "db": -19,
+  "note": "camera move"
+ },
+ {
+  "f": 470,
   "sound": "step/grass",
   "seed": 8,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 438,
+  "f": 481,
   "sound": "step/grass",
   "seed": 9,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 448,
+  "f": 491,
   "sound": "step/grass",
   "seed": 10,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 456,
-  "sound": "whoosh/soft",
-  "dur": 2.28,
-  "db": -19,
-  "note": "camera move"
- },
- {
-  "f": 459,
+  "f": 502,
   "sound": "step/grass",
   "seed": 11,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 470,
+  "f": 513,
   "sound": "step/grass",
   "seed": 12,
   "db": -19,
   "note": "his steps (the walker plants a foot every STEP_F frames)"
  },
  {
-  "f": 480,
-  "sound": "step/grass",
-  "seed": 13,
-  "db": -19,
-  "note": "his steps (the walker plants a foot every STEP_F frames)"
- },
- {
-  "f": 491,
-  "sound": "step/grass",
-  "seed": 14,
-  "db": -19,
-  "note": "his steps (the walker plants a foot every STEP_F frames)"
- },
- {
-  "f": 501,
-  "sound": "step/grass",
-  "seed": 15,
-  "db": -19,
-  "note": "his steps (the walker plants a foot every STEP_F frames)"
- },
- {
-  "f": 571,
+  "f": 575,
   "sound": "sting/reveal",
   "db": -14,
   "note": "the reveal"
  },
  {
-  "f": 675,
+  "f": 652,
   "sound": "wind/gale",
   "dur": 3.5,
   "db": -20,
@@ -167,12 +146,12 @@
   "fade_out": 1
  },
  {
-  "f": 890,
+  "f": 877,
   "sound": "door/creak",
   "db": -14
  },
  {
-  "f": 908,
+  "f": 893,
   "sound": "whoosh/soft",
   "dur": 0.87,
   "db": -21,

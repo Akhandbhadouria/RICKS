@@ -1,0 +1,290 @@
+[
+ {
+  "f": 0,
+  "line": 1,
+  "action": "Balloon neck above the racer",
+  "word": "if"
+ },
+ {
+  "f": 55,
+  "line": 1,
+  "action": "Hero checks the strap",
+  "word": "car"
+ },
+ {
+  "f": 134,
+  "line": 2,
+  "action": "Air streams left",
+  "word": "backward"
+ },
+ {
+  "f": 190,
+  "line": 2,
+  "action": "Track the wheels",
+  "word": "floor"
+ },
+ {
+  "f": 253,
+  "line": 3,
+  "action": "Outlet rotates down",
+  "word": "down"
+ },
+ {
+  "f": 313,
+  "line": 3,
+  "action": "Wheels stay planted",
+  "word": "heavy"
+ },
+ {
+  "f": 347,
+  "line": 4,
+  "action": "Neighbor leans out",
+  "word": "neighbor"
+ },
+ {
+  "f": 392,
+  "line": 4,
+  "action": "She laughs and points",
+  "word": "wheels"
+ },
+ {
+  "f": 455,
+  "line": 5,
+  "action": "Swap in a paper tube",
+  "word": "lightweight"
+ },
+ {
+  "f": 506,
+  "line": 6,
+  "action": "Tube rises",
+  "word": "up"
+ },
+ {
+  "f": 523,
+  "line": 6,
+  "action": "Balloon veers toward glass",
+  "word": "sideways"
+ },
+ {
+  "f": 543,
+  "line": 6,
+  "action": "Impact at the pane",
+  "word": "smacks"
+ },
+ {
+  "f": 589,
+  "line": 6,
+  "action": "Neighbor recoils",
+  "word": "window"
+ },
+ {
+  "f": 650,
+  "line": 7,
+  "action": "Engine bell replaces balloon",
+  "word": "powerful"
+ },
+ {
+  "f": 672,
+  "line": 7,
+  "action": "Ignition",
+  "word": "engine"
+ },
+ {
+  "f": 713,
+  "line": 8,
+  "action": "Tube tumbles",
+  "word": "tumbles"
+ },
+ {
+  "f": 724,
+  "line": 8,
+  "action": "Engine swings overhead",
+  "word": "end"
+ },
+ {
+  "f": 757,
+  "line": 9,
+  "action": "Three fins extend",
+  "word": "fins"
+ },
+ {
+  "f": 807,
+  "line": 9,
+  "action": "Straight climb",
+  "word": "straight"
+ },
+ {
+  "f": 847,
+  "line": 10,
+  "action": "Plume sputters",
+  "word": "sputters"
+ },
+ {
+  "f": 894,
+  "line": 10,
+  "action": "Coasting without power",
+  "word": "clouds"
+ },
+ {
+  "f": 918,
+  "line": 11,
+  "action": "Wider tanks expand",
+  "word": "tanks"
+ },
+ {
+  "f": 968,
+  "line": 11,
+  "action": "Thrust resumes",
+  "word": "again"
+ },
+ {
+  "f": 1013,
+  "line": 12,
+  "action": "Fuel level falls",
+  "word": "empty"
+ },
+ {
+  "f": 1075,
+  "line": 12,
+  "action": "Hauling empty shells",
+  "word": "upward"
+ },
+ {
+  "f": 1119,
+  "line": 13,
+  "action": "Pause over the joint",
+  "word": "you"
+ },
+ {
+  "f": 1177,
+  "line": 14,
+  "action": "Stage collar locks in",
+  "word": "stages"
+ },
+ {
+  "f": 1216,
+  "line": 14,
+  "action": "Inside the upper stage",
+  "word": "engine"
+ },
+ {
+  "f": 1295,
+  "line": 15,
+  "action": "Lower engine cuts off",
+  "word": "fuel"
+ },
+ {
+  "f": 1327,
+  "line": 15,
+  "action": "Booster falls away",
+  "word": "drops"
+ },
+ {
+  "f": 1360,
+  "line": 15,
+  "action": "Gap opens between stages",
+  "word": "all"
+ },
+ {
+  "f": 1385,
+  "line": 16,
+  "action": "Upper engine fires",
+  "word": "engine"
+ },
+ {
+  "f": 1452,
+  "line": 16,
+  "action": "Blue horizon and stars",
+  "word": "space"
+ },
+ {
+  "f": 1493,
+  "line": 17,
+  "action": "No room in the nose",
+  "word": "sit"
+ },
+ {
+  "f": 1536,
+  "line": 18,
+  "action": "Crew capsule docks",
+  "word": "capsule"
+ },
+ {
+  "f": 1558,
+  "line": 18,
+  "action": "Seated pilot",
+  "word": "seat"
+ },
+ {
+  "f": 1572,
+  "line": 18,
+  "action": "Breathing supply beside seat",
+  "word": "oxygen"
+ },
+ {
+  "f": 1613,
+  "line": 19,
+  "action": "Cabin separates",
+  "word": "home"
+ },
+ {
+  "f": 1660,
+  "line": 19,
+  "action": "Reentry glow",
+  "word": "hot"
+ },
+ {
+  "f": 1691,
+  "line": 19,
+  "action": "Pilot sees sparks",
+  "word": "atmosphere"
+ },
+ {
+  "f": 1721,
+  "line": 20,
+  "action": "Shield faces the heat",
+  "word": "shield"
+ },
+ {
+  "f": 1761,
+  "line": 20,
+  "action": "Canopy opens",
+  "word": "parachute"
+ },
+ {
+  "f": 1774,
+  "line": 20,
+  "action": "Lines pull taut",
+  "word": "slows"
+ },
+ {
+  "f": 1807,
+  "line": 20,
+  "action": "Water approaches",
+  "word": "gentle"
+ },
+ {
+  "f": 1816,
+  "line": 20,
+  "action": "Spray around capsule",
+  "word": "splashdown"
+ },
+ {
+  "f": 1876,
+  "line": 21,
+  "action": "Relieved pilot",
+  "word": "rocket"
+ },
+ {
+  "f": 1909,
+  "line": 21,
+  "action": "Reveal floating toy",
+  "word": "toy"
+ },
+ {
+  "f": 1915,
+  "line": 21,
+  "action": "Match the opening",
+  "word": "car"
+ }
+]

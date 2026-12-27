@@ -1,9 +1,10 @@
 {
   "channel": "@plottwist2407",
-  "file": "out/_template/_template_en.mp4",
-  "title": "TODO: 25-45 chars, Title Case: \"Why X Y\" / \"How X Y\" / \"The X That Y\" / \"This X Y\"",
-  "description": "TODO: the title again, nothing else (channel style)",
+  "file": "out/_template/final/final_english_video.mp4",
+  "title": "TODO short accurate curiosity title",
+  "description": "TODO two search-friendly lines and #Shorts",
   "tags": [],
+  "comment_question": "TODO easy question for the pinned comment, e.g. Would you sleep here?",
   "queries": [
     "TODO query 1",
     "TODO query 2",
@@ -18,5 +19,5 @@
   "containsSyntheticMedia": false,
   "license": "youtube",
   "embeddable": true,
-  "metadata_style": "ricks: title carries everything; description = title; no tags, no hashtags; Entertainment (24)"
+  "metadata_style": "seo: channel title, short keyword description and relevant tags"
 }

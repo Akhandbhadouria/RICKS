@@ -1,0 +1,6 @@
+// The cast sheet pictures of a short from one bundle: node scripts/cast_sheet.mjs <short> [pages...]  -> out/<short>/cast_<page>.jpg   (9 = everybody side by side; 0/1 = people 1-4 turned round / their moods, 2/3 = people 5-8 ...)
+import { renderStill, selectComposition } from "@remotion/renderer"; import fs from "node:fs"; import {bundle} from "@remotion/bundler";
+const short = "midnight_chase", people = JSON.parse(fs.readFileSync(`shorts/${short}/cast.json`, "utf8")).members.length, pages = process.argv.length > 3 ? process.argv.slice(3).map(Number) : [9, 0, 1, ...(people > 4 ? [2, 3] : []), ...(people > 8 ? [4, 5] : [])]; fs.mkdirSync(`out/${short}`, { recursive: true });
+const serveUrl = await bundle({entryPoint:"shorts/midnight_chase/cast_entry.tsx",publicDir:null});
+const one = async (page) => { const o = { serveUrl, inputProps: { page }, chromiumOptions: { gl: "angle" }, timeoutInMilliseconds: 120000 }, composition = await selectComposition({ ...o, id: "CastSheet" }); await renderStill({ ...o, composition, output: `out/${short}/cast_${page}.jpg`, imageFormat: "jpeg", jpegQuality: 92 }); console.log("page", page); };
+for (let i = 0; i < pages.length; i += 2) await Promise.all(pages.slice(i, i + 2).map(one)); process.exit(0);

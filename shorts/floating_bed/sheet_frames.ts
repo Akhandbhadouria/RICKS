@@ -1,0 +1,7 @@
+// The numbered frames of the approval sheets: a line (from 0), the word it lands on and a small offset. npx tsx shorts/floating_bed/sheet_frames.ts -> sheet_frames.json, prints the frame numbers
+import fs from "node:fs"; import { wordOf, FRAMES } from "./layout";
+const P: [number, string, number, number?][] = [[0, "cut", 0], [0, "bed", 4], [0, "floor?", 0], [1, "ghost", 8], [1, "need", 4], [2, "push", 2], [2, "one", 10, 1], [3, "laughs.", 3], [4, "rises", 12], [4, "flips", 5], [4, "slams", 10], [4, "under", 4], [5, "magnet", 0, 0], [5, "ball", 12], [5, "ball.", 4, 1], [6, "corners", 0], [6, "stays.", 8], [7, "roll", 8], [7, "two", 2], [7, "hell.", 0],
+  [8, "sheet", 6], [8, "stick", 4], [8, "currents", 6], [9, "silence.", 10], [10, "arrive.", 2], [10, "pan.", 6], [11, "steel", 10], [11, "pull.", 0], [12, "jumps", 6], [12, "hit", 3], [13, "there", 4], [13, "lever", 0], [13, "sweeping.", 0], [14, "air.", -4], [15, "try?", 2], [15, "legs.", 6], [16, "lever.", 4], [17, "pulling.", -6], [18, "snaps.", 6], [18, "Four.", 2],
+  [19, "filling", 6], [19, "ceiling.", 4], [20, "sets", 3], [20, "bed.", 14], [20, "legs.", 12]];
+const lines = fs.readFileSync("shorts/floating_bed/voice_en.txt", "utf8").split("\n").filter(Boolean), J = P.map(([s, w, o, nth], i) => ({ n: i + 1, f: Math.min(FRAMES - 1, Math.max(0, wordOf(s, w, nth ?? 0) + o)), s, t: lines[s] }));
+fs.writeFileSync("shorts/floating_bed/sheet_frames.json", JSON.stringify(J)); console.log(J.map((q) => q.f).join(" "));

@@ -1,8 +1,12 @@
 # Look and light
 
+> **New shorts (since 2026-12-27) use the real world of `shorts/holey_fence/`: [environment.md](environment.md).** Where this file asks for painted materials, world outlines or "nothing photoreal", it describes the older drawn films. Its measuring method, lens and composition numbers still hold.
+
 Purpose: the measured look of the target style (detailed drawing, not realism) and the light, lens and set-dressing numbers that produce it.
 
 The goal: clean shapes, saturated clean colour, simple readable texture, lots of small things, light that comes from sources you can see. Anything marked **untested** is checked on a 540x960 test frame before it counts.
+
+How a place is built (ground, surfaces, plants, rooms, weather): [environment.md](environment.md).
 
 ## 1. Measure before looking
 Convert the frame to CIELAB (e.g. OpenCV). L50 / L90 = 50th / 90th percentile of L*; chroma C = √(a*² + b*²), C50 / C90 its percentiles. Of the pixels with colour (C > 12), the share in four hue families (hue angle of a*, b*): orange-brown 30-110°, green 110-200°, blue-violet 200-320°, pink-red 320-30°. Measure a crop too (e.g. the face).

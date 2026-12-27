@@ -1,0 +1,29 @@
+// npx tsx kit/character/bean/test/bean_checks.ts : geometry against the reference engine, then a full performance: feet, legs, sitting, faces.
+import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
+import { add3, ap, buildBean, dew, mix3, mul, pip, ren, roll, rot, softKnee, tilt, WHO, type BeanSpec, type M3, type V } from "../mesh";
+import { LIMB, Performer } from "../moves"; import { beanWalk, faceOf, toMove, B_NEUTRAL } from "../style"; import { Bean } from "../actor"; import { EXPRS } from "../../toon/faces"; import { actingKit } from "../../../film/acting";
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "golden"), info = JSON.parse(fs.readFileSync(path.join(dir, "info.json"), "utf8")), { sin, cos, PI, floor } = Math, ease = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let bad = 0; const line = (name: string, ok: boolean, text: string) => { if (!ok) bad++; console.log(`${ok ? "PASS" : "FAIL"} ${name}: ${text}`); };
+const eye: V = [1.5, 2.2, 6.5];
+/** the reference's own pose(), written out with this port's pieces */
+function ref(s: BeanSpec, t: number, o: V, yaw: number, feet: V[] | null, hands: V[] | null, bob = 0, lean = 0, bank = 0) {
+  const ph = Math.min(WHO[s.style], 13), A = rot(yaw), B: M3 = mul(A, roll(bank), tilt(lean)), H = mul(A, roll(bank * 1.1 + 0.043 * sin(t * 4 + ph))), hip = add3(o, ap(A, [0.031 * sin(t * 4 + ph), 1.36 + 0.014 * sin(t * 6 + ph) + bob, 0]));
+  const F = [-1, 1].map((d, i) => { const foot = feet ? feet[i] : add3(o, ap(A, [0.194 * d, 0, 0.056 * d])), ankle = add3(foot, [0, 0.041, 0]), thigh = add3(ap(B, [d * 0.144, 0.06, 0]), hip); return { ankle, toe: add3(add3(foot, ap(A, [0.086 * d, 0, 0.205])), [0, 0.041, 0]), knee: softKnee(thigh, ankle, A, d) }; });
+  return buildBean(s, { hip, B, H, feet: F, hands: hands ?? [-1, 1].map((d) => add3(ap(B, [d * 0.496, 0.036 + 0.05 * sin(5 * t + d), 0.094]), hip)), eye }).mesh;
+}
+for (const s of [dew, pip, ren]) for (const kind of ["stand", "walk"]) {
+  let m; if (kind === "stand") m = ref(s, 0, [0, 0, 0], 0, null, null); else { const t = 1.1, st = 0.81, A = rot(1.1), phase = t * 2.2, or: V = [-1, 0, 0], at = (j: number, d: number) => add3(or, ap(A, [0.17 * d, 0, (j + 0.5) * st])), o = add3(or, ap(A, [0, 0, phase * st])), sw = cos(phase * PI);
+    const feet = [-1, 1].map((d) => { const off = (d + 1) / 2, n = 2 * floor((phase - off) / 2) + off, w = ease(1, 2, phase - n); return add3(mix3(at(n, d), at(n + 2, d), w), [0, 0.28 * sin(w * PI), 0]); }); m = ref(s, t, o, 1.1, feet, [-1, 1].map((d) => add3(o, ap(A, [0.476 * d, 1.52 + 0.13 * sw ** 2, 0.12 + d * sw * 0.48]))), 0.07 * sin(phase * PI) ** 2, 0.043, 0.054 * sw); }
+  const key = `${s.name.toLowerCase()}_${kind}`, b = zlib.gunzipSync(fs.readFileSync(path.join(dir, key + ".bin.gz"))), g = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); let e = 0; for (let i = 0; i < g.length / 4; i++) for (let c = 0; c < 4; c++) e = Math.max(e, Math.abs(g[i * 4 + c] - m.v[i * info.step * 11 + (c === 3 ? 9 : c)]));
+  line("geometry " + key, e < 1e-4 && m.count === info.verts[key], `${m.count} vertices, largest difference ${e.toExponential(1)} D`);
+}
+// one performance with everything in it, then the kit's walker
+const curve = (a: V, j: V, b: V) => { let l = 0, p = a; for (let k = 1; k <= 24; k++) { const t = k / 24, q = a.map((v, i) => v + (b[i] - v) * t + 4 * t * (1 - t) * (j[i] - (v + b[i]) / 2)) as V; l += Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); p = q; } return l; };
+const hero = new Performer([-4, 1], 0.4).go(1, 3.9, [0, 0.5]).turn(3.9, 4.6, 0).sit(4.7, 5.6, { x: 0, z: -0.2, top: 0.77 }).stand(8.3, 9.1).go(9.2, 11.2, [6.2, 0.8], { run: true, face: PI / 2 }).jump(11.2, 12.7, [9.1, 0.8], 0.5).turn(12.8, 13.3, 0).crouch(13.3, 13.9, 0.5).crouch(14, 14.6, 0);
+const K = actingKit({ places: { o: [0, 0, 0] }, dScale: 0.56, camAt: () => ({ pos: [0, 1, 5] }), motion: "bean" });
+const runs: [string, number, (F: number) => ReturnType<typeof toMove>][] = [["performance", 460, (F) => hero.at(F / 30)], ["walker", 200, (F) => toMove(K.walker(F, [0, 0, 0], [9, 0, 3], 20, 9, B_NEUTRAL))], ["run (long steps)", 200, (F) => toMove(beanWalk(F, [0, 0, 0], [20, 0, 0], 20, 10, 10.6, B_NEUTRAL))]];
+for (const [name, n, at] of runs) { const bean = new Bean(ren); let slip = 0, low = 0, l0 = 9, l1 = 0, arm = 0, last: any; for (let F = 0; F < n; F++) { const u = bean.set(at(F), { mood: "neutral" }, eye).userData, S = u.soles; for (const i of [0, 1]) { for (const e of ["heel", "toe"]) { low = Math.min(low, S[i][e].y); if (last && S[i][e].y < 0.005 && last[i][e].y < 0.005) slip = Math.max(slip, Math.hypot(S[i][e].x - last[i][e].x, S[i][e].z - last[i][e].z)); } const l = curve(u.joints.hp[i], u.joints.knee[i], u.joints.ankle[i]); l0 = Math.min(l0, l); l1 = Math.max(l1, l); arm = Math.max(arm, curve(u.joints.sh[i], u.joints.elbow[i], u.joints.hand[i])); } last = S; }
+  bean.dispose(); line("feet, " + name, slip < 0.003 && low > -0.003, `largest slip ${slip.toFixed(4)} D, lowest sole ${low.toFixed(4)} D`); line("limbs, " + name, (l1 - l0) / 1.395 < 0.02 && arm < 1.03, `legs ${l0.toFixed(3)}-${l1.toFixed(3)} D, longest arm ${arm.toFixed(3)} D`); }
+const seat = hero.at(7); line("sitting", Math.abs(seat.hips[1] - 0.77) < 0.04 && seat.feet.every((f) => f.on === "flat"), `hips ${(seat.hips[1] - 0.77).toFixed(3)} D above the seat, feet flat`);
+const moods = Object.entries(EXPRS).map(([k, e]) => `${k}=${faceOf(e.face).mood}`); line("faces", new Set(moods.map((m) => m.split("=")[1])).size >= 6, moods.join(" ")); void LIMB;
+console.log(bad ? `${bad} BEAN CHECKS FAIL` : "ALL BEAN CHECKS PASS"); process.exitCode = bad ? 1 : 0;

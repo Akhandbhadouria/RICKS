@@ -2,7 +2,7 @@
 
 Purpose: the recipe, structure and countable checklist (G list) for a 55-65 s narrated short, measured on the target style (min-max range and median).
 **First read `references/storytelling.md`**: the four retention techniques (Stakes, the Big Question, the Head Fake, the Re-Hook),
-the three story shapes, the visual rules and the checks, measured on six Rick's Clips Shorts. Where the two files disagree,
+the three story shapes, the visual rules and the checks, measured on six Rick's Clips Shorts. Its §0 (the first seven seconds) comes before everything here. Where the two files disagree,
 storytelling.md wins (it is newer and measured on more videos); this file keeps the idea test, the G list and the writing rules.
 
 ## 1. The idea
@@ -27,17 +27,19 @@ storytelling.md wins (it is newer and measured on more videos); this file keeps 
 | I9 | Does the phenomenon have a name you can say? (a plus, not required) |
 | I10 | Does the ending fit in one image or one measurement, with no moral? |
 
+**Before this table, both must be YES** (storytelling.md §0): is it a fear from the viewer's own life, and is the threat specific?
+
 **Avoid:** mystery without a mechanism; pure explainers ("How X works"); loose trivia; two objects or two actions in the hook; a story with no mocker and no danger.
 
-**Title:** 4-8 words, 28-45 characters, "The [object] That…", no number, date or emoji; it does not give away the ending.
+**Title:** 4-8 words, 28-45 characters, "The [object] That…", no date, emoji or hashtag; it does not give away the ending. A true number that makes the threat exact is welcome ("7-Meter Crocodile").
 
 **Pace of work:** idea + script in ≤ 30 min. Present the candidates in a table and let the user choose.
 
 ## 2. The script (English first)
 | Number | Target |
 |---|---|
-| Duration | 55-65 s |
-| Words | 205-235 (median 217; ceiling 245; reference six: 204-245) |
+| Duration | 40-65 s |
+| Words | 150-245 (the channel's best Short: 162; reference six: 204-245) |
 | Words per second | 3.4-4.0 (median 3.65; reference six: 206-239 wpm while talking, no pause over 0.5 s) |
 | Sentences | 14-21; median 10-16 words; longest ≤ 31 |
 | Hook sentence | 14-15 words; ends by ≤ 4.2 s |
@@ -49,7 +51,7 @@ storytelling.md wins (it is newer and measured on more videos); this file keeps 
 
 ### Skeleton (typical order)
 1. **Hook with a paradox** (0-7 %): "He + past-tense verb + object + absurd detail". No date, place, name or "?". Shows the what, hides the why.
-2. **"You see,"** once, in sentence 2-4 (6-15 %): states the strange rule or the bet.
+2. **The first trouble**, in sentence 1 or 2, by about 6 s. Then, if the story needs a rule, **"You see,"** once, from sentence 3 on.
 3. **First turn** before 9.4 s (≈ 35 words): "but", "yet", a laugh, rolled eyes.
 4. **Mockery** by a witness before 40 % (median 13 %).
 5. **The hero insists** (in secret, at night).
@@ -84,12 +86,12 @@ Fails if any required item fails.
 
 | # | Item | Passes if |
 |---|---|---|
-| G1 | Words | 205-235 |
+| G1 | Words | 150-245 |
 | G2 | Sentence 1 "He + past-tense verb + object" (or "If you…") | YES |
 | G3 | Hook words | ≤ 15 |
 | G4 | The hook names an object and an action visible within 1.3 s | YES |
 | G5 | The hook is a paradox or a disproportionate consequence | YES |
-| G6 | "You see," | once, before 15 % |
+| G6 | First trouble | in sentence 1-2, by ~6 s; sentence 2 does not explain |
 | G7 | First turn | before ~35 words |
 | G8 | Mocker before 40 % | ≥ 1 |
 | G9 | False alarm or false ending | ≥ 1 |
@@ -121,4 +123,4 @@ and the four techniques from `story.json` (the beat sheet) before any voice exis
 - `story.json`: the beat sheet (stakes, big question, head fake, re-hooks, mechanism, mocker, facts with 2 sources each, beats with
   show / camera / hide). Template: `shorts/_template/story.json`.
 - A note for the user: record or generate the voices (male narrator, any TTS or a real voice) at speed 1.1-1.2 and drop them in as `voice_<lang>.mp3`.
-- Title per language and a pinned comment with a dividing question ("Who was right…?").
+- Title per language and a pinned comment (`comment_question` in `youtube.json`) that is easier to answer than to scroll past ("Would you sleep here?").

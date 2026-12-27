@@ -1,0 +1,1067 @@
+[
+ {
+  "f": 0,
+  "sound": "hit/wood",
+  "db": -11,
+  "note": "frame 0: the stable door post"
+ },
+ {
+  "f": 0,
+  "sound": "wind/trees",
+  "dur": 68.33333333333333,
+  "db": -28,
+  "fade_in": 0.2,
+  "fade_out": 2,
+  "note": "night wind"
+ },
+ {
+  "f": 8,
+  "sound": "whoosh/fast",
+  "db": -17,
+  "note": "the carrot is snatched"
+ },
+ {
+  "f": 49,
+  "sound": "keys/jingle",
+  "db": -21,
+  "pan": 0.4,
+  "note": "harness bells behind him"
+ },
+ {
+  "f": 71,
+  "sound": "impact/swell",
+  "max": 1.6,
+  "db": -16,
+  "note": "he sees her"
+ },
+ {
+  "f": 96,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 101,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 101,
+  "sound": "horse/trot",
+  "dur": 5.066666666666666,
+  "events": 30,
+  "db": -18,
+  "fade_in": 0.15,
+  "fade_out": 0.25,
+  "rate": 0.85,
+  "note": "the gallop behind him",
+  "pan": -0.4
+ },
+ {
+  "f": 107,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 112,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 117,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 122,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 127,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 133,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 137,
+  "sound": "keys/jingle",
+  "db": -20,
+  "pan": -0.4,
+  "note": "bells at the gallop"
+ },
+ {
+  "f": 138,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 143,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 148,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 153,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 159,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 164,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 169,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 174,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 179,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 185,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 190,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 195,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 200,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 205,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 211,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 216,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 221,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 226,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 231,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 237,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 242,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 247,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 252,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 257,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 263,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -17,
+  "note": "his running steps"
+ },
+ {
+  "f": 268,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -18,
+  "note": "his running steps"
+ },
+ {
+  "f": 279,
+  "sound": "land/soft",
+  "db": -15,
+  "note": "sits against the trunk"
+ },
+ {
+  "f": 293,
+  "sound": "bottle/open",
+  "db": -15,
+  "note": "the flask"
+ },
+ {
+  "f": 297,
+  "sound": "drip/bloop",
+  "seed": 0,
+  "db": -15,
+  "rate": 0.8,
+  "note": "gulps"
+ },
+ {
+  "f": 306,
+  "sound": "drip/bloop",
+  "seed": 1,
+  "db": -15,
+  "rate": 0.8,
+  "note": "gulps"
+ },
+ {
+  "f": 315,
+  "sound": "drip/bloop",
+  "seed": 2,
+  "db": -15,
+  "rate": 0.8,
+  "note": "gulps"
+ },
+ {
+  "f": 360,
+  "sound": "impact/deep",
+  "db": -16,
+  "max": 1.2,
+  "note": "the eyes light up"
+ },
+ {
+  "f": 361,
+  "sound": "shine/glint",
+  "db": -18,
+  "note": "eyeshine"
+ },
+ {
+  "f": 418,
+  "sound": "whoosh/soft",
+  "dur": 0.8,
+  "db": -19,
+  "note": "camera flight"
+ },
+ {
+  "f": 434,
+  "sound": "land/heavy",
+  "db": -12,
+  "note": "into the snow"
+ },
+ {
+  "f": 439,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -15,
+  "note": "snow closes over him"
+ },
+ {
+  "f": 444,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -16,
+  "note": "snow closes over him"
+ },
+ {
+  "f": 479,
+  "sound": "heart/beat",
+  "dur": 3.9,
+  "db": -17,
+  "fade_out": 0.6,
+  "note": "his heart"
+ },
+ {
+  "f": 496,
+  "sound": "knuckles/crack",
+  "seed": 0,
+  "max": 0.16,
+  "db": -11,
+  "note": "the ankle click"
+ },
+ {
+  "f": 496,
+  "sound": "step/snow",
+  "db": -16,
+  "rate": 0.75,
+  "note": "a hoof beside his face"
+ },
+ {
+  "f": 509,
+  "sound": "knuckles/crack",
+  "seed": 1,
+  "max": 0.16,
+  "db": -11,
+  "note": "the ankle click"
+ },
+ {
+  "f": 509,
+  "sound": "step/snow",
+  "db": -16,
+  "rate": 0.75,
+  "note": "a hoof beside his face"
+ },
+ {
+  "f": 526,
+  "sound": "knuckles/crack",
+  "seed": 2,
+  "max": 0.16,
+  "db": -11,
+  "note": "the ankle click"
+ },
+ {
+  "f": 526,
+  "sound": "step/snow",
+  "db": -16,
+  "rate": 0.75,
+  "note": "a hoof beside his face"
+ },
+ {
+  "f": 550,
+  "sound": "shine/glint",
+  "db": -19,
+  "note": "the x-ray"
+ },
+ {
+  "f": 566,
+  "sound": "knuckles/crack",
+  "seed": 5,
+  "max": 0.5,
+  "db": -13,
+  "rate": 0.85,
+  "note": "the tendon snaps over the bone"
+ },
+ {
+  "f": 650,
+  "sound": "blow/puff",
+  "db": -14,
+  "pan": -0.3,
+  "note": "she sniffs"
+ },
+ {
+  "f": 666,
+  "sound": "blow/puff",
+  "seed": 1,
+  "db": -13,
+  "rate": 0.9,
+  "pan": -0.2,
+  "note": "sniffs closer"
+ },
+ {
+  "f": 692,
+  "sound": "whoosh/soft",
+  "dur": 2.1,
+  "db": -19,
+  "note": "camera flight"
+ },
+ {
+  "f": 709,
+  "sound": "whoosh/fast",
+  "db": -14,
+  "note": "bursts out of the snow"
+ },
+ {
+  "f": 716,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -16,
+  "note": "his run"
+ },
+ {
+  "f": 722,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -17,
+  "note": "his run"
+ },
+ {
+  "f": 728,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -16,
+  "note": "his run"
+ },
+ {
+  "f": 733,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -17,
+  "note": "his run"
+ },
+ {
+  "f": 739,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -16,
+  "note": "his run"
+ },
+ {
+  "f": 745,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -17,
+  "note": "his run"
+ },
+ {
+  "f": 750,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -16,
+  "note": "his run"
+ },
+ {
+  "f": 750,
+  "sound": "ice/crack",
+  "db": -12,
+  "note": "the star of cracks"
+ },
+ {
+  "f": 756,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -17,
+  "note": "his run"
+ },
+ {
+  "f": 760,
+  "sound": "break/glass",
+  "db": -15,
+  "rate": 0.7,
+  "note": "the ice shatters"
+ },
+ {
+  "f": 765,
+  "sound": "splash/big",
+  "db": -12,
+  "note": "through the ice"
+ },
+ {
+  "f": 770,
+  "sound": "stream/river",
+  "dur": 3.3666666666666667,
+  "db": -22,
+  "fade_in": 0.4,
+  "fade_out": 0.6,
+  "note": "black water"
+ },
+ {
+  "f": 786,
+  "sound": "whoosh/soft",
+  "dur": 2.2,
+  "db": -19,
+  "note": "camera flight"
+ },
+ {
+  "f": 795,
+  "sound": "splash/big",
+  "seed": 2,
+  "db": -14,
+  "pan": -0.4,
+  "rate": 0.8,
+  "note": "she jumps in and floats"
+ },
+ {
+  "f": 816,
+  "sound": "splash/small",
+  "seed": 0,
+  "db": -18,
+  "note": "swimming strokes"
+ },
+ {
+  "f": 831,
+  "sound": "splash/small",
+  "seed": 1,
+  "db": -19,
+  "note": "swimming strokes"
+ },
+ {
+  "f": 846,
+  "sound": "splash/small",
+  "seed": 2,
+  "db": -18,
+  "note": "swimming strokes"
+ },
+ {
+  "f": 883,
+  "sound": "note/hand_bell",
+  "db": -17,
+  "note": "Santa"
+ },
+ {
+  "f": 926,
+  "sound": "whoosh/soft",
+  "db": -19,
+  "note": "the wave"
+ },
+ {
+  "f": 951,
+  "sound": "note/hand_bell",
+  "seed": 1,
+  "db": -19,
+  "rate": 1.2,
+  "note": "his bell"
+ },
+ {
+  "f": 970,
+  "sound": "braam/hit",
+  "db": -15,
+  "note": "eight more on the ridge"
+ },
+ {
+  "f": 970,
+  "sound": "whoosh/soft",
+  "dur": 1.1666666666666667,
+  "db": -19,
+  "note": "camera flight"
+ },
+ {
+  "f": 976,
+  "sound": "keys/jingle",
+  "db": -18,
+  "note": "all their bells"
+ },
+ {
+  "f": 997,
+  "sound": "horse/trot",
+  "dur": 4.866666666666666,
+  "events": 29,
+  "db": -18,
+  "fade_in": 0.15,
+  "fade_out": 0.25,
+  "rate": 0.85,
+  "note": "nine at the gallop"
+ },
+ {
+  "f": 997,
+  "sound": "wind/gale",
+  "dur": 4.2,
+  "db": -25,
+  "fade_in": 0.4,
+  "fade_out": 0.6,
+  "note": "the cyclone"
+ },
+ {
+  "f": 1000,
+  "sound": "horse/trot",
+  "dur": 4.433333333333334,
+  "events": 27,
+  "db": -21,
+  "fade_in": 0.15,
+  "fade_out": 0.25,
+  "rate": 0.75,
+  "note": "nine at the gallop",
+  "seed": 1,
+  "pan": 0.5
+ },
+ {
+  "f": 1002,
+  "sound": "horse/trot",
+  "dur": 4.366666666666666,
+  "events": 26,
+  "db": -21,
+  "fade_in": 0.15,
+  "fade_out": 0.25,
+  "rate": 0.95,
+  "note": "nine at the gallop",
+  "seed": 2,
+  "pan": -0.5
+ },
+ {
+  "f": 1075,
+  "sound": "knock/wood",
+  "seed": 0,
+  "db": -15,
+  "note": "hands and boots on the bark"
+ },
+ {
+  "f": 1083,
+  "sound": "knock/wood",
+  "seed": 1,
+  "db": -16,
+  "note": "hands and boots on the bark"
+ },
+ {
+  "f": 1091,
+  "sound": "knock/wood",
+  "seed": 2,
+  "db": -15,
+  "note": "hands and boots on the bark"
+ },
+ {
+  "f": 1099,
+  "sound": "knock/wood",
+  "seed": 3,
+  "db": -16,
+  "note": "hands and boots on the bark"
+ },
+ {
+  "f": 1164,
+  "sound": "clock/tick",
+  "db": -13,
+  "note": "one hour"
+ },
+ {
+  "f": 1186,
+  "sound": "clock/tick",
+  "seed": 1,
+  "db": -13,
+  "note": "two hours"
+ },
+ {
+  "f": 1211,
+  "sound": "blow/puff",
+  "seed": 2,
+  "db": -19,
+  "note": "a cold puff"
+ },
+ {
+  "f": 1270,
+  "sound": "impact/swell",
+  "max": 1.6,
+  "db": -16,
+  "note": "the twist"
+ },
+ {
+  "f": 1303,
+  "sound": "keys/jingle",
+  "db": -18,
+  "note": "she tosses her antlers"
+ },
+ {
+  "f": 1379,
+  "sound": "knock/wood",
+  "seed": 0,
+  "db": -14,
+  "note": "antlers on the trunk",
+  "rate": 0.6
+ },
+ {
+  "f": 1379,
+  "sound": "impact/deep",
+  "seed": 0,
+  "db": -19,
+  "note": "the trunk shakes",
+  "max": 0.8
+ },
+ {
+  "f": 1391,
+  "sound": "knock/wood",
+  "seed": 1,
+  "db": -15,
+  "note": "antlers on the trunk",
+  "rate": 0.6
+ },
+ {
+  "f": 1391,
+  "sound": "impact/deep",
+  "seed": 1,
+  "db": -20,
+  "note": "the trunk shakes",
+  "max": 0.8
+ },
+ {
+  "f": 1403,
+  "sound": "knock/wood",
+  "seed": 2,
+  "db": -14,
+  "note": "antlers on the trunk",
+  "rate": 0.6
+ },
+ {
+  "f": 1403,
+  "sound": "impact/deep",
+  "seed": 2,
+  "db": -19,
+  "note": "the trunk shakes",
+  "max": 0.8
+ },
+ {
+  "f": 1415,
+  "sound": "knock/wood",
+  "seed": 3,
+  "db": -15,
+  "note": "antlers on the trunk",
+  "rate": 0.6
+ },
+ {
+  "f": 1415,
+  "sound": "impact/deep",
+  "seed": 3,
+  "db": -20,
+  "note": "the trunk shakes",
+  "max": 0.8
+ },
+ {
+  "f": 1423,
+  "sound": "tree/fall",
+  "dur": 2.4,
+  "max": 2.4,
+  "db": -15,
+  "fade_out": 0.5,
+  "note": "the pine goes"
+ },
+ {
+  "f": 1463,
+  "sound": "floor/creak",
+  "db": -16,
+  "note": "the hanging trunk creaks"
+ },
+ {
+  "f": 1507,
+  "sound": "floor/creak",
+  "seed": 1,
+  "db": -17,
+  "note": "creaks"
+ },
+ {
+  "f": 1513,
+  "sound": "whoosh/soft",
+  "dur": 2.2,
+  "db": -19,
+  "note": "camera flight"
+ },
+ {
+  "f": 1567,
+  "sound": "impact/swell",
+  "max": 1.6,
+  "db": -16,
+  "note": "the answer: salt"
+ },
+ {
+  "f": 1582,
+  "sound": "fire/camp",
+  "dur": 4.033333333333333,
+  "db": -20,
+  "fade_in": 0.4,
+  "fade_out": 0.6,
+  "note": "the camp fire"
+ },
+ {
+  "f": 1594,
+  "sound": "thump/soft",
+  "seed": 0,
+  "db": -19,
+  "note": "tongues on the salt"
+ },
+ {
+  "f": 1607,
+  "sound": "thump/soft",
+  "seed": 1,
+  "db": -20,
+  "note": "tongues on the salt"
+ },
+ {
+  "f": 1620,
+  "sound": "thump/soft",
+  "seed": 2,
+  "db": -19,
+  "note": "tongues on the salt"
+ },
+ {
+  "f": 1686,
+  "sound": "drip/drop",
+  "db": -13,
+  "note": "the yellow patch"
+ },
+ {
+  "f": 1686,
+  "sound": "whoosh/soft",
+  "dur": 0.9333333333333333,
+  "db": -19,
+  "note": "camera flight"
+ },
+ {
+  "f": 1714,
+  "sound": "bottle/open",
+  "seed": 1,
+  "db": -15,
+  "note": "the empty flask"
+ },
+ {
+  "f": 1721,
+  "sound": "secret/reveal",
+  "db": -16,
+  "note": "the idea"
+ },
+ {
+  "f": 1728,
+  "sound": "whoosh/soft",
+  "dur": 1.5666666666666667,
+  "db": -19,
+  "note": "camera flight"
+ },
+ {
+  "f": 1748,
+  "sound": "horse/trot",
+  "dur": 3.3,
+  "events": 20,
+  "db": -19,
+  "fade_in": 0.15,
+  "fade_out": 0.25,
+  "rate": 0.85,
+  "note": "the nine come on"
+ },
+ {
+  "f": 1750,
+  "sound": "impact/slam",
+  "db": -12,
+  "note": "the trunk hits the snow"
+ },
+ {
+  "f": 1756,
+  "sound": "land/heavy",
+  "db": -10,
+  "note": "he lands, the pine comes down"
+ },
+ {
+  "f": 1775,
+  "sound": "drink/pour",
+  "max": 1,
+  "db": -14,
+  "note": "the writing"
+ },
+ {
+  "f": 1840,
+  "sound": "ice_skate/glide",
+  "max": 0.8,
+  "db": -11,
+  "note": "nine brakes"
+ },
+ {
+  "f": 1849,
+  "sound": "keys/jingle",
+  "seed": 1,
+  "db": -17,
+  "note": "bells stop"
+ },
+ {
+  "f": 1866,
+  "sound": "thump/soft",
+  "seed": 0,
+  "db": -15,
+  "note": "nine tongues"
+ },
+ {
+  "f": 1873,
+  "sound": "thump/soft",
+  "seed": 1,
+  "db": -16,
+  "note": "nine tongues"
+ },
+ {
+  "f": 1880,
+  "sound": "thump/soft",
+  "seed": 2,
+  "db": -15,
+  "note": "nine tongues"
+ },
+ {
+  "f": 1885,
+  "sound": "whoosh/soft",
+  "dur": 0.7333333333333333,
+  "db": -19,
+  "note": "camera flight"
+ },
+ {
+  "f": 1887,
+  "sound": "thump/soft",
+  "seed": 3,
+  "db": -16,
+  "note": "nine tongues"
+ },
+ {
+  "f": 1889,
+  "sound": "forest/morning",
+  "dur": 5.366666666666666,
+  "db": -23,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "note": "morning"
+ },
+ {
+  "f": 1894,
+  "sound": "thump/soft",
+  "seed": 0,
+  "db": -15,
+  "note": "nine tongues"
+ },
+ {
+  "f": 1904,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -18,
+  "note": "the walk home"
+ },
+ {
+  "f": 1913,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -19,
+  "note": "the walk home"
+ },
+ {
+  "f": 1921,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -18,
+  "note": "the walk home"
+ },
+ {
+  "f": 1930,
+  "sound": "step/snow",
+  "seed": 3,
+  "db": -19,
+  "note": "the walk home"
+ },
+ {
+  "f": 1938,
+  "sound": "step/snow",
+  "seed": 0,
+  "db": -18,
+  "note": "the walk home"
+ },
+ {
+  "f": 1946,
+  "sound": "keys/jingle",
+  "db": -18,
+  "note": "friendly bells"
+ },
+ {
+  "f": 1947,
+  "sound": "step/snow",
+  "seed": 1,
+  "db": -19,
+  "note": "the walk home"
+ },
+ {
+  "f": 1955,
+  "sound": "step/snow",
+  "seed": 2,
+  "db": -18,
+  "note": "the walk home"
+ },
+ {
+  "f": 1982,
+  "sound": "pop/soft",
+  "db": -15,
+  "note": "the carrot"
+ },
+ {
+  "f": 2000,
+  "sound": "note/hand_bell",
+  "seed": 2,
+  "db": -16,
+  "note": "one carrot"
+ },
+ {
+  "f": 2009,
+  "sound": "impact/swell",
+  "max": 1.6,
+  "db": -16,
+  "note": "nine faces"
+ }
+]

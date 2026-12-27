@@ -5,10 +5,13 @@
 // Every line prints PASS or FAIL with the number. It never fixes anything.
 import { TURNS, type Beat, type Secret, type Withheld } from "../kit/film/story";
 
+/** the first seconds of a short, declared in layout.ts (references/storytelling.md §0): where the danger is in the world, and the frame of the word where things first go wrong */
+export type Opening = { threat: { name: string; at: (F: number) => number[]; radius: number }; trouble: number };
 type Cam = { pos: number[]; target: number[]; fov: number };
 export type StoryCheckSpec = {
   beats: Beat[]; secrets?: Secret[]; withheld?: Withheld[]; words: { t: string; s: number; f0: number; f1: number }[]; sent: number[]; frames: number; fps?: number;
   camAt?: (F: number) => Cam; keys?: { f: number }[]; width?: number; height?: number;
+  /** null = not declared yet (FAIL); left out = a short made before 2026-12-27, not measured */ opening?: Opening | null;
   limits?: Partial<typeof REF>;
 };
 
@@ -17,12 +20,14 @@ export const REF = {
   hookEndS: 5.8,        // the hook sentence is over by 3.6-4.0 s (5 of 6); 5.7 s when it carries the stakes too (the cart)
   stakesByPct: 30,      // who + what is at risk is on the table by 6-30 % (4 of 6 at 6-14 %)
   firstTurnS: 9.5,      // the first turn after the hook (a failed fix, a mocker, "But why?") lands at 7.2-9.5 s
+  threatByS: 1, threatMinPx: 160, // the danger is in the frame, big enough to read on a phone, within the first second
+  troubleByS: 7,        // the first thing goes wrong: ~6.5 s in the channel's best Short (spider_bed)
   maxGapS: 11,          // longest stretch with no turn outside the mechanism: 6.3-10.8 s (median 7.9)
   headfakeMinPct: 30,   // the head fake ("nothing happens", the empty search, the misread stars): 32-71 %
   headfakeMaxPct: 75,
   answerMinPct: 55,     // the answer ("You see," / "Well," opening the mechanism) starts at 58-75 % (median 71)
   payoffMinPct: 84,     // the last beat (the payoff image) starts at 85-95 %
-  wordsMin: 200, wordsMax: 245, // 204-245 words
+  wordsMin: 150, wordsMax: 245, // reference 204-245; the channel's best Short has 162
   wpsMin: 3.4, wpsMax: 4.0,     // 206-239 words a minute while talking
   syncF: 8,             // a camera key within ±8 f of every beat's word (one key per named thing, on its word)
   secretMinPx: 40,      // a secret shorter than this on screen cannot be read
@@ -47,6 +52,12 @@ export function storyChecks(s: StoryCheckSpec) {
   // hook
   const hook = s.beats[0], hookEnd = sec(Math.max(...s.words.filter((w) => w.s === 0).map((w) => w.f1)));
   line(`HOOK: first beat is "${hook?.kind}" on f${hook?.f}; hook sentence ends at ${hookEnd.toFixed(1)} s (≤ ${L.hookEndS})`, hook?.kind === "hook" && hook.f <= 45 && hookEnd <= L.hookEndS);
+  // the opening: danger seen in the first second, trouble by ~6 s
+  if (s.opening === null) line("OPENING: not declared (layout.ts OPENING: the threat's place and the word of the first trouble)", false);
+  if (s.opening) { const o = s.opening, w = s.width ?? 1080, h = s.height ?? 1920; let seen = -1, big = 0;
+    if (s.camAt) for (let F = 0; F <= L.threatByS * fps; F++) { const p = project(s.camAt(F), o.threat.at(F), o.threat.radius, w, h); if (p && Math.abs(p.sx) < 1 && Math.abs(p.sy) < 1) { big = Math.max(big, p.px); if (p.px >= L.threatMinPx) { seen = F; break; } } }
+    line(`THREAT: ${o.threat.name} ${seen < 0 ? `not readable (largest ${big.toFixed(0)} px)` : `in frame at ${sec(seen).toFixed(1)} s`} (≥ ${L.threatMinPx} px within ${L.threatByS} s)`, seen >= 0);
+    line(`FIRST TROUBLE: ${sec(o.trouble).toFixed(1)} s (≤ ${L.troubleByS} s)`, o.trouble >= 0 && sec(o.trouble) <= L.troubleByS); }
   // stakes
   const st = first("stakes");
   line(`STAKES: ${st ? `"${st.word}" at ${pct(st.f).toFixed(0)} %` : "none declared"} (by ${L.stakesByPct} %)`, !!st && pct(st.f) <= L.stakesByPct);

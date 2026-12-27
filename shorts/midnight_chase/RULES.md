@@ -1,0 +1,1 @@
+1. The cars should look realistic. Verify the Sculta shell is watertight, wheels fit their arches, front lamps and road lighting are distinct, and the driver remains readable through the glass in frames 12, 13 and 17. Compare the traffic at frame 14.

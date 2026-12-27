@@ -1,0 +1,28 @@
+[
+ {
+  "id": "cowboy",
+  "role": "elder",
+  "gender": "boy",
+  "age": "old",
+  "from": "The old cowboy next door",
+  "costume": "rancher",
+  "set": {
+   "name": "old cowboy",
+   "hair": "#85807c",
+   "look": {
+    "moustache": true,
+    "beard": false,
+    "glasses": null,
+    "build": 0.4,
+    "sleeveColor": "#a86a30",
+    "extras": [],
+    "shoes": "#6b3a1e",
+    "accent": "#d8342c",
+    "nose": "line"
+   },
+   "body": "#a86a30",
+   "clothes": "#35b9ae",
+   "hat": "#f0dca6"
+  }
+ }
+]

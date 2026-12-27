@@ -56,5 +56,10 @@ Poly Haven HDRI above (CC0).
 `paintTree2.ts`, `species.ts`, `clouds.ts`, `grass.ts`, `wind.ts` are copied unchanged from the anime-scenes engine
 (MIT License, Copyright (c) 2026 Code Frames; see `kit/anime/LICENSE`).
 
+## kit/character/bean/ and kit/character/toon/ric/
+The bean characters (geometry, face and clothes shader, sole shadows, walk) are ported from NoCodeHack's animation-engine
+(https://github.com/nocodehack/animation-engine, commit 6f31782, Apache License 2.0) and changed for three.js; the licence and
+its NOTICE are in `kit/character/bean/`. The older ric rig is adapted from the same project (`kit/character/toon/ric/`).
+
 ## Sound effects
 Effects are generated with earshot (https://github.com/Leonxlnx/earshot), installed separately; no earshot code is bundled here.

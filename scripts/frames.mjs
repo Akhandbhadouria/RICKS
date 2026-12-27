@@ -1,0 +1,7 @@
+// Chosen film frames of a short in one browser tab: node scripts/frames.mjs <short> <outdir> <scale> f1 f2 ...  -> <outdir>/f0123.jpg   env: TABS   (needs the `Frames` composition of shorts/_template)
+import { renderFrames, selectComposition } from "@remotion/renderer"; import fs from "node:fs"; import { serve, shortName } from "./film_public.mjs";
+const short = shortName("usage: node scripts/frames.mjs <short> <outdir> <scale> f1 f2 ..."), [out, scale, ...L] = process.argv.slice(3), list = L.map(Number), t0 = Date.now(), tab = Number(process.env.TABS ?? 1); fs.mkdirSync(out, { recursive: true });
+const serveUrl = await serve(short);
+const errs = new Set(), o = { serveUrl, inputProps: { list }, chromiumOptions: { gl: "angle" }, timeoutInMilliseconds: 180000, onBrowserLog: (l) => { if (l.type === "error" || /THREE|GL_/.test(l.text)) errs.add(l.text.slice(0, 600)); } };
+try { const composition = await selectComposition({ ...o, id: "Frames" }); await renderFrames({ ...o, composition, outputDir: null, imageFormat: "jpeg", jpegQuality: 88, scale: Number(scale), concurrency: tab, muted: true, onStart: () => {}, onFrameUpdate: () => {}, onFrameBuffer: (b, i) => fs.writeFileSync(`${out}/f${String(list[i]).padStart(4, "0")}.jpg`, b) }); console.log(`${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s`); } catch (e) { console.error(String(e).slice(0, 1500)); process.exitCode = 1; }
+[...errs].slice(0, 5).forEach((e) => console.log("BROWSER:", e));

@@ -1,0 +1,14 @@
+[
+ { "id": "master", "role": "pilot", "gender": "boy", "age": "adult", "from": "station master",
+  "set": { "name": "station master", "body": "#1f7a4d", "clothes": "#f7f5f8", "hair": "#8d8a90", "hat": "#1b4d38",
+   "look": { "hair": "crew", "top": "uniform", "bottom": "trousers", "sleeves": "long", "hat": "peaked", "tie": true, "moustache": true, "beard": false, "glasses": null, "freckles": false, "extras": [], "build": 0.388, "nose": "line", "accent": "#8c2433", "bottomColor": "#3a2723", "sleeveColor": "#1f7a4d", "shoes": "#2a1c1a", "metal": "#f2c321", "band": "#c8242f" } } },
+ { "id": "driver", "role": "mechanic", "gender": "girl", "age": "adult", "from": "a passenger train is coming",
+  "set": { "name": "train driver", "body": "#e58a1f", "clothes": "#eef3fb", "hair": "#6b2f1c", "hat": "#3a3560",
+   "look": { "hair": "braid", "top": "railman", "bottom": "trousers", "sleeves": "long", "hat": "railcap", "glasses": null, "extras": [], "accent": "#2f62c4", "bottomColor": "#3a2723", "sleeveColor": "#3a2723", "shoes": "#3a2723", "metal": "#f2c321", "band": "#231f40" } } },
+ { "id": "lady", "role": "casual", "gender": "girl", "age": "adult", "from": "passenger", "costume": "gentleman",
+  "set": { "name": "passenger lady", "hair": "#c98a3a", "look": { "hair": "bob", "glasses": null, "moustache": false, "beard": false } } },
+ { "id": "grandpa", "role": "elder", "gender": "boy", "age": "old", "from": "passenger",
+  "set": { "name": "passenger grandpa", "body": "#8a3d5c", "clothes": "#fdf0d5", "look": { "top": "cardigan", "bottom": "trousers", "hair": "balding", "glasses": "round", "beard": true, "moustache": false, "bottomColor": "#4a4a55", "sleeveColor": "#8a3d5c" } } },
+ { "id": "boy", "role": "kid", "gender": "boy", "age": "young", "from": "passenger",
+  "set": { "name": "passenger boy", "body": "#ffcf3a", "clothes": "#2f8fd0", "hair": "#3a221a", "hat": "#2f8fd0", "look": { "hair": "fringe", "top": "stripes", "bottom": "trousers", "sleeves": "long", "hat": "beanie", "extras": ["scarf"], "glasses": null, "freckles": true, "accent": "#d8342c", "bottomColor": "#3b4f7a", "sleeveColor": "#ffcf3a", "band": "#1f6aa0", "shoes": "#c8453a" } } }
+]

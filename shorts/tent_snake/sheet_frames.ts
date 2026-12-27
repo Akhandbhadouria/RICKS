@@ -1,0 +1,6 @@
+// The numbered frames of the approval sheets: a line (from 0), the word it lands on and a small offset. npx tsx shorts/tent_snake/sheet_frames.ts -> sheet_frames.json, prints the frame numbers
+import fs from "node:fs"; import { wordOf, FRAMES } from "./layout";
+const P: [number, string, number, number?][] = [[0, "Every", 4], [0, "track", 4], [0, "fortress.", 0], [1, "desert,", 0], [1, "horns.", 6], [2, "zip.", -5], [3, "tracks.", 2], [4, "cowboy", 4], [4, "throws", 13], [4, "kid.", 0], [5, "circle.", 4], [6, "straight", 6], [7, "trees,", 2], [7, "wind.", 0], [8, "feet.", 4], [9, "angry:", 6], [9, "around,", 0], [9, "last", 8], [10, "happens.", 0], [11, "smiling,", 0],
+  [11, "water.", 4], [12, "side.", 6], [13, "in?", 2], [14, "hook", 0], [15, "away", 4], [16, "hole", 6], [16, "coin.", 4], [17, "eighteen,", 2], [18, "bag.", 4], [19, "rattle.", 6], [20, "mother", 3], [20, "barefoot", 6], [21, "circle", 0], [21, "straight", 4], [21, "boots.", 14]];
+const lines = fs.readFileSync("shorts/tent_snake/voice_en.txt", "utf8").split("\n").filter(Boolean), J = P.map(([s, w, o, nth], i) => ({ n: i + 1, f: Math.min(FRAMES - 1, Math.max(0, wordOf(s, w, nth ?? 0) + o)), s, t: lines[s] }));
+fs.writeFileSync("shorts/tent_snake/sheet_frames.json", JSON.stringify(J)); console.log(J.map((q) => q.f).join(" "));

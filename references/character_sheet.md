@@ -2,9 +2,7 @@
 
 Purpose: the measured numbers for drawing a 2D card character in the target style; the character code cites it as "sheet §N".
 
-> **Default since 2026-12-13: the 3D toon characters** (`kit/character/toon`, board `docs/toon_reference.webp`, demo
-> `shorts/toon_demo/`). Their sheet is the section "THE TOON CHARACTER (default)" at the end. The measured card numbers below
-> are for the flat card characters (the Alcatraz short), used only when the user asks for that look.
+> For the people of a new short follow [channel workflow](channel-workflow.md) and [the wardrobe](wardrobe.jpg); measurements are in the last section. The card measurements below apply to legacy card scenes.
 
 
 - **D** = width of the head skin (the white disc without the ink). Every size is in D.
@@ -172,22 +170,28 @@ beside the reference image (eyes 0.28 of head width each, centres 0.365 apart, m
 - Check a new cast on `kit/film/CastSheet.tsx` next to `docs/face_reference.png` before animating.
 
 
-## THE TOON CHARACTER (default) — measured on docs/toon_reference.webp, approved in the 20 s demo
-- **Proportions** (D = skeleton unit; head 1.12 D wide): ≈ 2.4 heads tall with hair. Torso 0.95 D (jacket ≈ 0.85 D wide, jeans the
-  bottom quarter), legs 0.92 D, sneakers ≈ 0.7 D long. Shoulders 0.37 D out. `D_SCALE` 0.6 → ≈ 1.45 m.
-- **Head**: a sphere, peach `#F2C9A6`, thick ink outline (≈ 0.024 m in view space on every part). Ears small. The face is a decal on
-  the front of the head, so it turns with the head (3/4, side and back views exist).
-- **Face** (fractions of the head diameter): eyes black ovals 0.16 wide, 0.19 tall, centres ±0.16 from the middle and 0.035 above
-  it, a white highlight; the resting look is half-lidded (lid 0.36) with a flat lid line — the board's smug neutral. Brows heavy
-  (0.06 thick, 0.17 long, dark brown `#33241c`) at +0.195. Mouth small, low (−0.17): a smirk line, an open D (dark red, pink
-  tongue, white teeth band), an O, a frown, a wavy line. Laughing = closed ∩ arcs. Effects: yellow pop lines, a "?".
-- **Hair**: a cap tilted back (hairline high at the front, low at the nape) + pointed locks: the front ones rise off the forehead and
-  sweep to the character's left, the crown ones lie back toward the nape. Dark brown `#2B211D` with a warmer highlight on a few locks.
-- **Clothes**: painted around the torso (u 0.5 = front) plus 3D collar, sleeves to near the elbow, coat tails, cape, hood, backpack,
-  tool pouches, hard hat, goggles, glasses, visor. Gloves black mittens (fist, point, open). Limbs black sticks unless the outfit
-  has trousers.
-- **Expressions**: `T_NEUTRAL, T_HAPPY, T_EXCITED, T_THINKING, T_SURPRISED, T_ANGRY, T_CONFUSED, T_LAUGHING, T_SERIOUS` (+ `T_SAD`,
-  `T_LOOK_UP`); pair each with a body gesture (thinking: hand to the chin; confused: scratch the head; laughing: hands on the belly;
-  excited: fists up; surprised: open hands up).
-- **Movement**: the kit's `stance` / `walker` drive the toon unchanged; runs pump the arms against the legs and lean 0.2 rad; a push
-  leans 0.55 rad with hands on the object; every switch between pose kinds blends over 6-8 frames.
+## Toon rig (ric): shorts made before 2026-12-26
+
+Use `buildToon(pose, style)` with no look override. The kit adapts NoCodeHack’s head, body and soft limbs to its own 30 fps timeline. The reference profile is sampled once, so a camera move cannot deform the actor.
+
+- The head measures about 0.99 × 0.95 D. The seed varies its width by up to 2.5%. Cheeks sit below the eyes. The front decal follows the skull and includes the kit’s custom expressions, speech shapes and eyewear.
+- The tapered torso rises 1.136 D from the hem. The wardrobe retains the role colours, front and back panels, hats and hair. The hem has cream topstitching. Use `width` around 1 for a narrower or broader coat.
+- At rest the hips are 1.21 D above the ground before the 0.02 D drop. The skull centre is 1.49 D above the lowered hips, 0.082 D forward. Keep `D_SCALE` at 0.6. The arm and leg curves end at the authored targets. Foot points are 0.034 D above the floor.
+- Use `faces.ts` presets and `faceChange` with the existing word times. Stage gestures according to the beat. Use `handsWorld: true` for exact contact with scenery.
+- Check with `npx tsx kit/character/toon/test/ric_checks.ts`. Render `npx remotion render kit/character/toon/test/RicPreview.tsx RicPreview out/ric/motion.mp4 --gl=angle --concurrency=1` to inspect a turn, walk, wave and expression changes. Use each short’s CastSheet for costume checks.
+
+## Bean characters (the default since 2026-12-26)
+`kit/character/bean`, ported from NoCodeHack's animation-engine; every vertex of the three original characters matches the source.
+
+- 3.35 D tall. Hips 1.352 D above the floor, head centre 1.49 D above the hips and 0.082 D forward, body 1.136 D. Legs 1.395 D, arms 0.965 D (they stretch at most 6 %). `D_SCALE` 0.56 makes 1.88 m.
+- **Skin now: `WARM` (#FCD6A3, shaded #FEF3B6 to #FDCF9E) on face and limbs for every new bean**, like the main character (see owner-preferences.md). The next entry describes the older `PAPER` skin.
+- **Clothes now: old-time cartoon cloth** (`look.fabric`, set by the casting since 2026-12-27; see owner-preferences.md): `fabric.ts` (light, stitches, limb cloth), `costumes.ts` (eight costumes, `eraOf`, `costumeFor`). A new garment is a branch in `outfit()` of `material.ts`; keep it flat and clean, never woven.
+- **Hair now: natural strands** (`look.strands`, set by the casting for every new person since 2026-12-27; see owner-preferences.md). A new hairstyle in `look.ts` needs a `flow` (which rows of its grid are roots and tips) on every `LOCKS` piece, or it stays a smooth undercoat; `lock()` pieces get theirs by themselves.
+- **Skin (the owner's reference pictures, 2026-12-26).** The same for every bean: `skin: "#ffffff"` (`PAPER`). Measured in the pictures: face #FFFFFF to #FAFBFC; lower part and shaded side #F3E9F8 to #D3C7E4, lavender and never grey; arms, hands and legs dark brown #4B3023 to #5A3934; blush #FEA4A8 on girls, almost none on the others. In a finished `cinema` frame ours measure #F5F3F3 white, #F5E9F4 lavender, #EEECF4 at night. No coloured rim light on the face by day. Fury: `B_FURIOUS`, or `flush: 0..1` on any face, lets red (#FF605F to #FD363E) rise from the chin; ramp it over 6-10 frames and keep it for real anger. Another `skin` colour (a ghost, an alien) uses the older shading.
+- `beanStyle({ name, style, skin, body, clothes, hair, hat, cheek, eyes, mouth, ratio })`. `style` sets the silhouette and the clothes: `curl` (badge jacket), `knit` (knit hat, stripes, freckles, nose), `swept` (hair, crossed sash, belt), `plain` (trim only). `ratio` 1.05-1.08 = head width.
+- Moods: neutral, smile, surprised, squint, determined, blink, sad, angry, laugh. Use `B_NEUTRAL`, `B_SMILE`, `B_LAUGH`, `B_SURPRISED`, `B_LOOK_UP`, `B_SAD`, `B_ANGRY`, `B_DETERMINED`, `B_SQUINT` with `faceChange`. `mouth: "talk"` moves the mouth; `look: [x, y]` aims the pupils (y down).
+- Light: two tones plus a bright rim opposite the key. `air: [dawn, storm]` on the style fixes the rim colour; by default it follows the film's hour (blue at night).
+- In true profile the head turns up to 0.55 rad toward the lens, or the face would vanish.
+- Clothes, hair and accessories: `look` in the bean spec (`kit/character/bean/look.ts`), designed by `casting.ts`. Skirts and coat tails hang along the thighs, so they lie on the lap when a character sits.
+- Not available: grips (every hand is a mitten), different body heights (children are as tall as adults), a change of clothes inside one film, helmets with a visor, wheelchairs, wings and the zombie or vampire kits of the toon rig.
+- Check with `npx tsx kit/character/bean/test/bean_checks.ts`, `npx tsx kit/character/bean/test/role_checks.ts` and every page of the short's `CastSheet`.

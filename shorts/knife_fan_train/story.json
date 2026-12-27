@@ -1,0 +1,240 @@
+{
+  "title": "12 Engines Couldn't Break This Snow Wall",
+  "premise": "A rotary plow cuts and throws snow that a wedge plow only packs harder.",
+  "stakes": {
+    "line": 2,
+    "hero": "the one with the knife fan",
+    "at_risk": "the only pass over the mountain, and from line 7 the passengers buried on it",
+    "urgency": "winter closes it, then coal until morning"
+  },
+  "big_question": {
+    "question": "How can a fan with knives beat twelve engines?",
+    "asked": 1,
+    "answered": 15
+  },
+  "head_fake": {
+    "expected": "the fan cuts straight through",
+    "setup": 9,
+    "actual": "the fan stops dead and the boss smiles",
+    "turn": 10
+  },
+  "rehooks": [
+    {
+      "line": 6,
+      "closes": "the boss's hits seem to work",
+      "opens": "why does the wall get harder?"
+    },
+    {
+      "line": 10,
+      "closes": "the hero's turn has come",
+      "opens": "is the fan finished?"
+    },
+    {
+      "line": 14,
+      "closes": "the fan works",
+      "opens": "how does it beat twelve engines?"
+    }
+  ],
+  "turns": [
+    3,
+    6,
+    7,
+    8,
+    10,
+    13,
+    17,
+    20
+  ],
+  "mechanism": {
+    "lines": [
+      15,
+      18
+    ],
+    "simile": "like a rock"
+  },
+  "mocker": {
+    "line": 3,
+    "says": "Clearing the pass, or making milkshakes?"
+  },
+  "dialogue_lines": [
+    3
+  ],
+  "plant_payoff": [
+    "twelve engines",
+    "the boss's coffee, first a milkshake joke, then a cup of whipped cream"
+  ],
+  "exaggeration": "a chute of snow buries twelve engines and leaves one perfect cup of whipped cream",
+  "facts": [
+    {
+      "claim": "A rotary snowplow is a wheel of blades that cuts deep snow and throws it out of a chute to either side; it was made for snow too deep for a wedge plow",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotary_snowplow",
+        "https://www.americanheritage.com/railroad-barn?page=7"
+      ]
+    },
+    {
+      "claim": "Railroads rammed drifts with a wedge plow pushed by up to a dozen engines (6-12, at times 12-15) and often stalled",
+      "sources": [
+        "https://www.americanheritage.com/railroad-barn?page=7",
+        "https://trains.com/?p=147411"
+      ]
+    },
+    {
+      "claim": "Snow that is broken up and pressed together bonds and sets hard (sintering)",
+      "sources": [
+        "https://www.gi.alaska.edu/alaska-science-forum/leaning-towers-snow-explained",
+        "https://avalanche.ca/glossary/terms/sintering"
+      ]
+    },
+    {
+      "claim": "A rotary works slowly and needs no run-up",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotary_snowplow",
+        "https://www.americanheritage.com/railroad-barn?page=7"
+      ]
+    },
+    {
+      "claim": "Passenger trains were really snowbound on mountain passes (Stevens Pass 1910, Donner Pass 1952)",
+      "sources": [
+        "https://archiveswest.orbiscascade.org/ark:80444/xv09594",
+        "https://www.smithsonianmag.com/history/when-a-deadly-winter-storm-trapped-a-luxury-passenger-train-near-the-donner-pass-for-three-days-180985782/"
+      ]
+    }
+  ],
+  "simplified": "The people, the bet, the rescue and the stalled fan are invented. Real rotaries have cutting blades, not strapped-on knives. The wall sets hard over a winter, not in one hit.",
+  "beats": [
+    {
+      "line": 1,
+      "lines": [
+        1
+      ],
+      "show": "Hero tightens the last knife on the giant fan at the nose of the train",
+      "camera": "close-up on the knives, pull back to the whole train",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 2,
+      "lines": [
+        2
+      ],
+      "show": "Pull back: the snow wall fills the pass, taller than the engine",
+      "camera": "crane up the snow wall",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 3,
+      "lines": [
+        3
+      ],
+      "show": "Boss snorts coffee; hero answers with one word",
+      "camera": "medium two-shot, boss and hero",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 4,
+      "lines": [
+        4,
+        5
+      ],
+      "show": "Twelve engines in a row behind one steel wedge, steam up; Wedge hits, snow bursts, the valley shakes",
+      "camera": "side dolly along the twelve engines, shake on the hit",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 6,
+      "lines": [
+        6
+      ],
+      "show": "Hit after hit, the wall turns blue and hard, a shovel rings and shakes its owner",
+      "camera": "push in on the shovel",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 7,
+      "lines": [
+        7
+      ],
+      "show": "Radio crackles; up top the passenger train sits in the drift, one lit window",
+      "camera": "fly up the pass to the buried train",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 8,
+      "lines": [
+        8
+      ],
+      "show": "All twelve charge, the wedge bounces, engines bump back one after the other",
+      "camera": "low angle at the wedge",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 9,
+      "lines": [
+        9,
+        10,
+        11
+      ],
+      "show": "Boss, crew and engines all turn to the hero; Lever down, knives bite, sparks of ice, the fan stops; Boss smiles over his cup",
+      "camera": "slow push on the fan, almost still when it stops, then the boss",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 12,
+      "lines": [
+        12,
+        13
+      ],
+      "show": "Hero reverses, slows, eases the fan in; The fan bites and a white arc leaves the mountain",
+      "camera": "follow the fan train, crane out with the arc",
+      "hide": "why the wall gets harder"
+    },
+    {
+      "line": 14,
+      "lines": [
+        14
+      ],
+      "show": "Fan train in front, twelve silent engines behind",
+      "camera": "wide: one fan, twelve engines",
+      "hide": ""
+    },
+    {
+      "line": 15,
+      "lines": [
+        15,
+        16
+      ],
+      "show": "Cutaway: the wedge squeezes loose snow into a dense block; A hand squeezes snow into a hard ball",
+      "camera": "cutaway from the side, inside the snow",
+      "hide": ""
+    },
+    {
+      "line": 17,
+      "lines": [
+        17,
+        18
+      ],
+      "show": "Winter replays backwards: every charge adds a layer to the wall; Cutaway: knives shave, the fan scoops, the chute throws",
+      "camera": "cutaway stays, knives come in from the left",
+      "hide": ""
+    },
+    {
+      "line": 19,
+      "lines": [
+        19
+      ],
+      "show": "Inside the carriage the stove glows low, then a headlight sweeps the faces",
+      "camera": "inside the carriage, headlight sweep",
+      "hide": ""
+    },
+    {
+      "line": 20,
+      "lines": [
+        20,
+        21
+      ],
+      "show": "Boss by the track with a new cup; the hero nudges the chute; Snow covers all twelve engines; one cup with whipped cream stands on top",
+      "camera": "orbit the chute, end on the cup",
+      "hide": ""
+    }
+  ]
+}

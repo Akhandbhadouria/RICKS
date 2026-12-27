@@ -1,0 +1,7 @@
+[
+{"id":"cyclist","role":"athlete","gender":"boy","set":{"name":"Cyclist","look":{"hair":"crew"}}},
+{"id":"pilot","role":"pilot","gender":"girl","set":{"name":"Pilot","look":{"hair":"braid"}}},
+{"id":"dj","role":"artist","gender":"girl","set":{"name":"DJ","body":"#5934ab","clothes":"#ff85d7","look":{"top":"hoodie","bottom":"trousers","extras":["headphones"],"print":"star","hair":"bob","accent":"#32e3dc","sleeveColor":"#5934ab","bottomColor":"#272541"}}},
+{"id":"guest1","role":"casual","gender":"girl","set":{"name":"Guest A","body":"#e79b17","look":{"top":"dress","bottom":"skirt","print":"dots","hair":"ponytail","sleeves":"short","sleeveColor":"#e79b17","bottomColor":"#e79b17","extras":["earrings"]}}},
+{"id":"guest2","role":"casual","gender":"boy","set":{"name":"Guest B","look":{"hair":"curly","glasses":"round"}}}
+]
