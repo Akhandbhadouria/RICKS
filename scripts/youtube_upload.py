@@ -121,6 +121,7 @@ def main():
     ap.add_argument("--privacy", choices=["private", "unlisted", "public"])
     ap.add_argument("--publish-at", help="schedule: ISO 8601 UTC time, e.g. 2026-12-20T15:00:00Z (uploads private)")
     ap.add_argument("--force", action="store_true", help="upload again even if this short was uploaded before")
+    ap.add_argument("--meta", default="youtube", help="metadata file name in the short's folder (youtube_eng → youtube_eng.json, recorded in youtube_eng_uploaded.json): a second version of a short")
     a = ap.parse_args()
     if a.auth:
         if os.path.isfile(TOKEN):
@@ -137,9 +138,9 @@ def main():
         return
     if not a.short:
         ap.error("name the short, e.g.  alcatraz")
-    meta_path = os.path.join(ROOT, "shorts", a.short, "youtube.json")
-    done_path = os.path.join(ROOT, "shorts", a.short, "youtube_uploaded.json")
-    if subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "youtube_meta.py"), a.short]).returncode:
+    meta_path = os.path.join(ROOT, "shorts", a.short, f"{a.meta}.json")
+    done_path = os.path.join(ROOT, "shorts", a.short, f"{a.meta}_uploaded.json")
+    if subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "youtube_meta.py"), a.short, a.meta]).returncode:
         sys.exit("metadata lint failed: fix youtube.json first")
     with open(meta_path, encoding="utf-8") as fh:
         m = json.load(fh)

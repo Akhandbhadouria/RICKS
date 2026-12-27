@@ -17,6 +17,10 @@ def words(s):
     return re.findall(r"[A-Za-z0-9']+", s)
 
 
+def filled(v):
+    return isinstance(v, str) and bool(v.strip()) and "TODO" not in v
+
+
 def main():
     if len(sys.argv) != 2: sys.exit(__doc__)
     d = sys.argv[1].rstrip("/")
@@ -33,7 +37,7 @@ def main():
         res.append(("PASS" if ok else level, name, detail))
 
     # ---------- the measured format (Rick's Clips, 6 Shorts, Dec 2026: 204-245 words, 206-239 wpm, 12-18 sentences) ----------
-    check("words", 195 <= total <= 245, f"{total} (target 205-235, ceiling 245)")
+    check("words", 150 <= total <= 245, f"{total} (150-245; the channel's best Short has 162)")
     check("sentences", 12 <= len(lines) <= 24, f"{len(lines)} (target 14-21)")
     check("longest sentence", max(wc) <= 31, f"{max(wc)} words (≤ 31)")
     # sentences inside a line count too ("It works. But…" keeps one line, i.e. one timing slot, and two sentences)
@@ -41,12 +45,14 @@ def main():
     short = sum(1 for s in sents if len(words(s)) <= 8)
     check("short sentences", short >= len(sents) // 5, f"{short} of {len(sents)} sentences have ≤ 8 words (≥ 1 in 5)", "WARN")
     hook = lines[0]
-    check("hook length", wc[0] <= 16, f"{wc[0]} words (≤ 15, ends by ~4 s)")
-    hook_shape = bool(re.match(r"^(If (you|every|a)\b|(He|She|They|One \w+|A \w+|An \w+|This \w+)\b)", hook))
-    check("hook shape", hook_shape, '"He/She/They + past verb + object + contradiction" or "If you X, Y"')
+    check("hook length", wc[0] <= 18, f"{wc[0]} words (≤ 18, best ≤ 15: ends by ~4 s)")
+    hook_shape = bool(re.match(r"^(If (you|every|a)\b|(You|He|She|They|One \w+|A \w+|An \w+|This \w+)\b)", hook))
+    check("hook shape", hook_shape, '"If you X, Y", "You …" or "He/She/They + verb + object + contradiction"')
     check("hook has no question/date/name", "?" not in hook and not re.search(r"\b1[5-9]\d\d\b|\b20\d\d\b", hook), hook[:70])
     ys = [i + 1 for i, l in enumerate(lines) if re.match(r"^(You see|Well),", l)]
-    check('"You see," early', any(pct(i) <= 18 for i in ys), f'lines {ys}: one in the first 18 % (sets the world)')
+    # the channel's own numbers (references/storytelling.md §0): in both hits the trouble is there by line 2; the weak ones explain there
+    check('line 2 does not explain', len(lines) > 1 and not re.match(r"^(You see|See|Well|Now you|Because|This is|Here)\b", lines[1]),
+          f"line 2 is trouble, never an explanation: {lines[1][:60] if len(lines) > 1 else 'missing'}")
     check('"You see," / "Well," opens the answer', any(pct(i) >= 45 for i in ys), "a second one opens the mechanism (≥ 45 %)", "WARN")
     conn = sum(1 for l in lines if re.match(r"^(So|But|Then|And|Yet|Still|Now|Soon)\b", l))
     check("connectors", 4 <= conn <= 11, f"{conn} lines start with So/But/Then/And/Yet/Still/Now/Soon (4-9; the 'So… But…' chain)")
@@ -61,6 +67,17 @@ def main():
         check("story.json", False, "missing: write the beat sheet (shorts/_template/story.json) before checking the techniques")
     else:
         L = lambda k: st.get(k) or {}
+        # ---------- the opening and the idea (references/storytelling.md §0) ----------
+        ft = L("first_trouble"); ln = ft.get("line"); wd = (words(ft.get("word") or "") or [""])[0].lower()
+        if ln in range(1, len(lines) + 1) and wd in [w.lower() for w in words(lines[ln - 1])]:
+            at = sec(start[ln - 1] + [w.lower() for w in words(lines[ln - 1])].index(wd))
+            check("FIRST TROUBLE", ln <= 2 and at <= 7.0 and filled(ft.get("what")), f"'{ft.get('what')}' on \"{ft['word']}\", line {ln}, ~{at:.1f} s (line 1-2, aim for 6 s, never after 7)")
+        else:
+            check("FIRST TROUBLE", False, "story.json first_trouble needs line, word (spoken in that line) and what")
+        check("THREAT IN THE FIRST SECOND", filled(st.get("first_second")), f"first_second: {st.get('first_second') or 'missing'} (what the viewer sees of the danger before 1 s)")
+        idea = L("idea")
+        check("IDEA: personal", filled(idea.get("personal")), f"{idea.get('personal') or 'missing'} (a fear from the viewer's own life: bed, tent, home, family)")
+        check("IDEA: specific", filled(idea.get("specific")), f"{idea.get('specific') or 'missing'} (the exact threat: size, number, place)")
         # ---------- the four retention techniques ----------
         s = L("stakes")
         ok = all(s.get(k) for k in ("hero", "at_risk", "urgency")) and s.get("line") and pct(s["line"]) <= 20
@@ -109,7 +126,7 @@ def main():
         check("answer hidden until the reveal", len(hid) >= 1, f"{len(hid)} beats say what must NOT be shown yet", "WARN")
         if st.get("title"):
             t = st["title"]
-            check("title", 20 <= len(t) <= 48 and not re.search(r"\d", t), f"'{t}' ({len(t)} chars; 'Why X Y' / 'How X Y' / 'The X That Y')", "WARN")
+            check("title", 20 <= len(t) <= 48 and "#" not in t, f"'{t}' ({len(t)} chars, no hashtag; 'Why X Y' / 'How X Y' / 'The X That Y')", "WARN")
 
     for lvl, name, det in res:
         print(f"{lvl:4s}  {name:34s} {det}")

@@ -1,0 +1,214 @@
+{
+ "title": "Can You Sleep in a Bed That Floats?",
+ "premise": "A bed on magnets floats, and every fix breaks something new, until the magnets hold him against the ceiling: legs were the answer.",
+ "stakes": {
+  "line": 5,
+  "hero": "a man who sawed the legs off his bed",
+  "at_risk": "his only bed and his sleep",
+  "urgency": "every night something new goes wrong"
+ },
+ "big_question": {
+  "question": "Can you sleep on a bed held up by magnets?",
+  "asked": 3,
+  "answered": 15
+ },
+ "head_fake": {
+  "expected": "the bed finally floats and he sleeps",
+  "setup": 15,
+  "actual": "his brother throws the lever and the ceiling pulls",
+  "turn": 18
+ },
+ "rehooks": [
+  {
+   "line": 6,
+   "closes": "why did it flip?",
+   "opens": "how do you hold it?"
+  },
+  {
+   "line": 11,
+   "closes": "it is quiet",
+   "opens": "what else do magnets pull?"
+  },
+  {
+   "line": 17,
+   "closes": "it works",
+   "opens": "what will the brother do?"
+  }
+ ],
+ "turns": [
+  2,
+  5,
+  7,
+  8,
+  11,
+  13,
+  15,
+  18,
+  21
+ ],
+ "mechanism": {
+  "lines": [
+   6,
+   9,
+   14
+  ],
+  "simile": "a ball balanced on a ball"
+ },
+ "mocker": {
+  "line": 4,
+  "says": "Beds have legs."
+ },
+ "dialogue_lines": [
+  4,
+  16
+ ],
+ "plant_payoff": [
+  "legs",
+  "nun under the bed",
+  "lever"
+ ],
+ "exaggeration": "cutlery flies across the house, a leap throws him to the ceiling",
+ "facts": [
+  {
+   "claim": "fixed magnets alone cannot hold something stable in the air",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Earnshaw%27s_theorem"
+   ]
+  },
+  {
+   "claim": "a magnet moving over copper makes currents that brake it",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Eddy_current_brake"
+   ]
+  }
+ ],
+ "simplified": "Real magnets of this size would be dangerous; the bed's height and the kitchenware are exaggerated for the joke.",
+ "beats": [
+  {
+   "line": 1,
+   "show": "sawing the legs, the bed stays up",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 2,
+   "show": "the nun moves out with her suitcase",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 3,
+   "show": "magnets push, magnets go in",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 4,
+   "show": "brother laughs with popcorn",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 5,
+   "show": "rises, slides, flips, lands on him",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 6,
+   "show": "magnet on magnet, ball on ball",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 7,
+   "show": "four cables, it stays",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 8,
+   "show": "night on a boat, bucket",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 9,
+   "show": "copper sheet, currents, still",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 10,
+   "show": "silence",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 11,
+   "show": "spoons, keys, pan",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 12,
+   "show": "steel plate, all drops",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 13,
+   "show": "brother jumps, hero hits the ceiling",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 14,
+   "show": "magnets on the ceiling, lever, sweeping",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 15,
+   "show": "asleep on air",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 16,
+   "show": "can I try",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 17,
+   "show": "brother finds the lever",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 18,
+   "show": "magnets turn over",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 19,
+   "show": "four cables snap",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 20,
+   "show": "pressed to the ceiling",
+   "camera": "see CAM_KEYS",
+   "hide": "the brother's own bed"
+  },
+  {
+   "line": 21,
+   "show": "brother's own bed, with legs",
+   "camera": "see CAM_KEYS",
+   "hide": ""
+  }
+ ]
+}

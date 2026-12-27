@@ -45,13 +45,25 @@ const GradeShader = {
       gl_FragColor = vec4(clamp(c, 0.0, 1.0), t.a); }`,
 };
 
+/** One invalid pixel (NaN / infinity from a material) grows into a big black square in the bloom and blur: fill it from its good neighbours first.
+ *  Every valid pixel passes through unchanged. */
+const GuardShader = {
+  uniforms: { tDiffuse: { value: null } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+    bool ok(vec4 c){ return !any(isnan(c)) && !any(isinf(c)) && all(lessThan(abs(c), vec4(6.0e4))); }
+    void main(){ ivec2 p = ivec2(gl_FragCoord.xy), hi = textureSize(tDiffuse, 0) - 1; vec4 c = texelFetch(tDiffuse, p, 0);
+      if (!ok(c)) { vec4 s = vec4(0.0); float n = 0.0; for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { vec4 q = texelFetch(tDiffuse, clamp(p + ivec2(x, y), ivec2(0), hi), 0); if (ok(q)) { s += q; n += 1.0; } } c = n > 0.0 ? s / n : vec4(0.0, 0.0, 0.0, 1.0); }
+      gl_FragColor = c; }`,
+};
+
 export class PostChain {
   composer: EffectComposer; ao?: GTAOPass; bloom?: UnrealBloomPass; dof?: BokehPass; grade?: ShaderPass;
   constructor(public gl: THREE.WebGLRenderer, public scene: THREE.Scene, public cam: THREE.PerspectiveCamera, w: number, h: number, public fx: FX) {
     const pr = gl.getPixelRatio();
     const rt = new THREE.WebGLRenderTarget(w * pr, h * pr, { type: THREE.HalfFloatType, samples: 4 });
     this.composer = new EffectComposer(gl, rt); this.composer.setPixelRatio(pr); this.composer.setSize(w, h);
-    this.composer.addPass(new RenderPass(scene, cam));
+    this.composer.addPass(new RenderPass(scene, cam)); this.composer.addPass(new ShaderPass(GuardShader));
     if (fx.ao) { const a = new GTAOPass(scene, cam, w * pr, h * pr); a.output = GTAOPass.OUTPUT.Default; a.blendIntensity = fx.ao.blend;
       a.updateGtaoMaterial({ radius: fx.ao.radius, distanceExponent: 1, thickness: fx.ao.thickness, scale: fx.ao.scale, samples: 16, distanceFallOff: fx.ao.distanceFalloff, screenSpaceRadius: false });
       a.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });

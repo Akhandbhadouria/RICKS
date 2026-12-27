@@ -1,0 +1,226 @@
+{
+ "title": "Can You Keep a Snake Out of Your Tent?",
+ "premise": "Every defence is built against a snake coming in, but the J-shaped tracks show snakes going out.",
+ "stakes": {
+  "line": 2,
+  "hero": "you, a camper alone in the desert",
+  "at_risk": "your bed, your last water, a bite",
+  "urgency": "one more night, more tracks every morning"
+ },
+ "big_question": {
+  "question": "How does it get past everything?",
+  "asked": 1,
+  "answered": 16
+ },
+ "head_fake": {
+  "expected": "the ditch finally works",
+  "setup": 11,
+  "actual": "the snake is stopped by the water on your side",
+  "turn": 13
+ },
+ "rehooks": [
+  {
+   "line": 7,
+   "closes": "does rope help?",
+   "opens": "then what does?"
+  },
+  {
+   "line": 9,
+   "closes": "does height help?",
+   "opens": "how can tracks start under you?"
+  },
+  {
+   "line": 17,
+   "closes": "who made the tracks?",
+   "opens": "where did they come from?"
+  }
+ ],
+ "turns": [
+  4,
+  7,
+  9,
+  11,
+  13,
+  16,
+  20,
+  22
+ ],
+ "mechanism": {
+  "lines": [
+   15,
+   19
+  ],
+  "simile": "marks like the letter J"
+ },
+ "mocker": {
+  "line": 5,
+  "says": "Snakes never cross a rope, kid."
+ },
+ "dialogue_lines": [
+  5
+ ],
+ "plant_payoff": [
+  "track",
+  "rope circle",
+  "hook"
+ ],
+ "exaggeration": "a birth inside a sleeping bag, and babies leaving a few each night",
+ "facts": [
+  {
+   "claim": "the hook of the J points in the direction of travel",
+   "sources": [
+    "https://www.nps.gov/deva/learn/nature/sidewinder.htm",
+    "https://reptilesofaz.org/?p=226"
+   ]
+  },
+  {
+   "claim": "up to 18 live babies, first week in the burrow",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Crotalus_cerastes",
+    "https://animaldiversity.org/accounts/Crotalus_cerastes"
+   ]
+  },
+  {
+   "claim": "snakes cross ropes",
+   "sources": [
+    "https://www.pressreader.com/usa/the-arizona-republic/20200330/281526523155301",
+    "https://biologyinsights.com/does-rope-keep-snakes-away-the-science-explained/"
+   ]
+  }
+ ],
+ "simplified": "Sources disagree on how long the mother stays (hours to about a week); here she is still there.",
+ "beats": [
+  {
+   "line": 1,
+   "show": "face, then the first track beside the tent",
+   "camera": "close-up f0, pull back on 'tent'",
+   "hide": "which way the hooks point"
+  },
+  {
+   "line": 2,
+   "show": "dunes, tent, long wavy track",
+   "camera": "crane up",
+   "hide": "the direction"
+  },
+  {
+   "line": 3,
+   "show": "zip runs down",
+   "camera": "close on the zip",
+   "hide": "the coin-sized hole"
+  },
+  {
+   "line": 4,
+   "show": "two tracks, low sun",
+   "camera": "low pull-back",
+   "hide": ""
+  },
+  {
+   "line": 5,
+   "show": "cowboy laughs and throws the rope",
+   "camera": "medium on both",
+   "hide": ""
+  },
+  {
+   "line": 6,
+   "show": "rope circle closes",
+   "camera": "from above",
+   "hide": ""
+  },
+  {
+   "line": 7,
+   "show": "four tracks over the rope",
+   "camera": "slide along the rope",
+   "hide": "the direction"
+  },
+  {
+   "line": 8,
+   "show": "tent hangs between two trees and swings, night",
+   "camera": "wide",
+   "hide": ""
+  },
+  {
+   "line": 9,
+   "show": "tracks begin under the hanging feet",
+   "camera": "look down",
+   "hide": ""
+  },
+  {
+   "line": 10,
+   "show": "digging, last water poured",
+   "camera": "follow the water",
+   "hide": ""
+  },
+  {
+   "line": 11,
+   "show": "still night, moon in the ditch",
+   "camera": "slow orbit",
+   "hide": ""
+  },
+  {
+   "line": 12,
+   "show": "tiny snake at the water",
+   "camera": "push in",
+   "hide": "which side"
+  },
+  {
+   "line": 13,
+   "show": "pull back: it is inside the ring",
+   "camera": "crane up",
+   "hide": ""
+  },
+  {
+   "line": 14,
+   "show": "his face",
+   "camera": "close-up",
+   "hide": ""
+  },
+  {
+   "line": 15,
+   "show": "a J in the sand, the hook",
+   "camera": "macro",
+   "hide": ""
+  },
+  {
+   "line": 16,
+   "show": "every hook points out",
+   "camera": "fast crane up",
+   "hide": ""
+  },
+  {
+   "line": 17,
+   "show": "babies drop through the coin-sized hole (memory)",
+   "camera": "under the tent",
+   "hide": ""
+  },
+  {
+   "line": 18,
+   "show": "mother and babies in a burrow, cutaway",
+   "camera": "macro",
+   "hide": ""
+  },
+  {
+   "line": 19,
+   "show": "the sleeping bag",
+   "camera": "turn into the tent",
+   "hide": ""
+  },
+  {
+   "line": 20,
+   "show": "bag shakes behind him",
+   "camera": "over his shoulder",
+   "hide": ""
+  },
+  {
+   "line": 21,
+   "show": "runs barefoot over the dune",
+   "camera": "follow",
+   "hide": ""
+  },
+  {
+   "line": 22,
+   "show": "cowboy asleep in his rope circle, hooks lead to his boots",
+   "camera": "end aerial",
+   "hide": ""
+  }
+ ]
+}

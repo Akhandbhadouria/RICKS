@@ -35,7 +35,7 @@ dist/
 # heavy, regenerable or private (the same policy as scripts/package.sh)
 shorts/*/sfx_cache/
 shorts/*/take_*.wav
-shorts/*/youtube_uploaded.json
+shorts/*/youtube*_uploaded.json
 public/*
 !public/vox/
 experiments/

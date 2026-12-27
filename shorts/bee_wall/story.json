@@ -1,0 +1,250 @@
+{
+  "title": "Can You Sleep Next to 80,000 Bees?",
+  "idea": {
+    "personal": "your own bed and pillow: something alive in the bedroom wall, a hand's width from your head",
+    "specific": "80,000 bees and seven feet of honeycomb, the size of a real hive found in a Florida bathroom wall"
+  },
+  "first_second": "you in bed, and right behind the pillow the wall glows from inside with a huge crawling hive (a see-through cutaway)",
+  "first_trouble": {
+    "line": 2,
+    "word": "squeezes",
+    "what": "the first bee gets out through a crack beside the pillow"
+  },
+  "premise": "A honeybee colony settles wherever its queen's scent is, so 80,000 bees leave the wall and settle on the person she landed on.",
+  "stakes": {
+    "line": 2,
+    "hero": "you, the tenant in the bed",
+    "at_risk": "your face, your bed and your home, with 80,000 stinging insects loose in the room",
+    "urgency": "the first one is out tonight and the rest are right behind it"
+  },
+  "big_question": {
+    "question": "How do you get 80,000 bees out, and why do they keep coming back to you?",
+    "asked": 1,
+    "answered": 16
+  },
+  "head_fake": {
+    "expected": "all the bees are in the box and it is over",
+    "setup": 11,
+    "actual": "the landlord opens the lid, and they ignore him and return to you",
+    "turn": 13
+  },
+  "rehooks": [
+    {
+      "line": 3,
+      "closes": "the crack is taped",
+      "opens": "they have another way out"
+    },
+    {
+      "line": 6,
+      "closes": "the heat works on the wall",
+      "opens": "honey floods the room and calls more bees"
+    },
+    {
+      "line": 9,
+      "closes": "what is behind the wall",
+      "opens": "how do you move something this big"
+    },
+    {
+      "line": 13,
+      "closes": "the box is shut",
+      "opens": "they are free, and they want you"
+    },
+    {
+      "line": 18,
+      "closes": "why they came back",
+      "opens": "where is the queen"
+    }
+  ],
+  "turns": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    18,
+    19,
+    21
+  ],
+  "mechanism": {
+    "lines": [
+      16,
+      18
+    ],
+    "simile": "the scent that says: this is home"
+  },
+  "mocker": {
+    "line": 4,
+    "says": "Then they owe me rent."
+  },
+  "dialogue_lines": [
+    4
+  ],
+  "plant_payoff": [
+    "80,000: in the first and the last sentence",
+    "living in the wall / owe me rent / tenants -> have just moved in",
+    "line 10: bees rain down on your face -> the queen has been on the chin since then"
+  ],
+  "exaggeration": "one tenant with a hammer and a vacuum cleaner clears a whole colony by himself, and all 80,000 settle on one chin (real bee beards use fewer bees and a caged queen)",
+  "facts": [
+    {
+      "claim": "a hive of up to 80,000 bees, seven feet tall, was found inside a house wall",
+      "sources": [
+        "https://www.boston.com/news/2021/12/16/couple-finds-80000-honeybees-shower-wall/",
+        "https://www.fox5ny.com/news/7-foot-beehive-removed-from-st-petersburg-home-revealing-100-pounds-of-honey-behind-bathroom-wall"
+      ]
+    },
+    {
+      "claim": "honeycomb wax goes soft in strong heat (from about 43 C) and the comb can collapse",
+      "sources": [
+        "https://www.dadant.com/what-is-comb-collapse-and-how-to-prevent-it/",
+        "https://region.com.au/summers-scorching-sting-kills-bees-tests-their-keepers/196005/"
+      ]
+    },
+    {
+      "claim": "honey in a wall attracts bees from other colonies",
+      "sources": [
+        "https://apa.lsu.edu/departments/entomology/assets/pub2874removingbees.pdf",
+        "https://fieldreport.caes.uga.edu/publications/C824/honey-bee-swarms-and-bees-in-walls/"
+      ]
+    },
+    {
+      "claim": "bees are removed from walls alive with a gentle vacuum",
+      "sources": [
+        "https://apa.lsu.edu/departments/entomology/assets/pub2874removingbees.pdf",
+        "https://extension.oregonstate.edu/es/podcast/pollination-podcast/202-moyer-getting-bees-out-walls"
+      ]
+    },
+    {
+      "claim": "the colony gathers and stays where it smells its queen",
+      "sources": [
+        "https://extensionpubs.unl.edu/publication/g2225/2013/html/view",
+        "https://repository.rothamsted.ac.uk/item/8w1yz/pheromones-of-queen-honeybee-apis-mellifera-l-which-enable-her-workers-to-follow-her-when-swarming"
+      ]
+    },
+    {
+      "claim": "a queen at the chin makes the swarm settle there as a bee beard",
+      "sources": [
+        "https://extensionpubs.unl.edu/publication/g2225/2013/html/view",
+        "https://www.wikipedia.org/wiki/Bee_swarm"
+      ]
+    }
+  ],
+  "simplified": "The tenant, the landlord, the order of the fixes and the ending are invented. Reports of the Florida hive give 60,000 to 80,000 bees. A second scent from the workers also helps a swarm gather. Real removal is a job for a beekeeper: say so in the description.",
+  "beats": [
+    {
+      "line": 1,
+      "show": "you in bed, eyes open; behind the pillow the hive glows and crawls inside the wall",
+      "camera": "close-up of the face with the hive right behind it, f0",
+      "hide": "that the colony follows one single bee"
+    },
+    {
+      "line": 2,
+      "show": "one bee squeezes out of a crack beside your ear",
+      "camera": "macro on the crack"
+    },
+    {
+      "line": 3,
+      "show": "tape over the crack; bees pour out of the light switch",
+      "camera": "whip along the wall from crack to switch"
+    },
+    {
+      "line": 4,
+      "show": "landlord in the doorway in a dressing gown, laughing; a bee on your nose",
+      "camera": "medium two-shot, he is higher in frame"
+    },
+    {
+      "line": 5,
+      "show": "you turn the heater to full, both of you sweating",
+      "camera": "low angle past the glowing heater"
+    },
+    {
+      "line": 6,
+      "show": "the wall bulges, honey runs over the wallpaper and the pillow",
+      "camera": "slow push along the honey"
+    },
+    {
+      "line": 7,
+      "show": "dawn; a dark ribbon of strange bees flies in through the window",
+      "camera": "pull back through the window to the street"
+    },
+    {
+      "line": 8,
+      "show": "hammer blow, plaster cracks",
+      "camera": "follow the hammer into the wall"
+    },
+    {
+      "line": 9,
+      "show": "the whole seven-foot comb hangs open, alive",
+      "camera": "crane up from the floor to the top of the comb",
+      "hide": "no bee may look different from the others"
+    },
+    {
+      "line": 10,
+      "show": "dust, honey and bees fall on your face, you wipe your eyes",
+      "camera": "close-up of the face, chin just out of frame",
+      "hide": "the queen landing on the chin: she may only be one of many bees"
+    },
+    {
+      "line": 11,
+      "show": "vacuum hose, bees slide in, the lid shuts",
+      "camera": "orbit round the box"
+    },
+    {
+      "line": 12,
+      "show": "you lie down on the bed, empty quiet room",
+      "camera": "still wide",
+      "hide": "that one bee is left on you"
+    },
+    {
+      "line": 13,
+      "show": "the landlord lifts the lid with one finger, pencil behind his ear",
+      "camera": "slow push to the lid, then the burst"
+    },
+    {
+      "line": 14,
+      "show": "the swarm splits round him and turns to you",
+      "camera": "fly with the swarm from the box to your face"
+    },
+    {
+      "line": 15,
+      "show": "your face, bees in the air all around",
+      "camera": "close-up, camera from the nose up",
+      "hide": "the chin"
+    },
+    {
+      "line": 16,
+      "show": "the swarm in the room bends like smoke toward one point",
+      "camera": "glide through the swarm",
+      "hide": "the point itself is you"
+    },
+    {
+      "line": 18,
+      "show": "you search comb, box, pillow; empty hands",
+      "camera": "one move over the three places",
+      "hide": "the chin, by hand, scarf of shadow or framing"
+    },
+    {
+      "line": 19,
+      "show": "silence; your eyes look down",
+      "camera": "close-up from the nose up",
+      "hide": "the chin"
+    },
+    {
+      "line": 20,
+      "show": "you walk to the mirror from behind",
+      "camera": "follow over the shoulder",
+      "hide": "the reflection"
+    },
+    {
+      "line": 21,
+      "show": "in the mirror a beard of 80,000 bees, the long queen in the middle, the landlord behind you with his notebook",
+      "camera": "push into the mirror, ends in the framing of the first shot"
+    }
+  ]
+}

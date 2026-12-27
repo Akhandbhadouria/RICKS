@@ -1,0 +1,1602 @@
+[
+ {
+  "f": 0,
+  "sound": "own/storm",
+  "dur": 12,
+  "loop": 76.1,
+  "db": -40,
+  "fade_in": 0.1,
+  "fade_out": 0.6,
+  "note": "the air of a quiet room"
+ },
+ {
+  "f": 0,
+  "sound": "own/saw",
+  "db": -13,
+  "note": "the saw goes to and fro",
+  "seed": 0,
+  "rate": 0.96,
+  "dur": 0.26
+ },
+ {
+  "f": 7,
+  "sound": "own/saw",
+  "db": -13,
+  "note": "the saw goes to and fro",
+  "seed": 1,
+  "rate": 1.08,
+  "dur": 0.26
+ },
+ {
+  "f": 15,
+  "sound": "own/saw",
+  "db": -13,
+  "note": "the saw goes to and fro",
+  "seed": 2,
+  "rate": 0.96,
+  "dur": 0.26
+ },
+ {
+  "f": 22,
+  "sound": "own/saw",
+  "db": -13,
+  "note": "the saw goes to and fro",
+  "seed": 3,
+  "rate": 1.08,
+  "dur": 0.26
+ },
+ {
+  "f": 22,
+  "sound": "own/thunk",
+  "db": -10,
+  "note": "a leg topples",
+  "seed": 0,
+  "rate": 1.35,
+  "pan": -0.25
+ },
+ {
+  "f": 27,
+  "sound": "own/thunk",
+  "db": -10,
+  "note": "a leg topples",
+  "seed": 1,
+  "rate": 1.4300000000000002,
+  "pan": 0.25
+ },
+ {
+  "f": 30,
+  "sound": "own/saw",
+  "db": -13,
+  "note": "the saw goes to and fro",
+  "seed": 4,
+  "rate": 0.96,
+  "dur": 0.26
+ },
+ {
+  "f": 32,
+  "sound": "own/thunk",
+  "db": -10,
+  "note": "a leg topples",
+  "seed": 2,
+  "rate": 1.51,
+  "pan": -0.25
+ },
+ {
+  "f": 37,
+  "sound": "own/thunk",
+  "db": -10,
+  "note": "a leg topples",
+  "seed": 3,
+  "rate": 1.59,
+  "pan": 0.25
+ },
+ {
+  "f": 54,
+  "sound": "own/swell",
+  "db": -18,
+  "note": "will it fall?",
+  "dur": 0.5
+ },
+ {
+  "f": 64,
+  "sound": "own/hum",
+  "db": -17,
+  "note": "it hangs",
+  "dur": 0.9,
+  "rate": 1.3
+ },
+ {
+  "f": 78,
+  "sound": "own/cloth",
+  "db": -17,
+  "note": "arms up",
+  "seed": 1
+ },
+ {
+  "f": 99,
+  "sound": "own/tremble",
+  "db": -10,
+  "note": "the nun comes up",
+  "dur": 1.4
+ },
+ {
+  "f": 127,
+  "sound": "own/clink",
+  "db": -19,
+  "note": "the case",
+  "rate": 0.7
+ },
+ {
+  "f": 154,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "she moves out",
+  "seed": 0,
+  "pan": -0.38
+ },
+ {
+  "f": 164,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "she moves out",
+  "seed": 1,
+  "pan": -0.21999999999999997
+ },
+ {
+  "f": 174,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "she moves out",
+  "seed": 2,
+  "pan": -0.38
+ },
+ {
+  "f": 184,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "she moves out",
+  "seed": 3,
+  "pan": -0.21999999999999997
+ },
+ {
+  "f": 187,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "back to him",
+  "dur": 0.6
+ },
+ {
+  "f": 195,
+  "sound": "own/hum",
+  "dur": 12,
+  "loop": 1.8,
+  "db": -20,
+  "fade_in": 0.15,
+  "fade_out": 0.2,
+  "note": "the two bars push",
+  "rate": 1.2
+ },
+ {
+  "f": 224,
+  "sound": "own/boing",
+  "db": -16,
+  "note": "apart",
+  "rate": 1.3,
+  "seed": 1
+ },
+ {
+  "f": 237,
+  "sound": "own/cloth",
+  "db": -17,
+  "note": "together again",
+  "seed": 2
+ },
+ {
+  "f": 241,
+  "sound": "own/boing",
+  "db": -15,
+  "note": "and apart",
+  "rate": 1.45,
+  "seed": 2
+ },
+ {
+  "f": 266,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets in the floor",
+  "seed": 0,
+  "rate": 0.95
+ },
+ {
+  "f": 269,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets in the floor",
+  "seed": 1,
+  "rate": 0.99
+ },
+ {
+  "f": 271,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets in the floor",
+  "seed": 2,
+  "rate": 1.03
+ },
+ {
+  "f": 274,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets in the floor",
+  "seed": 3,
+  "rate": 1.0699999999999998
+ },
+ {
+  "f": 276,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets in the floor",
+  "seed": 4,
+  "rate": 1.1099999999999999
+ },
+ {
+  "f": 279,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets in the floor",
+  "seed": 5,
+  "rate": 1.15
+ },
+ {
+  "f": 292,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets under the bed",
+  "seed": 6,
+  "rate": 1.1
+ },
+ {
+  "f": 295,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets under the bed",
+  "seed": 7,
+  "rate": 1.1400000000000001
+ },
+ {
+  "f": 297,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets under the bed",
+  "seed": 8,
+  "rate": 1.1800000000000002
+ },
+ {
+  "f": 300,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets under the bed",
+  "seed": 9,
+  "rate": 1.2200000000000002
+ },
+ {
+  "f": 302,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets under the bed",
+  "seed": 10,
+  "rate": 1.26
+ },
+ {
+  "f": 305,
+  "sound": "own/snap",
+  "db": -13,
+  "note": "magnets under the bed",
+  "seed": 11,
+  "rate": 1.3
+ },
+ {
+  "f": 326,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "over to the brother",
+  "dur": 0.6,
+  "seed": 1
+ },
+ {
+  "f": 342,
+  "sound": "own/cloth",
+  "db": -15,
+  "note": "popcorn shakes",
+  "seed": 3
+ },
+ {
+  "f": 348,
+  "sound": "own/cloth",
+  "db": -15,
+  "note": "popcorn shakes",
+  "seed": 4
+ },
+ {
+  "f": 354,
+  "sound": "own/cloth",
+  "db": -15,
+  "note": "popcorn shakes",
+  "seed": 5
+ },
+ {
+  "f": 384,
+  "sound": "own/tap",
+  "db": -14,
+  "note": "he stamps",
+  "seed": 3
+ },
+ {
+  "f": 405,
+  "sound": "own/hum",
+  "dur": 12,
+  "loop": 3.3666666666666667,
+  "db": -17,
+  "fade_in": 0.15,
+  "fade_out": 0.1,
+  "note": "the magnets carry it"
+ },
+ {
+  "f": 410,
+  "sound": "own/swell",
+  "db": -15,
+  "note": "up",
+  "dur": 0.5,
+  "seed": 1
+ },
+ {
+  "f": 444,
+  "sound": "own/whoosh",
+  "db": -13,
+  "note": "sideways",
+  "dur": 0.6,
+  "seed": 2
+ },
+ {
+  "f": 450,
+  "sound": "own/creak",
+  "db": -14,
+  "note": "the frame groans",
+  "dur": 0.6
+ },
+ {
+  "f": 469,
+  "sound": "own/whoosh",
+  "db": -11,
+  "note": "over",
+  "dur": 0.5,
+  "seed": 3
+ },
+ {
+  "f": 506,
+  "sound": "own/thunk",
+  "db": -5,
+  "note": "it lands on him",
+  "rate": 0.72
+ },
+ {
+  "f": 506,
+  "sound": "own/deep",
+  "db": -8,
+  "note": "the floor",
+  "dur": 0.8
+ },
+ {
+  "f": 511,
+  "sound": "own/boing",
+  "db": -14,
+  "note": "the springs",
+  "seed": 3
+ },
+ {
+  "f": 539,
+  "sound": "own/tap",
+  "db": -15,
+  "note": "his hand",
+  "seed": 4
+ },
+ {
+  "f": 577,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "to the stool",
+  "dur": 0.6,
+  "seed": 4
+ },
+ {
+  "f": 598,
+  "sound": "own/hum",
+  "dur": 12,
+  "loop": 0.8666666666666667,
+  "db": -21,
+  "fade_in": 0.1,
+  "fade_out": 0.1,
+  "note": "it hovers",
+  "rate": 1.4
+ },
+ {
+  "f": 626,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "it slips",
+  "dur": 0.35,
+  "seed": 5
+ },
+ {
+  "f": 634,
+  "sound": "own/snap",
+  "db": -8,
+  "note": "it turns and sticks",
+  "seed": 2
+ },
+ {
+  "f": 644,
+  "sound": "own/tap",
+  "db": -13,
+  "note": "one ball",
+  "rate": 0.8,
+  "seed": 1
+ },
+ {
+  "f": 647,
+  "sound": "own/tap",
+  "db": -14,
+  "note": "and one on top",
+  "rate": 0.95,
+  "seed": 2
+ },
+ {
+  "f": 670,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "it rolls",
+  "dur": 0.35,
+  "seed": 6
+ },
+ {
+  "f": 678,
+  "sound": "own/whoosh",
+  "db": -14,
+  "note": "the bed turns back",
+  "dur": 0.6,
+  "seed": 7
+ },
+ {
+  "f": 682,
+  "sound": "own/thunk",
+  "db": -12,
+  "note": "the ball drops",
+  "rate": 1.6,
+  "seed": 5
+ },
+ {
+  "f": 692,
+  "sound": "own/thunk",
+  "db": -16,
+  "note": "and bounces",
+  "rate": 1.8,
+  "seed": 6
+ },
+ {
+  "f": 692,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "it swings level",
+  "dur": 0.5,
+  "seed": 1
+ },
+ {
+  "f": 704,
+  "sound": "own/rope",
+  "db": -12,
+  "note": "a cable is pulled tight",
+  "seed": 0,
+  "dur": 0.4
+ },
+ {
+  "f": 710,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "the hook",
+  "seed": 0,
+  "rate": 1.1
+ },
+ {
+  "f": 712,
+  "sound": "own/rope",
+  "db": -12,
+  "note": "a cable is pulled tight",
+  "seed": 1,
+  "dur": 0.4
+ },
+ {
+  "f": 718,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "the hook",
+  "seed": 1,
+  "rate": 1.1
+ },
+ {
+  "f": 723,
+  "sound": "own/rope",
+  "db": -12,
+  "note": "a cable is pulled tight",
+  "seed": 2,
+  "dur": 0.4
+ },
+ {
+  "f": 729,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "the hook",
+  "seed": 2,
+  "rate": 1.1
+ },
+ {
+  "f": 733,
+  "sound": "own/rope",
+  "db": -12,
+  "note": "a cable is pulled tight",
+  "seed": 3,
+  "dur": 0.4
+ },
+ {
+  "f": 739,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "the hook",
+  "seed": 3,
+  "rate": 1.1
+ },
+ {
+  "f": 744,
+  "sound": "own/thunk",
+  "db": -12,
+  "note": "he shoves it",
+  "rate": 1.2,
+  "seed": 7
+ },
+ {
+  "f": 754,
+  "sound": "own/twang",
+  "db": -19,
+  "note": "the cables hold",
+  "rate": 0.7,
+  "dur": 0.6
+ },
+ {
+  "f": 774,
+  "sound": "own/cloth",
+  "db": -16,
+  "note": "he cheers",
+  "seed": 6
+ },
+ {
+  "f": 796,
+  "sound": "own/boing",
+  "db": -17,
+  "note": "into bed",
+  "rate": 0.9,
+  "seed": 4
+ },
+ {
+  "f": 802,
+  "sound": "night/crickets",
+  "dur": 12,
+  "loop": 5.5,
+  "db": -31,
+  "fade_in": 0.4,
+  "fade_out": 0.4,
+  "note": "night outside"
+ },
+ {
+  "f": 827,
+  "sound": "own/cloth",
+  "db": -13,
+  "note": "he rolls over",
+  "seed": 7
+ },
+ {
+  "f": 837,
+  "sound": "own/creak",
+  "db": -12,
+  "note": "the bed rocks",
+  "dur": 0.7,
+  "seed": 2,
+  "pan": -0.25
+ },
+ {
+  "f": 853,
+  "sound": "own/brook",
+  "db": -17,
+  "note": "a boat",
+  "dur": 1.2
+ },
+ {
+  "f": 859,
+  "sound": "own/creak",
+  "db": -12,
+  "note": "the bed rocks",
+  "dur": 0.7,
+  "seed": 3,
+  "pan": 0.25
+ },
+ {
+  "f": 879,
+  "sound": "own/tick",
+  "db": -13,
+  "note": "two o'clock",
+  "rate": 1
+ },
+ {
+  "f": 881,
+  "sound": "own/creak",
+  "db": -12,
+  "note": "the bed rocks",
+  "dur": 0.7,
+  "seed": 4,
+  "pan": -0.25
+ },
+ {
+  "f": 887,
+  "sound": "own/tick",
+  "db": -13,
+  "note": "two o'clock",
+  "rate": 0.86
+ },
+ {
+  "f": 895,
+  "sound": "own/tick",
+  "db": -13,
+  "note": "two o'clock",
+  "rate": 1
+ },
+ {
+  "f": 903,
+  "sound": "own/creak",
+  "db": -12,
+  "note": "the bed rocks",
+  "dur": 0.7,
+  "seed": 5,
+  "pan": 0.25
+ },
+ {
+  "f": 903,
+  "sound": "own/tick",
+  "db": -13,
+  "note": "two o'clock",
+  "rate": 0.86
+ },
+ {
+  "f": 911,
+  "sound": "own/tick",
+  "db": -13,
+  "note": "two o'clock",
+  "rate": 1
+ },
+ {
+  "f": 913,
+  "sound": "own/clink",
+  "db": -17,
+  "note": "the bucket",
+  "rate": 0.55
+ },
+ {
+  "f": 964,
+  "sound": "own/slither",
+  "db": -10,
+  "note": "the sheet slides in",
+  "dur": 1
+ },
+ {
+  "f": 965,
+  "sound": "own/creak",
+  "db": -16,
+  "note": "and back",
+  "dur": 0.7,
+  "seed": 7
+ },
+ {
+  "f": 994,
+  "sound": "own/pan",
+  "db": -17,
+  "note": "it lies flat",
+  "rate": 0.6,
+  "dur": 0.8
+ },
+ {
+  "f": 1025,
+  "sound": "own/tap",
+  "db": -13,
+  "note": "it will not hold",
+  "rate": 1.2,
+  "seed": 5
+ },
+ {
+  "f": 1037,
+  "sound": "own/clink",
+  "db": -18,
+  "note": "nothing",
+  "rate": 0.8,
+  "seed": 3
+ },
+ {
+  "f": 1066,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "the bed swings",
+  "dur": 0.7,
+  "seed": 8
+ },
+ {
+  "f": 1096,
+  "sound": "own/swirl",
+  "db": -12,
+  "note": "the currents turn",
+  "dur": 2.1666666666666665
+ },
+ {
+  "f": 1161,
+  "sound": "own/deep",
+  "db": -13,
+  "note": "still",
+  "dur": 0.6,
+  "seed": 1
+ },
+ {
+  "f": 1175,
+  "sound": "night/crickets",
+  "dur": 12,
+  "loop": 5.266666666666667,
+  "db": -29,
+  "fade_in": 0.4,
+  "fade_out": 0.4,
+  "note": "night outside"
+ },
+ {
+  "f": 1183,
+  "sound": "own/boing",
+  "db": -20,
+  "note": "to bed",
+  "rate": 0.85,
+  "seed": 5,
+  "dur": 0.5
+ },
+ {
+  "f": 1207,
+  "sound": "own/tick",
+  "db": -19,
+  "note": "only the clock",
+  "rate": 1
+ },
+ {
+  "f": 1216,
+  "sound": "own/tick",
+  "db": -19,
+  "note": "only the clock",
+  "rate": 0.86
+ },
+ {
+  "f": 1225,
+  "sound": "own/tick",
+  "db": -19,
+  "note": "only the clock",
+  "rate": 1
+ },
+ {
+  "f": 1230,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "they fly in",
+  "dur": 0.5,
+  "seed": 8
+ },
+ {
+  "f": 1242,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "a spoon sticks",
+  "seed": 0,
+  "rate": 1.1,
+  "pan": -0.3,
+  "dur": 0.4
+ },
+ {
+  "f": 1245,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "a spoon sticks",
+  "seed": 1,
+  "rate": 1.1500000000000001,
+  "pan": -0.21999999999999997,
+  "dur": 0.4
+ },
+ {
+  "f": 1248,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "a spoon sticks",
+  "seed": 2,
+  "rate": 1.2000000000000002,
+  "pan": -0.13999999999999999,
+  "dur": 0.4
+ },
+ {
+  "f": 1251,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "a spoon sticks",
+  "seed": 3,
+  "rate": 1.25,
+  "pan": -0.06,
+  "dur": 0.4
+ },
+ {
+  "f": 1254,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "a spoon sticks",
+  "seed": 4,
+  "rate": 1.3,
+  "pan": 0.020000000000000018,
+  "dur": 0.4
+ },
+ {
+  "f": 1257,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "a spoon sticks",
+  "seed": 5,
+  "rate": 1.35,
+  "pan": 0.10000000000000003,
+  "dur": 0.4
+ },
+ {
+  "f": 1260,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "a spoon sticks",
+  "seed": 6,
+  "rate": 1.4000000000000001,
+  "pan": 0.18,
+  "dur": 0.4
+ },
+ {
+  "f": 1263,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "a spoon sticks",
+  "seed": 7,
+  "rate": 1.4500000000000002,
+  "pan": 0.26000000000000006,
+  "dur": 0.4
+ },
+ {
+  "f": 1264,
+  "sound": "own/whoosh",
+  "db": -16,
+  "note": "the keys",
+  "dur": 0.35,
+  "seed": 9
+ },
+ {
+  "f": 1275,
+  "sound": "own/keyring",
+  "db": -9,
+  "note": "the keys hang"
+ },
+ {
+  "f": 1301,
+  "sound": "own/whoosh",
+  "db": -12,
+  "note": "the pan",
+  "dur": 0.45,
+  "seed": 10,
+  "rate": 0.85
+ },
+ {
+  "f": 1315,
+  "sound": "own/pan",
+  "db": -8,
+  "note": "beside his head"
+ },
+ {
+  "f": 1320,
+  "sound": "own/boing",
+  "db": -15,
+  "note": "he jumps up",
+  "seed": 6
+ },
+ {
+  "f": 1337,
+  "sound": "own/slither",
+  "db": -11,
+  "note": "the plate goes in",
+  "dur": 1.0333333333333334,
+  "rate": 0.85,
+  "seed": 1
+ },
+ {
+  "f": 1339,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "he shoves",
+  "seed": 0,
+  "pan": 0.21999999999999997
+ },
+ {
+  "f": 1348,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "he shoves",
+  "seed": 1,
+  "pan": 0.38
+ },
+ {
+  "f": 1368,
+  "sound": "own/snap",
+  "db": -9,
+  "note": "it sits",
+  "rate": 0.7
+ },
+ {
+  "f": 1380,
+  "sound": "own/clink",
+  "db": -13,
+  "note": "spoons fall",
+  "seed": 9,
+  "rate": 0.9,
+  "dur": 0.35
+ },
+ {
+  "f": 1382,
+  "sound": "own/clink",
+  "db": -13,
+  "note": "spoons fall",
+  "seed": 10,
+  "rate": 0.9500000000000001,
+  "dur": 0.35
+ },
+ {
+  "f": 1384,
+  "sound": "own/clink",
+  "db": -13,
+  "note": "spoons fall",
+  "seed": 11,
+  "rate": 1,
+  "dur": 0.35
+ },
+ {
+  "f": 1387,
+  "sound": "own/clink",
+  "db": -13,
+  "note": "spoons fall",
+  "seed": 12,
+  "rate": 1.05,
+  "dur": 0.35
+ },
+ {
+  "f": 1389,
+  "sound": "own/clink",
+  "db": -13,
+  "note": "spoons fall",
+  "seed": 13,
+  "rate": 1.1,
+  "dur": 0.35
+ },
+ {
+  "f": 1391,
+  "sound": "own/clink",
+  "db": -13,
+  "note": "spoons fall",
+  "seed": 14,
+  "rate": 1.15,
+  "dur": 0.35
+ },
+ {
+  "f": 1393,
+  "sound": "own/clink",
+  "db": -13,
+  "note": "spoons fall",
+  "seed": 15,
+  "rate": 1.2000000000000002,
+  "dur": 0.35
+ },
+ {
+  "f": 1397,
+  "sound": "own/keyring",
+  "db": -13,
+  "note": "keys fall",
+  "seed": 2
+ },
+ {
+  "f": 1401,
+  "sound": "own/tap",
+  "db": -14,
+  "note": "he runs",
+  "seed": 0,
+  "pan": 0.26999999999999996
+ },
+ {
+  "f": 1402,
+  "sound": "own/pan",
+  "db": -12,
+  "note": "the pan falls",
+  "rate": 0.9,
+  "dur": 0.8,
+  "seed": 1
+ },
+ {
+  "f": 1406,
+  "sound": "own/tap",
+  "db": -14,
+  "note": "he runs",
+  "seed": 1,
+  "pan": 0.43
+ },
+ {
+  "f": 1411,
+  "sound": "own/tap",
+  "db": -14,
+  "note": "he runs",
+  "seed": 2,
+  "pan": 0.26999999999999996
+ },
+ {
+  "f": 1416,
+  "sound": "own/tap",
+  "db": -14,
+  "note": "he runs",
+  "seed": 3,
+  "pan": 0.43
+ },
+ {
+  "f": 1421,
+  "sound": "own/tap",
+  "db": -14,
+  "note": "he runs",
+  "seed": 4,
+  "pan": 0.26999999999999996
+ },
+ {
+  "f": 1426,
+  "sound": "own/whoosh",
+  "db": -14,
+  "note": "he leaps",
+  "dur": 0.45,
+  "seed": 11
+ },
+ {
+  "f": 1433,
+  "sound": "own/boing",
+  "db": -7,
+  "note": "he lands",
+  "rate": 0.8,
+  "seed": 7
+ },
+ {
+  "f": 1438,
+  "sound": "own/whoosh",
+  "db": -11,
+  "note": "up he goes",
+  "dur": 0.4,
+  "seed": 12
+ },
+ {
+  "f": 1469,
+  "sound": "own/thunk",
+  "db": -6,
+  "note": "the ceiling",
+  "rate": 0.85,
+  "seed": 8
+ },
+ {
+  "f": 1471,
+  "sound": "own/fall",
+  "db": -15,
+  "note": "plaster",
+  "dur": 0.7
+ },
+ {
+  "f": 1487,
+  "sound": "own/boing",
+  "db": -13,
+  "note": "back down",
+  "seed": 8
+ },
+ {
+  "f": 1512,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "magnets on the ceiling",
+  "seed": 12,
+  "rate": 1
+ },
+ {
+  "f": 1515,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "magnets on the ceiling",
+  "seed": 13,
+  "rate": 1.04
+ },
+ {
+  "f": 1517,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "magnets on the ceiling",
+  "seed": 14,
+  "rate": 1.08
+ },
+ {
+  "f": 1520,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "magnets on the ceiling",
+  "seed": 15,
+  "rate": 1.12
+ },
+ {
+  "f": 1522,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "magnets on the ceiling",
+  "seed": 16,
+  "rate": 1.16
+ },
+ {
+  "f": 1525,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "magnets on the ceiling",
+  "seed": 17,
+  "rate": 1.2
+ },
+ {
+  "f": 1541,
+  "sound": "own/hum",
+  "dur": 12,
+  "loop": 1.0666666666666667,
+  "db": -18,
+  "fade_in": 0.2,
+  "fade_out": 0.3,
+  "note": "they push down"
+ },
+ {
+  "f": 1549,
+  "sound": "own/creak",
+  "db": -14,
+  "note": "the bed sinks",
+  "dur": 0.5,
+  "seed": 9
+ },
+ {
+  "f": 1561,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "to the lever",
+  "seed": 0,
+  "pan": 0.21999999999999997
+ },
+ {
+  "f": 1569,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "to the lever",
+  "seed": 1,
+  "pan": 0.38
+ },
+ {
+  "f": 1581,
+  "sound": "own/lever",
+  "db": -7,
+  "note": "the lever"
+ },
+ {
+  "f": 1603,
+  "sound": "own/swell",
+  "db": -15,
+  "note": "the bed lifts",
+  "dur": 0.6,
+  "seed": 2
+ },
+ {
+  "f": 1615,
+  "sound": "own/sweep",
+  "db": -12,
+  "note": "he sweeps",
+  "seed": 0,
+  "pan": 0
+ },
+ {
+  "f": 1623,
+  "sound": "own/sweep",
+  "db": -12,
+  "note": "he sweeps",
+  "seed": 1,
+  "pan": 0.2
+ },
+ {
+  "f": 1636,
+  "sound": "own/clink",
+  "db": -17,
+  "note": "the spoons go",
+  "seed": 4
+ },
+ {
+  "f": 1644,
+  "sound": "own/creak",
+  "db": -16,
+  "note": "down again",
+  "dur": 0.6,
+  "seed": 10
+ },
+ {
+  "f": 1658,
+  "sound": "night/crickets",
+  "dur": 12,
+  "loop": 8.766666666666667,
+  "db": -31,
+  "fade_in": 0.4,
+  "fade_out": 0.4,
+  "note": "night outside"
+ },
+ {
+  "f": 1676,
+  "sound": "own/boing",
+  "db": -18,
+  "note": "into bed",
+  "rate": 0.9,
+  "seed": 9,
+  "dur": 0.6
+ },
+ {
+  "f": 1717,
+  "sound": "own/hum",
+  "db": -21,
+  "note": "he floats",
+  "dur": 1.2,
+  "rate": 1.2
+ },
+ {
+  "f": 1719,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "little steps",
+  "seed": 0,
+  "pan": 0.21999999999999997
+ },
+ {
+  "f": 1727,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "little steps",
+  "seed": 1,
+  "pan": 0.38
+ },
+ {
+  "f": 1762,
+  "sound": "own/cloth",
+  "db": -18,
+  "note": "please",
+  "seed": 8
+ },
+ {
+  "f": 1808,
+  "sound": "own/cloth",
+  "db": -17,
+  "note": "he leans back",
+  "seed": 9
+ },
+ {
+  "f": 1835,
+  "sound": "own/tap",
+  "db": -15,
+  "note": "he sneaks",
+  "seed": 0,
+  "pan": 0.26999999999999996
+ },
+ {
+  "f": 1846,
+  "sound": "own/tap",
+  "db": -15,
+  "note": "he sneaks",
+  "seed": 1,
+  "pan": 0.43
+ },
+ {
+  "f": 1857,
+  "sound": "own/tap",
+  "db": -15,
+  "note": "he sneaks",
+  "seed": 2,
+  "pan": 0.26999999999999996
+ },
+ {
+  "f": 1881,
+  "sound": "own/swell",
+  "db": -16,
+  "note": "aha",
+  "dur": 0.5,
+  "seed": 3
+ },
+ {
+  "f": 1918,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "up to the ceiling",
+  "dur": 0.6,
+  "seed": 13
+ },
+ {
+  "f": 1922,
+  "sound": "own/lever",
+  "db": -6,
+  "note": "he throws it",
+  "seed": 1
+ },
+ {
+  "f": 1933,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "they turn over",
+  "seed": 18,
+  "rate": 0.85
+ },
+ {
+  "f": 1936,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "they turn over",
+  "seed": 19,
+  "rate": 0.82
+ },
+ {
+  "f": 1939,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "they turn over",
+  "seed": 20,
+  "rate": 0.79
+ },
+ {
+  "f": 1942,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "they turn over",
+  "seed": 21,
+  "rate": 0.76
+ },
+ {
+  "f": 1945,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "they turn over",
+  "seed": 22,
+  "rate": 0.73
+ },
+ {
+  "f": 1946,
+  "sound": "own/hum",
+  "dur": 12,
+  "loop": 3.966666666666667,
+  "db": -15,
+  "fade_in": 0.5,
+  "fade_out": 0.1,
+  "note": "the pull grows",
+  "rate": 0.8
+ },
+ {
+  "f": 1948,
+  "sound": "own/snap",
+  "db": -12,
+  "note": "they turn over",
+  "seed": 23,
+  "rate": 0.7
+ },
+ {
+  "f": 1954,
+  "sound": "own/creak",
+  "db": -11,
+  "note": "the bed strains",
+  "dur": 0.9,
+  "seed": 11
+ },
+ {
+  "f": 1993,
+  "sound": "own/twang",
+  "db": -6,
+  "note": "a cable snaps",
+  "seed": 0,
+  "rate": 0.9,
+  "pan": -0.35
+ },
+ {
+  "f": 1998,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "the bed lurches",
+  "dur": 0.4,
+  "seed": 12
+ },
+ {
+  "f": 2012,
+  "sound": "own/twang",
+  "db": -6,
+  "note": "a cable snaps",
+  "seed": 1,
+  "rate": 0.99,
+  "pan": 0.35
+ },
+ {
+  "f": 2017,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "the bed lurches",
+  "dur": 0.4,
+  "seed": 13
+ },
+ {
+  "f": 2026,
+  "sound": "own/twang",
+  "db": -6,
+  "note": "a cable snaps",
+  "seed": 2,
+  "rate": 1.08,
+  "pan": -0.35
+ },
+ {
+  "f": 2031,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "the bed lurches",
+  "dur": 0.4,
+  "seed": 14
+ },
+ {
+  "f": 2041,
+  "sound": "own/twang",
+  "db": -6,
+  "note": "a cable snaps",
+  "seed": 3,
+  "rate": 1.17,
+  "pan": 0.35
+ },
+ {
+  "f": 2045,
+  "sound": "own/whoosh",
+  "db": -10,
+  "note": "up",
+  "dur": 0.45,
+  "seed": 14
+ },
+ {
+  "f": 2046,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "the bed lurches",
+  "dur": 0.4,
+  "seed": 15
+ },
+ {
+  "f": 2055,
+  "sound": "own/thunk",
+  "db": -4,
+  "note": "against the ceiling",
+  "rate": 0.7,
+  "seed": 9
+ },
+ {
+  "f": 2055,
+  "sound": "own/deep",
+  "db": -7,
+  "note": "the whole room",
+  "dur": 1,
+  "seed": 2
+ },
+ {
+  "f": 2058,
+  "sound": "own/fall",
+  "db": -15,
+  "note": "plaster",
+  "dur": 0.8,
+  "seed": 1
+ },
+ {
+  "f": 2098,
+  "sound": "own/boing",
+  "db": -17,
+  "note": "squeezed",
+  "rate": 0.7,
+  "seed": 10
+ },
+ {
+  "f": 2132,
+  "sound": "own/creak",
+  "db": -14,
+  "note": "no way out",
+  "dur": 0.7,
+  "seed": 16
+ },
+ {
+  "f": 2156,
+  "sound": "night/crickets",
+  "dur": 12,
+  "loop": 4.233333333333333,
+  "db": -33,
+  "fade_in": 0.4,
+  "fade_out": 0.5,
+  "note": "night outside"
+ },
+ {
+  "f": 2160,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "down below",
+  "dur": 0.7,
+  "seed": 15
+ },
+ {
+  "f": 2190,
+  "sound": "own/slither",
+  "db": -11,
+  "note": "a small bed is pushed in",
+  "dur": 0.7333333333333333,
+  "rate": 0.9,
+  "seed": 2
+ },
+ {
+  "f": 2192,
+  "sound": "own/tap",
+  "db": -15,
+  "note": "he pushes",
+  "seed": 0,
+  "pan": 0.21999999999999997
+ },
+ {
+  "f": 2199,
+  "sound": "own/tap",
+  "db": -15,
+  "note": "he pushes",
+  "seed": 1,
+  "pan": 0.38
+ },
+ {
+  "f": 2212,
+  "sound": "own/thunk",
+  "db": -10,
+  "note": "it stands",
+  "rate": 1.3,
+  "seed": 10
+ },
+ {
+  "f": 2233,
+  "sound": "own/boing",
+  "db": -10,
+  "note": "he jumps on",
+  "rate": 1.2,
+  "seed": 11
+ },
+ {
+  "f": 2241,
+  "sound": "own/tremble",
+  "db": -12,
+  "note": "the nun is back",
+  "dur": 1.2,
+  "seed": 1
+ },
+ {
+  "f": 2268,
+  "sound": "own/deep",
+  "db": -11,
+  "note": "the end",
+  "dur": 0.8,
+  "seed": 3
+ }
+]

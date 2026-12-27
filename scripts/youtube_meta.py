@@ -15,8 +15,8 @@ REQUIRED = ["channel", "file", "title", "description", "tags", "categoryId", "pr
 STOP = {"how", "was", "why", "could", "no", "one", "the", "a", "an", "to", "of", "is", "in", "did", "does", "what", "so"}
 
 
-def load(name):
-    p = os.path.join(ROOT, "shorts", name, "youtube.json")
+def load(name, meta="youtube"):
+    p = os.path.join(ROOT, "shorts", name, f"{meta}.json")   # a second version of a short (another language) has its own youtube_<x>.json
     with open(p, encoding="utf-8") as fh:
         return p, json.load(fh)
 
@@ -31,9 +31,9 @@ def words(s):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    path, m = load(sys.argv[1])
+    path, m = load(sys.argv[1], sys.argv[2] if len(sys.argv) == 3 else "youtube")
     bad, warn = [], []
     for k in REQUIRED:
         if k not in m:
@@ -42,6 +42,11 @@ def main():
     if not 1 <= len(t) <= 100: bad.append(f"title is {len(t)} chars (1-100)")
     if len(t) > 60: warn.append(f"title is {len(t)} chars: desktop search cuts at 60")
     if len(d.encode("utf-8")) > 5000: bad.append(f"description is {len(d.encode('utf-8'))} bytes (max 5000)")
+    if "#" in t: bad.append("title has a hashtag: it belongs in the description, the title's space is for the premise")
+    cq = m.get("comment_question", "")
+    if "TODO" in cq: bad.append("comment_question is not written yet (the pinned comment)")
+    elif not cq: warn.append("no comment_question (the pinned comment, e.g. Would you sleep here?)")
+    elif not cq.rstrip().endswith("?") or len(cq) > 80: warn.append("comment_question should be one short question (≤ 80 characters)")
     for field, s in [("title", t), ("description", d)] + [("tag", x) for x in tags]:
         if "<" in s or ">" in s: bad.append(f"{field} contains < or > (YouTube rejects them)")
     if tags_len(tags) > 500: bad.append(f"tags are {tags_len(tags)} chars in all (max 500)")

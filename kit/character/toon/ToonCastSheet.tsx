@@ -9,7 +9,7 @@ import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { local, type Face, type V3 } from "../skeleton";
-import { buildToon, disposeToon, type ToonStyle, type ToonPose } from "./build_toon";
+import { DEFAULT_LOOK, buildToon, disposeToon, type ToonStyle, type ToonPose } from "./build_toon";
 import { EXPRS, T_NEUTRAL } from "./faces";
 
 const stand = (x: number, z: number, turn: number, face: Face, extra: Partial<ToonPose> = {}): ToonPose => { const h: V3 = [x, 1.21, z];
@@ -58,9 +58,10 @@ const Inner: React.FC<{ page: number; lead: ToonStyle; cast: SheetMember[]; ligh
       cast.slice(0, 6).forEach((o, i) => put(o.style, stand(0, 0, 0.15, o.face ?? T_NEUTRAL), [-4.4 + i * 1.75, -1.75, 0], 0.5));
       put(lead, stand(0, 0, 0.25, T_NEUTRAL, { handR: local([0, 1.21, 0], 0.25, 0.55, 1.95, -0.2), gripR: "fist" }), [6.6, -1.75, 0], 0.95);
     } else {
+      const ric = (lead.look ?? DEFAULT_LOOK) === "ric";
       const tall = lead.look === "v3";   // v3 bodies are taller: the nine expressions in one row instead of a 3 x 3 grid
       Object.values(EXPRS).forEach((e, i) => { const c = i % 3, r = Math.floor(i / 3);
-        put(lead, { ...stand(0, 0, 0, e.face), fx: e.fx ?? null, brow: e.brow }, tall ? [(i - 4) * 1.25, -1.7, 0] : [(c - 1) * 1.7, (1 - r) * 1.75 - 1.6, 0], tall ? 0.5 : 0.5); });
+        put(lead, { ...stand(0, 0, 0, e.face), fx: e.fx ?? null, brow: e.brow }, tall ? [(i - 4) * 1.25, -1.7, 0] : [(c - 1) * 1.7, (1 - r) * 1.75 - (ric ? 1.2 : 1.6), 0], ric ? 0.47 : 0.5); });
     }
     invalidate();
     return () => { gs.forEach((g) => { scene.remove(g); disposeToon(g); }); L.forEach((l) => scene.remove(l)); pm.dispose(); };

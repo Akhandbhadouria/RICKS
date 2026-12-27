@@ -1,0 +1,4 @@
+// npx tsx shorts/knife_fan_train_real/alive_check.ts : how long does anybody on screen stay frozen, before (delivered film) and now
+import { SPEC } from "./Film"; import { stillness } from "../../kit/character/life"; import { castAt as old, sees as s1, personAt as p1 } from "../knife_fan_train/acting"; import { sees as s2, personAt as p2 } from "./acting";
+const A = stillness(old, 0, 495, (id, F) => { const p = p1(id, F); return !!p && s1(F, p); }), B = stillness(SPEC.castAt, 0, 495, (id, F) => { const p = p2(id, F); return !!p && s2(F, p); }); let bad = 0;
+for (const id of Object.keys(B)) { console.log(`${id.padEnd(10)} longest freeze ${A[id]?.n ?? 0} -> ${B[id].n} frames (ends f${B[id].at}), mean motion ${(A[id]?.mean ?? 0).toFixed(3)} -> ${B[id].mean.toFixed(3)} D/frame`); if (B[id].n > 20) bad++; } console.log(bad ? `${bad} PEOPLE FREEZE` : "ALL ALIVE");

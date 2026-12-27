@@ -1,0 +1,15 @@
+// dino_delivery · CUTS INSIDE A PLACE: between two keys the camera travels, unless something would pop into or out of the picture, somebody would have to
+// jump, or the camera would have to whip round. Then the picture cuts to the next key, a third of a second before its word is over the lens.
+import { POV } from "./pov"; import { isRide, type Key, type Segment, type State } from "./stage";
+type At = { at: [number, number]; y?: number };
+/** does the camera of this state see the thing (with a margin)? */
+const seen = (s: State, o: At, tall = 1.6) => { const [x, y, z, a, b, c, fov] = s.cam, f = [a - x, b - y, c - z], L = Math.hypot(...f) || 1, d = [o.at[0] - x, (o.y ?? 0) + tall / 2 - y, o.at[1] - z], along = (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / L; if (along < -1) return false; const side = Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - along ** 2)); return side < Math.max(0, along) * Math.tan((fov * 1.15 * 16 / 9 / 2) * Math.PI / 180 * 0.95) + tall; };
+const TALL: Record<string, number> = { trex: 4, spino: 4.5, para: 3, anky: 1.6, raptor: 1.7, compy: 0.4 };
+export function why(seg: Segment, i: number): string {
+  if (i === 0) return ""; const a = seg.keys[i - 1], b = seg.keys[i], A = a.st, B = b.st, dt = Math.max(1, b.f - a.f) / 30, out: string[] = [], gap = (p: At, q: At) => Math.hypot(p.at[0] - q.at[0], p.at[1] - q.at[1]) / dt;
+  for (const [set, m] of [["d", 9], ["p", 4]] as const) for (const id of new Set([...Object.keys(A[set]), ...Object.keys(B[set])])) { const x = A[set][id], y = B[set][id], tall = set === "d" ? TALL[(x ?? y as any)?.k] ?? 2 : 1.6; if (x && !y && seen(B, x, tall)) out.push(`${id} leaves`); if (!x && y && seen(A, y, tall)) out.push(`${id} appears`); if (x && y && gap(x, y) > m) out.push(`${id} ${gap(x, y).toFixed(1)} m/s`); }
+  if (!!A.b !== !!B.b && seen(A.b ? B : A, (A.b ?? B.b)!, 1.2)) out.push("scooter"); if (A.b && B.b && gap(A.b, B.b) > 11) out.push("scooter speed"); if (!!A.h !== !!B.h && seen(A.h ? B : A, (A.h ?? B.h)!)) out.push("hero"); if (A.h && B.h) { if (isRide(A.h.act) !== isRide(B.h.act)) out.push("off the scooter"); else if (!isRide(B.h.act) && gap(A.h, B.h) > 4) out.push("hero speed"); }
+  const pa = POV.has(A.cam.join()), pb = POV.has(B.cam.join()); if ((pa || pb) && !(pa && pb && Math.hypot(A.cam[0] - B.cam[0], A.cam[1] - B.cam[1], A.cam[2] - B.cam[2]) < 0.35)) out.push("his eyes");
+  const p = A.cam, q = B.cam, v = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) / dt, dir = (c: number[]) => { const f = [c[3] - c[0], c[4] - c[1], c[5] - c[2]], L = Math.hypot(...f) || 1; return f.map((n) => n / L); }, u = dir(p), w = dir(q), turn = Math.acos(Math.min(1, Math.max(-1, u[0] * w[0] + u[1] * w[1] + u[2] * w[2]))) * 57.3; if (turn / dt > 55) out.push(`camera turns ${(turn / dt).toFixed(0)} deg/s`); if (v > 9 && !(A.b && B.b && gap(A.b, B.b) > 5)) out.push(`camera ${v.toFixed(1)} m/s`); return out.join(", ");
+}
+export function cutAt(seg: Segment, i: number): number | null { if (i === 0) return null; const a = seg.keys[i - 1], b: Key = seg.keys[i], cut = b.cut ?? !!why(seg, i); return cut ? Math.max(a.f + 1, Math.min(b.f - 3, b.f - 10)) : null; }

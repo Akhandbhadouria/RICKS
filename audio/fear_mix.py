@@ -46,7 +46,49 @@ def snap(_d=0.45):
     n = int(SR * 0.45); t = np.arange(n) / SR
     x = bp(rng.standard_normal(n), 1200, 9000) * np.exp(-t / 0.012) + 0.6 * np.sin(2 * np.pi * 520 * t) * np.exp(-t / 0.03) + 0.9 * np.sin(2 * np.pi * (70 - 30 * t) * t) * np.exp(-t / 0.09)
     return x / np.abs(x).max()
-CREATURE = {"hiss": (hiss, 1.2), "bellow": (bellow, 1.4), "snap": (snap, 0.45)}
+def groan(d):   # a zombie moan (2026-12-17, zombie_dhaba): a breathy voiced "uuhh" sliding down, its own pitch every call
+    n = int(SR * d); t = np.arange(n) / SR; f0 = rng.uniform(85, 150); f = f0 * (1.08 - 0.22 * t / d) * (1 + 0.03 * np.sin(2 * np.pi * rng.uniform(4, 7) * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR; src = sum(np.sin(h * ph) / h for h in range(1, 14)) + 0.5 * rng.standard_normal(n)
+    x = bp(src, 350, 650) * 1.2 + bp(src, 900, 1300) * 0.6 + bp(rng.standard_normal(n), 400, 2500) * 0.25
+    x *= np.minimum(1, t / 0.25) * np.clip(1 - (t / d) ** 3, 0, 1) * (0.75 + 0.25 * np.sin(2 * np.pi * 1.3 * t)); return x / np.abs(x).max()
+def crowd(d):   # many moans at once (a village of them)
+    n = int(SR * d); x = np.zeros(n)
+    for _ in range(9):
+        dd = rng.uniform(0.8, 1.6); o = int(rng.uniform(0, max(0.01, d - dd)) * SR); g = groan(dd)[: n - o]; x[o:o + len(g)] += g * rng.uniform(0.5, 1)
+    return x / np.abs(x).max()
+CREATURE = {"hiss": (hiss, 1.2), "bellow": (bellow, 1.4), "snap": (snap, 0.45), "groan": (groan, 1.3), "crowd": (crowd, 2.5)}
+
+# ---------------------------------------------------------------- source music (heard IN the world: a DJ, a phone)
+def dj_beat(n, f0, f1, bpm=100):
+    """a desi dance groove (bhangra-ish): kick on the beat, dhol dha (low) / na (slap) pattern, a bass line, a plucked riff"""
+    t = np.arange(n) / SR; out = np.zeros(n); beat = 60 / bpm; a, b = fs(f0), fs(f1)
+    def hit(x, at, g):
+        i = int(at * SR); k = min(len(x), n - i)
+        if 0 <= i < n and k > 0: out[i:i + k] += x[:k] * g
+    L = int(SR * 0.5); tt = np.arange(L) / SR
+    kick = np.sin(2 * np.pi * (48 + 90 * np.exp(-tt / 0.03)) * tt) * np.exp(-tt / 0.18)
+    dha = np.sin(2 * np.pi * (70 + 40 * np.exp(-tt / 0.02)) * tt) * np.exp(-tt / 0.22) + 0.3 * bp(rng.standard_normal(L), 100, 900) * np.exp(-tt / 0.05)
+    na = bp(rng.standard_normal(L), 1800, 7000) * np.exp(-tt / 0.03) + 0.4 * np.sin(2 * np.pi * 420 * tt) * np.exp(-tt / 0.04)
+    scale = [0, 3, 5, 7, 10, 12]; riff = [0, 2, 3, 2, 4, 3, 2, 1]; root = 146.8
+    k = 0; at = a
+    while at < b:
+        hit(kick, at, 0.9); hit(dha if k % 2 == 0 else na, at + beat / 2, 0.7 if k % 2 == 0 else 0.5); hit(na, at + beat * 0.75, 0.35)
+        bf = root / 2 * 2 ** (scale[[0, 0, 3, 2][(k // 4) % 4]] / 12); Lb = int(SR * beat * 0.9); tb = np.arange(Lb) / SR
+        hit(lp(2 * ((tb * bf) % 1) - 1, 500) * np.exp(-tb / 0.25), at, 0.45)
+        for h in range(2):   # the plucked riff, two notes a beat
+            nf = root * 2 * 2 ** (scale[riff[(2 * k + h) % 8]] / 12); Lp = int(SR * beat * 0.5); tp = np.arange(Lp) / SR
+            pl = (np.sin(2 * np.pi * nf * tp) + 0.5 * np.sin(4 * np.pi * nf * tp) + 0.3 * (2 * ((tp * nf) % 1) - 1)) * np.exp(-tp / 0.09)
+            hit(pl, at + h * beat / 2, 0.28)
+        at += beat; k += 1
+    env = np.clip((t - a) / 0.15, 0, 1) * np.clip((b - t) / 0.6, 0, 1); return out * env
+def ringtone(n, f0, f1):
+    """a loud cheesy phone ringtone: a square-wave melody looping"""
+    t = np.arange(n) / SR; out = np.zeros(n); mel = [659, 784, 880, 784, 659, 587, 659, 0]; nl = 0.14; a, b = fs(f0), fs(f1); at, k = a, 0
+    while at < b:
+        f = mel[k % len(mel)]; i = int(at * SR); L = min(int(SR * nl), n - i)
+        if f and L > 0: tt = np.arange(L) / SR; out[i:i + L] += np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 * np.minimum(1, tt / 0.005) * np.clip((nl - tt) / 0.02, 0, 1)
+        at += nl; k += 1
+    return lp(out, 5000)
 
 # ---------------------------------------------------------------- the score
 def score(S, n):
@@ -114,6 +156,16 @@ def main():
     mix[:, 0] += vox; mix[:, 1] += vox
     # the score
     sc = score(spec["score"], n) * 10 ** (spec.get("level", {}).get("score", -19) / 20); mix[:, 0] += sc; mix[:, 1] += sc
+    # source music heard in the world (a DJ on a tractor, a phone): its own level, ducked a little under the narrator, with gain keys (distance)
+    if spec.get("music"):
+        spk = np.zeros(n)
+        for f0, f1 in spec.get("words", []): spk[int(fs(f0) * SR): int(fs(f1 + 1) * SR)] = 1
+        al2 = np.exp(-1 / (0.08 * SR)); spk = lfilter([1 - al2], [1, -al2], spk); t = np.arange(n) / SR
+        for m in spec["music"]:
+            x = dj_beat(n, m["f0"], m["f1"], m.get("bpm", 100)) if m["kind"] == "dj" else ringtone(n, m["f0"], m["f1"])
+            keys = m.get("gain") or [[m["f0"], 1], [m["f1"], 1]]; g = np.interp(t, [fs(k[0]) for k in keys], [k[1] for k in keys])
+            x = x / (np.abs(x).max() + 1e-9) * g * 10 ** (m.get("db", -12) / 20) * 10 ** (-m.get("duck", 7) * spk / 20)
+            mix[:, 0] += x; mix[:, 1] += x
     mix /= np.abs(mix).max() + 1e-9; mix *= 0.89
     tag = "" if a.lang == "en" else f"_{a.lang}"
     raw = os.path.join(ROOT, "out", s, f"_{s}_fear_raw.wav"); sf.write(raw, mix, SR)

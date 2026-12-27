@@ -70,3 +70,11 @@ Purpose: the numbers for the voice, the word clock, the mix, the word-by-word su
    (earshot installed editable in that venv; takes are cached by request in `sfx_cache/`).
 3. It must print PASS for loudness/peak, no gap > 4 s, a hit on frame 0. Put the mix in `public/` and play it in the composition.
 Levels against the voice: hits −7..−12, actions −13..−17, steps −17..−20, whooshes −18..−22, beds −24..−30.
+
+## The default sound of a new short (since 2026-12-27, as in `shorts/holey_fence/`)
+1. Cues: `sfx.ts` → `npx tsx scripts/export_cues.ts <name>`. `"own/<sound>"` ids are made by `audio/foley.py` without any download (step, plank, nail, storm, gust, sift, brick, brook, hiss, clink, cloth, swell, zip, rattle, dig, slither, rope, ...: list at the top of the file). Other ids use saved takes; when there is none on this computer the nearest own sound is used and printed: listen to or measure those.
+2. Score: `shorts/<name>/moods.json`, a mood from each sentence on (sneak comic chase dread triumph warm desert western none). Choose them from the story.
+3. `.venv312/bin/python -I audio/film_mix.py <name> <voice.wav> out/<name>/mix_en.wav`: 48 kHz, −14 LUFS, voice always above music. The first word must not be covered by the hit on frame 0.
+4. Hindi: `audio/dub_fit.py` puts each sentence on the English clock, then the same mix with the Hindi voice.
+   If the owner's recordings already carry their own effects: never cut, re-time or speed them up. Use `audio/pause_fit.py` for the Hindi one (only the silences move; line starts in `shorts/<name>/pause_hi.json`), set `shorts/<name>/mix.json` to `{ "music_db": -4.5 }` (music about 19 dB under the voice) and keep the cues away from his loud spots (tent_snake).
+5. Transcribe both finished files and compare with the script.

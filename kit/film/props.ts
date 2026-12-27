@@ -37,6 +37,24 @@ export function makeProp(kind: string): THREE.Group {
     case "gull": { const white = worldMat("#f6f4ee"), grey = worldMat("#a9b0b8"); add(new THREE.SphereGeometry(0.07, 14, 10), white, [0, 0.03, 0.03]).scale.set(1, 0.85, 1.6);
       add(new THREE.SphereGeometry(0.045, 12, 8), white, [0, 0.1, 0.12]); add(new THREE.ConeGeometry(0.012, 0.05, 6), worldMat("#e8b33a"), [0, 0.095, 0.18], [Math.PI / 2, 0, 0]);
       for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.16, 0.012, 0.09), grey, [sx * 0.1, 0.05, 0.0], [0, 0, sx * -0.5]); break; }
+    // added for daadi_achaar (2026-12-17): desi household props
+    case "chappal": add(new THREE.BoxGeometry(0.11, 0.025, 0.27), worldMat("#8a5a34"), [0, 0, 0.06]).scale.set(1, 1, 1);
+      add(new THREE.BoxGeometry(0.1, 0.012, 0.02), worldMat("#c0392b"), [0, 0.022, 0.1]); add(new THREE.BoxGeometry(0.012, 0.012, 0.09), worldMat("#c0392b"), [0, 0.022, 0.06]); break;
+    case "belan": add(new THREE.CylinderGeometry(0.03, 0.03, 0.34, 14), worldMat("#d8a564"), [0, 0, 0.1], [Math.PI / 2, 0, 0]);
+      for (const z of [-0.1, 0.3]) add(new THREE.CylinderGeometry(0.014, 0.016, 0.07, 10), worldMat("#b9834a"), [0, 0, z], [Math.PI / 2, 0, 0]); break;
+    case "jar": add(new THREE.CylinderGeometry(0.07, 0.07, 0.16, 18), new THREE.MeshStandardMaterial({ color: "#e8d6a8", roughness: 0.35 }), [0, 0.08, 0.03]);
+      add(new THREE.CylinderGeometry(0.066, 0.066, 0.1, 18), worldMat("#c0521e"), [0, 0.06, 0.03]); add(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 18), worldMat("#b8433a"), [0, 0.18, 0.03]); break;
+    case "needles": add(new THREE.CylinderGeometry(0.005, 0.005, 0.3, 6), steel, [0.03, 0.12, 0.03], [0, 0, 0.3]); add(new THREE.CylinderGeometry(0.005, 0.005, 0.3, 6), steel, [-0.03, 0.12, 0.03], [0, 0, -0.3]);
+      add(new THREE.SphereGeometry(0.06, 14, 10), worldMat("#c94b6b"), [0, -0.02, 0.05]); add(new THREE.BoxGeometry(0.14, 0.09, 0.02), worldMat("#c94b6b"), [0, 0.06, 0.03]); break;
+    case "needle": add(new THREE.CylinderGeometry(0.006, 0.006, 0.34, 6), steel, [0, 0, 0.12], [Math.PI / 2, 0, 0]); add(new THREE.SphereGeometry(0.012, 8, 6), worldMat("#c94b6b"), [0, 0, -0.05]); break;
+    case "phone": add(new THREE.BoxGeometry(0.075, 0.15, 0.012), dark, [0, 0.06, 0.03]); add(new THREE.BoxGeometry(0.066, 0.13, 0.002), new THREE.MeshBasicMaterial({ color: "#7fc3ff" }), [0, 0.06, 0.037]); break;
+    case "chaddi": add(new THREE.BoxGeometry(0.26, 0.07, 0.02), worldMat("#e04f8a"), [0, 0.0, 0.03]); for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.1, 0.12, 0.02), worldMat("#e04f8a"), [sx * 0.07, -0.08, 0.03], [0, 0, sx * 0.25]);
+      for (let i = 0; i < 4; i++) add(new THREE.SphereGeometry(0.016, 8, 6), worldMat("#fff4c2"), [-0.09 + i * 0.06, -0.04 + 0.03 * (i % 2), 0.042]).scale.set(1, 1, 0.3); break;
+    // added for sample_lady (2026-12-18): food samples
+    case "sample": add(new THREE.CylinderGeometry(0.03, 0.025, 0.04, 12), worldMat("#f4f1ea"), [0, 0.02, 0.03]); add(new THREE.BoxGeometry(0.05, 0.012, 0.05), worldMat("#e8a23a"), [0, 0.045, 0.03]).rotation.y = 0.6; break;
+    case "pizza": add(new THREE.CylinderGeometry(0.3, 0.3, 0.025, 24), worldMat("#e8a23a"), [0, 0, 0.2]); add(new THREE.CylinderGeometry(0.27, 0.27, 0.012, 24), worldMat("#d9472b"), [0, 0.015, 0.2]);
+      for (let i = 0; i < 7; i++) { const a = i * 0.9; add(new THREE.CylinderGeometry(0.035, 0.035, 0.012, 10), worldMat("#a8322a"), [Math.cos(a) * 0.16, 0.022, 0.2 + Math.sin(a) * 0.16]); } break;
+    case "pie": add(new THREE.CylinderGeometry(0.16, 0.13, 0.06, 20), worldMat("#d9a35a"), [0, 0.03, 0.06]); add(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 20), worldMat("#b8522a"), [0, 0.065, 0.06]); break;
     case "shirt": add(new THREE.BoxGeometry(0.42, 0.34, 0.012), worldMat("#7d8a4e"), [0, -0.12, 0.03]); break;
     case "medkit": add(new THREE.BoxGeometry(0.22, 0.14, 0.1), worldMat("#e9e4d6"), [0, 0.07, 0.03]); add(new THREE.BoxGeometry(0.1, 0.03, 0.102), worldMat("#c22a2a"), [0, 0.07, 0.03]); add(new THREE.BoxGeometry(0.03, 0.1, 0.102), worldMat("#c22a2a"), [0, 0.07, 0.03]); break;
     case "envelope": add(new THREE.BoxGeometry(0.22, 0.12, 0.01), worldMat("#efe6cf"), [0, 0.04, 0.03]); add(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 12), worldMat("#a8282a"), [0, 0.04, 0.04], [Math.PI / 2, 0, 0]); break;

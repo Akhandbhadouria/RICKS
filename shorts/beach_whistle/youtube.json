@@ -1,0 +1,22 @@
+{
+  "channel": "@plottwist2407",
+  "file": "out/beach_whistle/final/final_english_video.mp4",
+  "title": "TODO short accurate curiosity title",
+  "description": "TODO two search-friendly lines and #Shorts",
+  "tags": [],
+  "queries": [
+    "TODO query 1",
+    "TODO query 2",
+    "TODO query 3"
+  ],
+  "categoryId": "24",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "license": "youtube",
+  "embeddable": true,
+  "metadata_style": "seo: channel title, short keyword description and relevant tags"
+}

@@ -2,8 +2,16 @@
 
 Purpose: the measured timing rules for poses, faces, emotions and contact with the world. f = frame at 30 fps; D = head width. If an older rule disagrees, this one wins.
 
+## New shorts (bean characters)
+
+Keep `motion: "bean"` in `actingKit`; the generator sets it. `stance` gives sway, breathing, hand motion and head roll; pass explicit hand and head values to direct a gesture. `walker(f, a, b, f0, steps, face, faceTurn, swing, running, wave)` needs at least three steps (`swing` is ignored); the 10.6-frame step clock is shared with the camera and sound. Keep a walking step under 1.4 D, or it becomes a run.
+
+For a chain of actions use one `Performer` (`kit/character/bean`): `new Performer([x, z], heading).go(t0, t1, [x, z], { run, face }).turn(t0, t1, heading).sit(t0, t1, { x, z, top }).stand(...).jump(t0, t1, [x, z], height).crouch(t0, t1, depth)`, plus `.hand({ side, t0, t1, local | world })` and `.look(t, turn, nod, tilt)`. Times are seconds, positions D. Then `actor(id, perform(hero, F, face, floor), who("hero").style, floor)`. Every foot stands on one footprint until the other lands, legs keep their length, and a hand with a `world` target stays on its prop.
+
+Earlier toon shorts keep `motion: "ric"` or no option; do not change them.
+
 ## 1. The character
-- The default characters are 3D toons (`kit/character/toon`, see the end of `character_sheet.md`); the flat-card rule below applies only to the card characters (Alcatraz). A 2D card inside the 3D world; never a volumetric 3D puppet. Shapes and proportions: `character_sheet.md`.
+- The default characters are 3D beans (`kit/character/bean`, see the end of `character_sheet.md`); the flat-card rule below applies only to the card characters (Alcatraz). A 2D card inside the 3D world; never a volumetric 3D puppet. Shapes and proportions: `character_sheet.md`.
 - White bean head with plum ink; small black eyes with lids; thick brows that act; minimal mouth; no nose, iris or ears. Who is who comes from hat, hair, moustache or colour.
 - **Face always to camera** with both eyes. Back view only for an instant while turning.
 - Scale: character 1.5 m tall; door 1.1-1.2 × the character; table 0.45 ×; seat 0.30 ×.
@@ -60,3 +68,9 @@ Purpose: the measured timing rules for poses, faces, emotions and contact with t
 
 ## 8. Acting review (once, on the test render)
 A strip of 8-12 consecutive frames of the key gesture, scaled to ~800 px wide. Look for: jumps, things popping in, linear moves, the whole body moving at once, sliding feet, hands passing through things.
+
+## People who live (the default since 2026-12-27, reference `shorts/holey_fence/acting.ts`)
+Nobody stands like a statue. Two layers, both used by the template:
+1. **Keys on words** (`kit/film/people.ts`): `{ f: wordOf(1, "stood."), act: "wear", face: SAD, yaw: 0.6 }`. Everybody on screen gets a new act every 1 to 1.5 s, on a word. Acts are in `kit/film/acts.ts`; a missing one is one line there. Somebody who changes place while he is seen walks (or has a `path`); `d: 1` is a change of place that the camera does not see.
+2. **`withLife`** (`kit/character/life.ts`) over the finished pose: breathing; weight that moves from leg to leg every 2 s with the free heel up; eyes first, then head, then shoulders toward what matters (`look`); a beat of the free hand and the head on stressed words (`speech`); idle business (`idle`: rub hip chin hat lapel arms rock peek); a startle 2-4 frames after a bang, stronger near it (`events`); hands, hair and hem that arrive late; an overshoot after each new pose. `hold` names the hand that carries something: it keeps its place. Face, design and rig are not touched.
+Checks: nobody seen is frozen for more than 20 frames, and nobody jumps to another place in view (`checkers/real_checks.ts`).

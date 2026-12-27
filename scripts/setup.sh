@@ -26,8 +26,12 @@ echo "== remotion headless browser"; npx remotion browser ensure >/dev/null 2>&1
 echo "== checks"
 if npm run typecheck >/dev/null 2>&1; then ok "typecheck"; else echo "FAIL: typecheck (npm run typecheck shows why)"; exit 1; fi
 npm run check 2>&1 | tail -1 | tee /dev/stderr | grep -q "RESULT: PASS" || { echo "FAIL: npm run check"; exit 1; }
-npx tsx shorts/croc_swamp/checks.ts 2>&1 | grep -E "ALL (FILM|STORY) CHECKS" || true
-npx tsx scripts/pose_scan.ts croc_swamp
+for s in _template nine_reindeer; do
+  r=$(npx tsx "shorts/$s/checks.ts" 2>&1) || true
+  if echo "$r" | grep -q "CHECKS FAIL" || ! echo "$r" | grep -q "ALL FILM CHECKS PASS"; then echo "FAIL: npx tsx shorts/$s/checks.ts"; echo "$r" | tail -8; exit 1; fi
+  ok "checks of $s"
+done
+npx tsx scripts/pose_scan.ts _template | tail -1
 mkdir -p ~/.config/cartoon-shorts-kit
 [ -f ~/.config/cartoon-shorts-kit/gemini_api_key ] && ok "gemini key found" || echo "  NOTE: put your Gemini API key in ~/.config/cartoon-shorts-kit/gemini_api_key (the narration voice; INSTALL.md)"
-echo "== done. Next: open this folder in Claude Code and ask for a short (the skill cartoon-shorts-kit drives everything)."
+echo "== done. Next: open this folder in your AI agent and ask for a video (AGENTS.md tells it what to read)."

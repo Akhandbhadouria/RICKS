@@ -1,0 +1,134 @@
+{
+ "short": "nine_reindeer",
+ "scene": "winter",
+ "members": [
+  {
+   "id": "hero",
+   "role": "casual",
+   "gender": "boy",
+   "age": "young",
+   "from": "you",
+   "note": "yellow hoodie, red scarf, teal knit hat, jeans; short brown fringe",
+   "bean": {
+    "name": "hero",
+    "style": "plain",
+    "skin": "#ffffff",
+    "body": "#f0b02e",
+    "clothes": "#fff0dc",
+    "hair": "#5a3324",
+    "hat": "#2f7f86",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.071,
+    "look": {
+     "hair": "fringe",
+     "top": "hoodie",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "beanie",
+     "extras": [
+      "scarf"
+     ],
+     "nose": "dot",
+     "build": 0.345,
+     "accent": "#d8433a",
+     "bottomColor": "#33466e",
+     "shoes": "#5a3324",
+     "metal": "#f2c14e",
+     "sleeveColor": "#f0b02e",
+     "band": "#fff0dc",
+     "bag": "#a8553a",
+     "frame": "#5a3324"
+    }
+   }
+  },
+  {
+   "id": "santa",
+   "role": "casual",
+   "gender": "boy",
+   "age": "old",
+   "from": "added",
+   "note": "red fur-trimmed coat, drooping hat, belt, black boots, green mittens (santa.ts); white curls, long beard",
+   "bean": {
+    "name": "santa",
+    "style": "plain",
+    "skin": "#ffffff",
+    "body": "#c4222c",
+    "clothes": "#fbf7f0",
+    "hair": "#ece8f2",
+    "hat": "#c4222c",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.058,
+    "look": {
+     "hair": "curls",
+     "top": "raincoat",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [],
+     "beard": true,
+     "nose": "dot",
+     "build": 0.47,
+     "accent": "#2e6b4c",
+     "bottomColor": "#a81b25",
+     "shoes": "#221c22",
+     "metal": "#f2c14e",
+     "sleeveColor": "#c4222c",
+     "band": "#fbf7f0",
+     "bag": "#221c22",
+     "frame": "#2f3f5c",
+     "moustache": false,
+     "glasses": null,
+     "freckles": false
+    }
+   }
+  },
+  {
+   "id": "herder",
+   "role": "casual",
+   "gender": "boy",
+   "age": "adult",
+   "from": "added",
+   "note": "long winter coat and scarf; crew cut",
+   "bean": {
+    "name": "herder",
+    "style": "plain",
+    "skin": "#ffffff",
+    "body": "#8a5a3c",
+    "clothes": "#f3e6d2",
+    "hair": "#2b1d22",
+    "hat": "#5b3a2a",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.05,
+    "look": {
+     "hair": "crew",
+     "top": "raincoat",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "beanie",
+     "extras": [
+      "scarf"
+     ],
+     "nose": "dot",
+     "build": 0.4,
+     "accent": "#2f6f9f",
+     "bottomColor": "#4a3a35",
+     "shoes": "#2f2320",
+     "metal": "#d9b25a",
+     "sleeveColor": "#8a5a3c",
+     "band": "#f3e6d2",
+     "bag": "#5a7a4a",
+     "frame": "#2a2230",
+     "glasses": null,
+     "beard": false,
+     "freckles": false
+    }
+   }
+  }
+ ]
+}

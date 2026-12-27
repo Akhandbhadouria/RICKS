@@ -1,0 +1,239 @@
+{
+ "title": "How to Survive Santa's Killer Reindeer",
+ "premise": "Every escape fails because of a real reindeer ability; a real craving for salt is what saves you.",
+ "stakes": {
+  "line": 2,
+  "hero": "you, the carrot thief in a sleeveless shirt",
+  "at_risk": "being caught by the reindeer",
+  "urgency": "six hours until sunrise"
+ },
+ "big_question": {
+  "question": "what does stop her, if running can't?",
+  "asked": 1,
+  "answered": 17
+ },
+ "head_fake": {
+  "expected": "her antlers will drop off before Christmas",
+  "setup": 12,
+  "actual": "she is female, so they stay on until spring",
+  "turn": 14
+ },
+ "rehooks": [
+  {
+   "line": 4,
+   "closes": "the dark hides you",
+   "opens": "she sees better in it"
+  },
+  {
+   "line": 9,
+   "closes": "the lake is safe",
+   "opens": "she swims"
+  },
+  {
+   "line": 11,
+   "closes": "Santa says she is friendly",
+   "opens": "the ice breaks"
+  },
+  {
+   "line": 15,
+   "closes": "why the antlers stay",
+   "opens": "the tree is going"
+  }
+ ],
+ "turns": [
+  2,
+  6,
+  12,
+  16,
+  19,
+  21
+ ],
+ "mechanism": {
+  "lines": [
+   17,
+   20
+  ],
+  "simile": "like it's ice cream"
+ },
+ "mocker": {
+  "line": 10,
+  "says": "Relax, she's friendly!"
+ },
+ "dialogue_lines": [
+  10
+ ],
+ "plant_payoff": [
+  "hot cocoa (line 3) pays off at line 19",
+  "the stolen carrot (line 1) is handed back in the last line"
+ ],
+ "exaggeration": "a reindeer hunts one man all night over a carrot",
+ "facts": [
+  {
+   "claim": "top speed about 50 mph / 80 km/h (a peak, not a cruising speed)",
+   "sources": [
+    "https://www.ukri.org/news-and-events/lives-and-livelihoods/future-generations/how-reindeer-are-uniquely-designed-to-pull-santas-sleigh/",
+    "https://www.discoverwildlife.com/mammals/how-far-do-reindeer-migrate"
+   ]
+  },
+  {
+   "claim": "the reflective layer in the eye turns blue in winter and they see UV",
+   "sources": [
+    "https://www.rte.ie/brainstorm/2024/1214/1266646-reindeers-biology-warmth-fitness-sight-steadiness-transport",
+    "https://www.amnh.org/explore/news-blogs/caribou-uv-vision-food"
+   ]
+  },
+  {
+   "claim": "snow reflects UV, so UV-absorbing things look dark against it",
+   "sources": [
+    "https://www.amnh.org/explore/news-blogs/caribou-uv-vision-food",
+    "https://phys.org/news/2011-05-reindeer-weird-world-ultraviolet.pdf"
+   ]
+  },
+  {
+   "claim": "feet click as tendons slip over bone",
+   "sources": [
+    "https://www.uaf.edu/news/archives/news-archives-2002-2010/featured/05/reindeer/sound.php",
+    "https://link.springer.com/10.1038/s41598-022-08303-z"
+   ]
+  },
+  {
+   "claim": "hollow hair helps them float; they swim about 6 mph",
+   "sources": [
+    "https://www.nwf.org/Magazines/National-Wildlife/2011/Reindeer-at-Christmas",
+    "https://www.cairngormreindeer.co.uk/tag/swimming-reindeer/"
+   ]
+  },
+  {
+   "claim": "males usually drop antlers before Christmas, females keep them until spring",
+   "sources": [
+    "https://www.discoverwildlife.com/mammals/why-do-female-reindeer-grow-antlers",
+    "https://www.snopes.com/fact-check/reindeer-games"
+   ]
+  },
+  {
+   "claim": "North Asian herders draw reindeer to camp with salt and human urine",
+   "sources": [
+    "https://gizmodo.com/meet-the-animals-that-go-wild-for-your-pee-1829478458",
+    "https://royalsocietypublishing.org/rstb/article/380/1926/20240203/235012/Multi-species-entanglements-and-stable-isotope"
+   ]
+  }
+ ],
+ "simplified": "Males USUALLY drop theirs by December (a few keep them, and castrated males do too). 'Turn blue' is the layer behind the retina. That a person looks dark in UV is an inference from fur and urine absorbing it.",
+ "beats": [
+  {
+   "line": 1,
+   "show": "lead yanks the carrot from her feed bag, she turns",
+   "camera": "face close-up f0, pull back on 'reindeer'",
+   "hide": "why she would ever stop"
+  },
+  {
+   "line": 2,
+   "show": "she gallops, he sprints ahead, moon low over the village",
+   "camera": "side track at her shoulder"
+  },
+  {
+   "line": 3,
+   "show": "he squeezes behind a pine, drains a thermos of cocoa",
+   "camera": "push in through the trunks"
+  },
+  {
+   "line": 4,
+   "show": "two ice-blue eyes switch on in the dark",
+   "camera": "slow push to eye macro",
+   "hide": "salt"
+  },
+  {
+   "line": 5,
+   "show": "her view: glowing snow, one black figure",
+   "camera": "fly round behind her head, over the antlers"
+  },
+  {
+   "line": 6,
+   "show": "he freezes, eyes sliding left and right",
+   "camera": "orbit his face"
+  },
+  {
+   "line": 7,
+   "show": "hoof macro, tendon flicks on each click",
+   "camera": "drop to snow level beside the hoof"
+  },
+  {
+   "line": 8,
+   "show": "he leaps onto a floe and paddles with his arms",
+   "camera": "crane up over the lake"
+  },
+  {
+   "line": 9,
+   "show": "antlers glide through black water like a shark fin",
+   "camera": "skim the water behind her"
+  },
+  {
+   "line": 10,
+   "show": "Santa waves from his parked sleigh, mug in hand",
+   "camera": "swing to Santa's face"
+  },
+  {
+   "line": 11,
+   "show": "antlers burst up through the slab, he flies",
+   "camera": "low under the ice, then up with the burst"
+  },
+  {
+   "line": 12,
+   "show": "he climbs a lone pine, points smugly at her antlers",
+   "camera": "spiral up the trunk",
+   "hide": "that she is female"
+  },
+  {
+   "line": 13,
+   "show": "moon slides, snow piles on his hair, her antlers stay put",
+   "camera": "hold on both, slow drift",
+   "hide": "that she is female"
+  },
+  {
+   "line": 14,
+   "show": "she tosses her head, bow-proud, he stares at camera",
+   "camera": "push to her face, tilt up to his"
+  },
+  {
+   "line": 15,
+   "show": "she rams, snow dumps, the branch splits",
+   "camera": "shake on the hit, look up at the crack"
+  },
+  {
+   "line": 16,
+   "show": "he hangs by one hand",
+   "camera": "push to his face",
+   "hide": "salt block and yellow snow"
+  },
+  {
+   "line": 17,
+   "show": "a salt block in moonlight, her tongue",
+   "camera": "macro on the salt"
+  },
+  {
+   "line": 18,
+   "show": "a herd trots to a tent camp at dusk",
+   "camera": "aerial over the camp corner of the map"
+  },
+  {
+   "line": 19,
+   "show": "he looks at the empty thermos, then at us",
+   "camera": "quick push to his eyes"
+  },
+  {
+   "line": 20,
+   "show": "seen from behind, high on the branch; yellow letters appear below",
+   "camera": "crane from his back down to the snow"
+  },
+  {
+   "line": 21,
+   "show": "blue eyes go round, tongue out, tail wagging",
+   "camera": "close on her face at snow level"
+  },
+  {
+   "line": 22,
+   "show": "they walk home side by side, he offers the carrot, she takes it",
+   "camera": "face to camera, pull back to an aerial sunrise"
+  }
+ ]
+}

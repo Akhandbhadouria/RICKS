@@ -1,0 +1,12 @@
+{
+ "step": 5,
+ "verts": {
+  "dew_stand": 10908,
+  "dew_walk": 10908,
+  "pip_stand": 10500,
+  "pip_walk": 10500,
+  "ren_stand": 14322,
+  "ren_walk": 14322
+ },
+ "source": "github.com/nocodehack/animation-engine 6f31782, engine.characters.pose / engine.animation.walk"
+}

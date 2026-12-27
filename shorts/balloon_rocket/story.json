@@ -1,0 +1,229 @@
+{
+  "stakes": {
+    "hero": "inventor",
+    "at_risk": "window beside test area",
+    "urgency": "next launch",
+    "line": 3
+  },
+  "big_question": {
+    "question": "How can the toy rocket reach space?",
+    "asked": 1,
+    "answered": 14
+  },
+  "head_fake": {
+    "setup": 11,
+    "turn": 12,
+    "expected": "More fuel fixes range",
+    "actual": "Empty tanks still weigh something"
+  },
+  "rehooks": [
+    {
+      "line": 2,
+      "show": "Air kicks dust back as wheels race forward"
+    },
+    {
+      "line": 3,
+      "show": "Hope fades as tires stay planted beside neighbor\u2019s window"
+    },
+    {
+      "line": 4,
+      "show": "Neighbor laughs and points at wheels"
+    },
+    {
+      "line": 5,
+      "show": "Paper tube soars then bounces off glass, smile drops"
+    },
+    {
+      "line": 7,
+      "show": "Engine flares and tube spins, hero winces"
+    },
+    {
+      "line": 9,
+      "show": "Three fins steady ascent before flame dies"
+    },
+    {
+      "line": 11,
+      "show": "Wider tanks drain but shells stay attached"
+    },
+    {
+      "line": 13,
+      "show": "Hero studies spent tank, eyebrow up"
+    },
+    {
+      "line": 14,
+      "show": "Stage seam opens, spent booster falls"
+    },
+    {
+      "line": 16,
+      "show": "Upper stage accelerates above Earth, no seat"
+    },
+    {
+      "line": 18,
+      "show": "Hero buckles in beside oxygen supply"
+    },
+    {
+      "line": 19,
+      "show": "Heat glows below startled face, shield chars and canopy opens"
+    },
+    {
+      "line": 21,
+      "show": "Relieved hero splashes down by floating toy car"
+    }
+  ],
+  "turns": [
+    6,
+    8,
+    10,
+    17,
+    20
+  ],
+  "mechanism": {
+    "lines": [
+      14,
+      16
+    ]
+  },
+  "mocker": {
+    "line": 4,
+    "says": "Try taking the wheels off!"
+  },
+  "dialogue_lines": [
+    4
+  ],
+  "plant_payoff": [
+    "toy car at launch and splashdown"
+  ],
+  "simplified": [
+    "Fictional neighbor, window impact and toy growing to flight scale. Separate test flights. Guidance and life support simplified."
+  ],
+  "beats": [
+    {
+      "line": 1,
+      "show": "Pinch balloon neck on red car, eager grin",
+      "camera": "floor macro",
+      "hide": "tube"
+    },
+    {
+      "line": 2,
+      "show": "Air kicks dust back as wheels race forward",
+      "camera": "track axle",
+      "hide": "lift"
+    },
+    {
+      "line": 3,
+      "show": "Hope fades as tires stay planted beside neighbor\u2019s window",
+      "camera": "tilt up then settle low",
+      "hide": "tube"
+    },
+    {
+      "line": 4,
+      "show": "Neighbor laughs and points at wheels",
+      "camera": "rise to sill",
+      "hide": "collision"
+    },
+    {
+      "line": 5,
+      "show": "Paper tube soars then bounces off glass, smile drops",
+      "camera": "swing after tube",
+      "hide": "engine"
+    },
+    {
+      "line": 7,
+      "show": "Engine flares and tube spins, hero winces",
+      "camera": "arc around test stand",
+      "hide": "fins"
+    },
+    {
+      "line": 9,
+      "show": "Three fins steady ascent before flame dies",
+      "camera": "crane to clouds",
+      "hide": "tanks"
+    },
+    {
+      "line": 11,
+      "show": "Wider tanks drain but shells stay attached",
+      "camera": "push into tank wall",
+      "hide": "joint"
+    },
+    {
+      "line": 13,
+      "show": "Hero studies spent tank, eyebrow up",
+      "camera": "pull back to stack",
+      "hide": "separation"
+    },
+    {
+      "line": 14,
+      "show": "Stage seam opens, spent booster falls",
+      "camera": "profile cutaway",
+      "hide": "upper ignition"
+    },
+    {
+      "line": 16,
+      "show": "Upper stage accelerates above Earth, no seat",
+      "camera": "follow then orbit nose",
+      "hide": "capsule"
+    },
+    {
+      "line": 18,
+      "show": "Hero buckles in beside oxygen supply",
+      "camera": "dolly into cabin",
+      "hide": "reentry"
+    },
+    {
+      "line": 19,
+      "show": "Heat glows below startled face, shield chars and canopy opens",
+      "camera": "sweep under hull and rise",
+      "hide": "water"
+    },
+    {
+      "line": 21,
+      "show": "Relieved hero splashes down by floating toy car",
+      "camera": "return to axle framing",
+      "hide": ""
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Balloon exhaust drives the car",
+      "sources": [
+        "https://www.sciencebuddies.org/stem-activities/balloon-car",
+        "https://www.grc.nasa.gov/www/K-12/TRC/Rockets/rocket_car.html"
+      ]
+    },
+    {
+      "claim": "Thrust must overcome weight for vertical liftoff",
+      "sources": [
+        "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-rocket-forces/",
+        "https://www.npl.co.uk/skills-learning/outreach/water-rockets/wr_booklet_print.pdf"
+      ]
+    },
+    {
+      "claim": "Rear fins help stabilize flight in air",
+      "sources": [
+        "https://www.sciencelearn.org.nz/resources/392-rocket-aerodynamics",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/model-rockets/"
+      ]
+    },
+    {
+      "claim": "Dropping empty stages reduces mass",
+      "sources": [
+        "https://maeresearch.ucsd.edu/~kseshadr/mae113-s109/reference/hpch10_4.pdf",
+        "https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/avs/III.4.2.1_Rockets_and_Launch_Vehicles.pdf"
+      ]
+    },
+    {
+      "claim": "Crew cabin and breathing air",
+      "sources": [
+        "https://www.nasa.gov/reference/crew-module/",
+        "https://www.esa.int/ESA_Multimedia/Images/2015/11/Orion_spacecraft_exploded_view"
+      ]
+    },
+    {
+      "claim": "Reentry heating, heat shield and parachute descent",
+      "sources": [
+        "https://www.nasa.gov/reference/crew-module/",
+        "https://blogs.esa.int/orion/2022/12/11/artemis-i-flight-day-25-last-full-day/"
+      ]
+    }
+  ]
+}

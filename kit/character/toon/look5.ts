@@ -6,7 +6,10 @@ import * as THREE from "three";
 import { ik2, type Pose3, type Face, type V3 } from "../skeleton";
 import { contactShadow, buildHat, mat2, type ToonHat } from "./look2";
 
+import { ricModel, ricJoint, stitchHem } from "./ric/model";
+
 export type RigOpts = {
+  ric?: boolean;
   /** cloth cel shading: hue-preserving deeper shadows (not grey), a crisper terminator, a soft sheen band, darker toward the hem */ celV2?: boolean;
   /** v5-native painted outfits for pinshirt, hoodie, dress (others keep their kit paint): seams, collar, pockets, buttons, belt/sash, pattern */ outfitsV2?: boolean;
   /** face structure: rounder, fuller head; thicker ink; features lower and closer (eyes, brows, mouth) like the reference */ faceV2?: boolean;
@@ -62,6 +65,9 @@ export const V5_ENV_LIGHTING: Record<V5EnvPreset, V5Lighting> = {
 };
 
 export type V5StyleInput = {
+  vectorPreview?: boolean;
+  seed?: number;
+  width?: number;
   outfit?: string;
   hair?: V5Hair;
   hairColor?: string;
@@ -75,6 +81,12 @@ export type V5StyleInput = {
   /** a girl's look (2026-12-16): eyelashes and blush on the face */ lashes?: boolean;
   /** the vampire (2026-12-17, dracula_castle, after the user's reference): a black cape lined red with a tall standing collar,
    *  grey pointed ears, fangs with a small red drip. Pair with hair "widow" and outfit "vampire". */ vampire?: boolean;
+  /** a zombie type (2026-12-17, zombie_dhaba, after the user's reference sheet): face details, glowing eyes and 3D extras.
+   *  classic · decayed (half skull) · radiation (green glow, slime) · mutant (pink growths, claws) · fire (cracked lava skin, flames)
+   *  · frozen (icicles, frost) · swamp (slime, moss) · infected (pink tumours, veins) · armored (cyborg half face, red eye, pads)
+   *  · boss (red eyes, jagged teeth, spikes, fur collar; add vampire: true for the cape) */ zombie?: "classic" | "decayed" | "radiation" | "mutant" | "fire" | "frozen" | "swamp" | "infected" | "armored" | "boss";
+  /** torn, stained clothes (zombies) */ torn?: boolean;
+  /** skirt length (1 = knee, 2.1 = ankle: a saree) and flare (1 = flared, 0.03 = straight: shorts) */ skirtLen?: number; skirtFlare?: number;
   /** a flared skirt from the waist to the knee, in this colour */ skirt?: string;
   /** the "dress" outfit's colour (v6 painted dress; default purple) */ dressColor?: string;
   /** a hair bow (or clip) on the right side, in this colour */ hairBow?: string;
@@ -126,11 +138,21 @@ const v3 = (a: V3) => new THREE.Vector3(a[0], a[1], a[2]);
 
 /** Uniform medium-bold charcoal ink outline (view-distance compensated) */
 const outlineV5 = (() => {
+  let plum: THREE.ShaderMaterial | undefined;
   let m: THREE.ShaderMaterial | null = null, mB: THREE.ShaderMaterial | null = null;
   return () => {
     if (RO.faceV2) { if (!mB) { mB = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { uInk: { value: 0.041 }, uCol: { value: new THREE.Color("#2a1f1c") } },
       vertexShader: "uniform float uInk; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vec3 n = normalize(normalMatrix * normal); mv.xyz += n * uInk * (1.0 + 0.002 * -mv.z); gl_Position = projectionMatrix * mv; }",
-      fragmentShader: "uniform vec3 uCol;\nvoid main(){ gl_FragColor = vec4(uCol,1.0);\n#include <colorspace_fragment>\n}" }); } return mB; }
+      fragmentShader: "uniform vec3 uCol;\nvoid main(){ gl_FragColor = vec4(uCol,1.0);\n#include <colorspace_fragment>\n}" }); }
+      if (RO.ric) {
+        if (!plum) {
+          plum = mB.clone();
+          plum.uniforms.uCol.value.set("#251533");
+          plum.uniforms.uInk.value = 0.028;
+        }
+        return plum;
+      }
+      return mB; }
     if (m) return m;
     m = new THREE.ShaderMaterial({
       side: THREE.BackSide,
@@ -243,9 +265,10 @@ function makeRefCelMat(map: THREE.Texture, light: V5Lighting, isHead: boolean, c
   return mat;
 }
 
+const ricInk = new THREE.MeshBasicMaterial({ color: "#251533" });
 const stickMatV5 = (() => {
   let m: THREE.MeshBasicMaterial | null = null;
-  return () => (m ??= new THREE.MeshBasicMaterial({ color: INKC }));
+  return () => RO.ric ? ricInk : (m ??= new THREE.MeshBasicMaterial({ color: INKC }));
 })();
 
 const flatTexCache = new Map<string, THREE.CanvasTexture>();
@@ -331,15 +354,16 @@ const faceCapV5 = (() => {
  * - 2048x1024 split front (u ∈ [0, 0.5]) / back (u ∈ [0.5, 1.0]) UV map
  */
 /** the skirt: an open flared cone, top at the waist (y 0) down to y −0.62, waist radius a touch wider than the torso */
+/** a skirt: len 1 = the flared knee skirt; 2.1 = a saree to the ankle; 0.4 + flare 0.03 = a pair of shorts (2026-12-17) */
 const skirtGeoV5 = (() => {
-  let g: THREE.BufferGeometry | null = null;
-  return () => {
-    if (g) return g;
+  const cache = new Map<string, THREE.BufferGeometry>();
+  return (len = 1, flare = 1) => {
+    const key = `${len}|${flare}`; let g = cache.get(key); if (g) return g;
     const pts: THREE.Vector2[] = [];
-    for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(new THREE.Vector2(V5.torsoW * 1.02 + 0.26 * t + 0.05 * t * t, -0.62 * t)); }
+    for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(new THREE.Vector2(V5.torsoW * 1.02 + (0.26 * t + 0.05 * t * t) * flare, -0.62 * len * t)); }
     g = new THREE.LatheGeometry(pts, 40);
     g.scale(1, 1, V5.torsoZ / V5.torsoW * 0.95);
-    return g;
+    cache.set(key, g); return g;
   };
 })();
 const pillTorsoGeoV5 = (() => {
@@ -410,10 +434,11 @@ function faceTexV5(
   intense = false,
   lashes = false,
   fangs = false,
+  zombie: string | null = null,
 ) {
   const key = JSON.stringify([
-    f.eyes, f.lid, f.blink, f.mouth, f.mouthOpen, f.mouthScale, f.brows, f.look, f.pupil, f.brow, Math.round((f.flush ?? 0) * 10),
-    mustache, hairColor, glasses, sweat, intense, !!RO.faceV2, lashes, fangs,
+    RO.ric && [f.talk, f.mouthX, f.mouthTilt], f.eyes, f.lid, f.blink, f.glint, !!f.shades, f.mouth, f.mouthOpen, f.mouthScale, f.brows, f.look, f.pupil, f.brow, Math.round((f.flush ?? 0) * 10),
+    mustache, hairColor, glasses, sweat, intense, !!RO.ric, !!RO.faceV2, lashes, fangs, zombie,
   ]);
   const FV = !!RO.faceV2;
   let t = faceCacheV5.get(key);
@@ -427,13 +452,13 @@ function faceTexV5(
   const Yc = (y: number) => S / 2 - y * S;
   const L = (d: number) => d * S;
 
-  const ink = INKC;
+  const ink = RO.ric ? "#251533" : INKC;
   const look = f.look ?? [0, 0];
   const blink = f.blink ?? 0;
   const shock = intense || f.eyes === "O" || (f.pupil ?? 1) < 0.75;
   // faceV2: the reference keeps the features in a tight cluster just above the centre: eyes lower, brows right on top, mouth closer
-  const eyeY = FV ? 0.03 : 0.055;
-  const sep = FV ? 0.118 : 0.125;
+  const eyeY = RO.ric ? -0.057 : FV ? 0.03 : 0.055;
+  const sep = RO.ric ? 0.136 : FV ? 0.118 : 0.125;
 
   // anger flush (2026-12-16): a red wash that is strongest on the forehead, and a popping vein mark at ≥ 0.5
   const fl = Math.round((f.flush ?? 0) * 10) / 10;
@@ -454,6 +479,19 @@ function faceTexV5(
     for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(X(sd * 0.165), Yc(-0.055), L(0.05), L(0.026), 0, 0, Math.PI * 2); g.fill(); }
     g.restore();
   }
+  if (RO.ric) {
+    for (const side of [-1, 1]) {
+      g.save();
+      g.translate(X(side * 0.285), Yc(-0.132));
+      g.scale(1, 11 / 19);
+      const blush = g.createRadialGradient(0, 0, 0, 0, 0, L(0.15));
+      blush.addColorStop(0, "rgba(255,141,139,0.46)");
+      blush.addColorStop(1, "rgba(255,141,139,0)");
+      g.fillStyle = blush;
+      g.fillRect(-160, -160, 320, 320);
+      g.restore();
+    }
+  }
   // Subtle soft cheek shadow accent on left cheek
   if (!shock && !lashes) {
     g.save();
@@ -470,6 +508,7 @@ function faceTexV5(
     g.save();
     g.translate(X(cx), Yc(cy));
 
+    if (RO.ric && blink < 0.85) g.scale(1, 1 - blink);
     if (f.eyes === "line" || blink > 0.85) {
       g.strokeStyle = ink; g.lineWidth = L(0.025); g.lineCap = "round";
       g.beginPath(); g.arc(0, -L(0.01), L(0.058), Math.PI * 0.12, Math.PI * 0.88); g.stroke();
@@ -490,10 +529,10 @@ function faceTexV5(
       g.strokeStyle = ink; g.lineWidth = L(0.024);
       g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
       g.fillStyle = ink;
-      g.beginPath(); g.arc(look[0] * L(0.02), -look[1] * L(0.02), L(0.024), 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc((RO.ric ? -side * L(0.025) : 0) + look[0] * L(0.02), -look[1] * L(0.02), L(0.024), 0, Math.PI * 2); g.fill();
     } else {
-      const rx = L(FV ? 0.047 : 0.042), ry = L(FV ? 0.056 : 0.048);
-      const lidRatio = Math.min(0.62, Math.max(0.28, f.eyes === "moon" ? 0.48 : (f.lid ?? 0.42)));
+      const rx = L(RO.ric ? 0.039 : FV ? 0.047 : 0.042), ry = L(RO.ric ? 0.061 : FV ? 0.056 : 0.048);
+      const lidRatio = Math.min(0.62, Math.max(RO.ric ? 0 : 0.28, f.eyes === "moon" ? 0.48 : (f.lid ?? 0.42)));
       const ang = (f.brows?.ang ?? 0) * 0.45;
       g.rotate(side * ang);
 
@@ -519,7 +558,7 @@ function faceTexV5(
       const ang = ((b?.ang ?? -0.05) + (f.brow ?? 0) * side * 0.4) * 1.35;
       const hy = ((b?.height ?? 0) * 1.2 + (f.brow ?? 0) * side * 0.02);
       g.save();
-      g.translate(X(side * (FV ? 0.122 : 0.132)), Yc((FV ? 0.128 : 0.168) + hy));
+      g.translate(X(side * (FV ? 0.122 : 0.132)), Yc((RO.ric ? 0.077 : FV ? 0.128 : 0.168) + hy));
       g.rotate(-side * ang);
       g.strokeStyle = ink; g.lineWidth = L(FV ? 0.042 : 0.034); g.lineCap = "round";
       const bw = FV ? 0.07 : 0.062; g.beginPath(); g.moveTo(-L(bw), L(0.005)); g.quadraticCurveTo(0, -L(FV ? 0.006 : 0.012), L(bw), L(0.005)); g.stroke();
@@ -532,7 +571,7 @@ function faceTexV5(
     g.strokeStyle = ink; g.lineWidth = L(0.020);
     for (const side of [-1, 1]) {
       const gx = X(side * sep), gy = Yc(eyeY);
-      g.fillStyle = "rgba(180, 225, 255, 0.22)";
+      g.fillStyle = f.shades ? "rgba(18, 20, 26, 0.96)" : (f.glint ?? 0) > 0 ? `rgba(255, 255, 255, ${0.22 + 0.78 * (f.glint ?? 0)})` : "rgba(180, 225, 255, 0.22)";   /* shades: dark sunglasses lenses */   // glint: the lenses flash white (anime "assassin mode")
       g.beginPath(); g.arc(gx, gy, L(0.102), 0, Math.PI * 2); g.fill(); g.stroke();
       g.strokeStyle = "rgba(255,255,255,0.85)"; g.lineWidth = L(0.013); g.lineCap = "round";
       g.beginPath(); g.moveTo(gx - L(0.05), gy - L(0.04)); g.lineTo(gx - L(0.018), gy - L(0.068)); g.stroke();
@@ -542,15 +581,39 @@ function faceTexV5(
     g.beginPath(); g.moveTo(X(-sep - 0.102), Yc(eyeY)); g.lineTo(X(-0.40), Yc(eyeY + 0.02)); g.stroke();
     g.beginPath(); g.moveTo(X(sep + 0.102), Yc(eyeY)); g.lineTo(X(0.40), Yc(eyeY + 0.02)); g.stroke();
     g.restore();
+  if (glasses && (f.glint ?? 0) > 0.5) {   // glint = assassin mode: thick angry brows over the white lenses, dropping to the middle
+    g.save(); g.strokeStyle = ink; g.lineWidth = L(0.034); g.lineCap = "round";
+    for (const side of [-1, 1]) { g.beginPath(); g.moveTo(X(side * (sep + 0.1)), Yc(eyeY + 0.16)); g.lineTo(X(side * 0.035), Yc(eyeY + 0.085)); g.stroke(); }
+    g.restore();
+  }
   }
 
   const ms = f.mouthScale ?? 1.0;
-  const mouthY = mustache === "thick" ? -0.195 : mustache === "handlebar" ? -0.185 : FV ? -0.112 : -0.132;
+  const mouthY = RO.ric ? (shock || mustache !== "none" ? -0.273 : -0.222) : mustache === "thick" ? -0.195 : mustache === "handlebar" ? -0.185 : FV ? -0.112 : -0.132;
   g.save();
   g.translate(X(0), Yc(mouthY));
   g.lineCap = "round"; g.lineJoin = "round";
 
-  if (intense || f.mouth === "teeth") {
+  if (RO.ric) {
+    g.translate(L(f.mouthX ?? 0), 0);
+    g.rotate(-(f.mouthTilt ?? 0));
+  }
+  if (RO.ric && !intense && (f.mouth === "talk" || f.mouth === "dopen" || f.mouth === "o")) {
+    const shape = f.mouth === "talk" ? f.talk : undefined;
+    const rx = L((shape ? shape.w / 2 : 0.076) * ms);
+    const ry = L(shape ? shape.h / 2 : 0.09 * (f.mouthOpen ?? 1));
+    g.fillStyle = "#271425";
+    g.beginPath(); g.ellipse(0, 0, rx, Math.max(L(0.012), ry), 0, 0, Math.PI * 2); g.fill();
+    g.clip();
+    if (shape?.teeth) {
+      g.fillStyle = "#ffffff";
+      g.fillRect(-rx, -ry, 2 * rx, ry * 0.55);
+    }
+    if (!shape || shape.tongue) {
+      g.fillStyle = "#e03d50";
+      g.beginPath(); g.ellipse(0, 0.65 * ry, rx * 0.57, ry * 0.46, 0, 0, Math.PI * 2); g.fill();
+    }
+  } else if (intense || f.mouth === "teeth") {
     const mw = L(0.088), mh = L(0.064);
     g.fillStyle = "#ffffff";
     g.strokeStyle = ink; g.lineWidth = L(0.022);
@@ -572,7 +635,7 @@ function faceTexV5(
     g.fillStyle = ink;
     g.beginPath(); g.ellipse(0, 0, L(0.040), L(0.024), 0.25, 0, Math.PI * 2); g.fill();
   } else if (f.mouth === "dsmile" || f.mouth === "smile" || f.mouth === "laugh") {
-    const mw = L(0.105 * ms), mh = L(f.mouth === "laugh" ? 0.062 : 0.044);
+    const mw = L(0.105 * ms), mh = L(RO.ric ? 0.07 * (f.mouthOpen ?? (f.mouth === "laugh" ? 1.45 : 0.65)) : f.mouth === "laugh" ? 0.062 : 0.044);
     g.fillStyle = "#ffffff"; g.strokeStyle = ink; g.lineWidth = L(0.020);
     g.beginPath(); g.moveTo(-mw, -mh * 0.35); g.lineTo(mw, -mh * 0.35);
     g.quadraticCurveTo(0, mh * 1.6, -mw, -mh * 0.35); g.closePath();
@@ -603,7 +666,7 @@ function faceTexV5(
 
   if (mustache !== "none") {
     g.save();
-    g.translate(X(0), Yc(-0.095));
+    g.translate(X(0), Yc(RO.ric ? -0.169 : -0.095));
     g.lineJoin = "round"; g.lineCap = "round";
     if (mustache === "thick") {
       g.fillStyle = hairColor; g.strokeStyle = ink; g.lineWidth = L(0.017);
@@ -655,6 +718,7 @@ function faceTexV5(
     g.restore();
   }
 
+  if (zombie) zombieFace(g, zombie, { X, Yc, L, sep, eyeY, ink });
   t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
@@ -704,6 +768,34 @@ function paintOutfitV2(g: CanvasRenderingContext2D, outfit: string): boolean {
     g.fillStyle = "#6B6E6A"; g.fillRect(0, vy(0.26), W, H - vy(0.26)); line([[-10, 0.26], [W + 10, 0.26]], 9);
     return true;
   }
+  if (outfit === "saree") {   // daadi_achaar (2026-12-17): cream saree, a maroon pallu across the chest from the left shoulder, gold borders
+    grad("#f6ead0", "#e9d8b2", 0, 1); grain(0.02);
+    poly([[250, 1.02], [420, 1.02], [800, 0.28], [640, 0.22]], "#9b2335", 0);
+    line([[250, 1.02], [640, 0.22]], 18, "#e2b23c"); line([[420, 1.02], [800, 0.28]], 18, "#e2b23c");
+    for (let i = 0; i < 7; i++) { const k = 0.12 + i * 0.12; g.fillStyle = "#e2b23c"; g.beginPath(); g.arc(335 + (720 - 335) * k, vy(1.02 - 0.77 * k), 9, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = "#e2b23c"; g.fillRect(0, vy(0.07), W, vy(0.03) - vy(0.07)); return true; }
+  if (outfit === "vest") {   // daadi_achaar: a white ribbed baniyan (the arms are bare sticks anyway), scoop neck
+    grad("#fbfaf5", "#ebe8de", 0, 1); for (let x = 20; x < W; x += 26) line([[x, 0], [x, 0.98]], 2.5, "rgba(150,145,130,0.25)");
+    g.fillStyle = "#e9b48f"; g.beginPath(); g.ellipse(512, vy(1.0), 120, 110, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = "#cfcbbd"; g.lineWidth = 10; g.beginPath(); g.ellipse(512, vy(1.0), 120, 110, 0, 0, Math.PI); g.stroke(); return true; }
+  if (outfit === "hazmat") {   // black hazmat suit, yellow straps and a radiation sign
+    grad("#26282b", "#16181a", 0, 1); grain(0.02);
+    line([[330, 0.95], [400, 0.2]], 34, "#f2c230"); line([[694, 0.95], [624, 0.2]], 34, "#f2c230"); g.fillStyle = "#f2c230"; g.fillRect(0, vy(0.42), W, vy(0.36) - vy(0.42));
+    g.fillStyle = "#f2c230"; g.beginPath(); g.arc(512, vy(0.66), 90, 0, Math.PI * 2); g.fill(); g.fillStyle = "#16181a";
+    for (let k = 0; k < 3; k++) { const a0 = -Math.PI / 2 + k * (Math.PI * 2 / 3) - 0.5; g.beginPath(); g.moveTo(512, vy(0.66)); g.arc(512, vy(0.66), 78, a0, a0 + 1.0); g.closePath(); g.fill(); }
+    g.beginPath(); g.arc(512, vy(0.66), 16, 0, Math.PI * 2); g.fill(); return true; }
+  if (outfit === "firefighter") {   // dark turnout coat, reflective yellow stripes, a strap
+    grad("#3a2f26", "#221b16", 0, 1); grain(0.03);
+    for (const v of [0.46, 0.18]) { g.fillStyle = "#e8d23a"; g.fillRect(0, vy(v + 0.05), W, vy(v) - vy(v + 0.05)); g.fillStyle = "#c9c9c9"; g.fillRect(0, vy(v + 0.032), W, vy(v + 0.018) - vy(v + 0.032)); }
+    line([[300, 0.95], [700, 0.3]], 26, "#8a5a2a"); for (let i = 0; i < 4; i++) button(512, 0.82 - i * 0.12, "#c9a040", 14); return true; }
+  if (outfit === "puffer") {   // a blue puffer jacket, quilted, white fur trim, a snowflake badge
+    grad("#3f68b4", "#2a4c8c", 0, 1); for (let k = 1; k < 8; k++) line([[0, k / 8], [W, k / 8]], 7, "rgba(20,30,60,0.35)");
+    line([[512, 0.98], [512, 0.05]], 10, "#d8dde6"); g.fillStyle = "#f1f4f8"; g.fillRect(0, vy(0.06), W, H - vy(0.06));
+    g.strokeStyle = "#ffffff"; g.lineWidth = 7; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; g.beginPath(); g.moveTo(700 + Math.cos(a) * 34, vy(0.7) + Math.sin(a) * 34); g.lineTo(700 - Math.cos(a) * 34, vy(0.7) - Math.sin(a) * 34); g.stroke(); } return true; }
+  if (outfit === "biohoodie") {   // a purple hoodie with a yellow biohazard sign and a front pocket
+    grad("#6a3a8c", "#4a2666", 0, 1); grain(0.025);
+    g.fillStyle = "#e8b82a"; g.beginPath(); for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * (Math.PI * 2 / 3); g.moveTo(512 + Math.cos(a) * 30, vy(0.66) + Math.sin(a) * 30); g.arc(512 + Math.cos(a) * 52, vy(0.66) + Math.sin(a) * 52, 40, 0, Math.PI * 2); } g.fill();
+    g.fillStyle = "#6a3a8c"; g.beginPath(); g.arc(512, vy(0.66), 22, 0, Math.PI * 2); g.fill();
+    poly([[360, 0.42], [664, 0.42], [700, 0.2], [324, 0.2]], "#5a307a", 8); line([[470, 0.98], [460, 0.78]], 6, "#e9e4f0"); line([[554, 0.98], [564, 0.78]], 6, "#e9e4f0"); return true; }
   if (outfit === "vampire") {   // dracula_castle (after the user's reference): black tailcoat with gold trim, burgundy waistcoat, white cravat, red brooch
     grad("#24202a", "#121016", 0, 1); grain(0.02);
     poly([[372, 0.86], [652, 0.86], [628, 0.3], [512, 0.22], [396, 0.3]], "#6e1824", 9);                       // the waistcoat
@@ -731,8 +823,8 @@ function paintOutfitV2(g: CanvasRenderingContext2D, outfit: string): boolean {
 }
 
 const pillTexCache = new Map<string, THREE.CanvasTexture>();
-function pillOutfitTexV5(outfit: string, fallbackPaint?: KitOutfitPaint) {
-  const ck = outfit + (RO.outfitsV2 ? "|v2" : "") + (RO.bold ? "|b" : ""); let t = pillTexCache.get(ck);
+function pillOutfitTexV5(outfit: string, fallbackPaint?: KitOutfitPaint, torn = false) {
+  const ck = outfit + (RO.ric ? "|ric" : "") + (RO.outfitsV2 ? "|v2" : "") + (RO.bold ? "|b" : "") + (torn ? "|torn" : ""); let t = pillTexCache.get(ck);
   if (t) return t;
   const W = 2048, H = 1024, HW = 1024;
   const c = document.createElement("canvas");
@@ -830,6 +922,15 @@ function pillOutfitTexV5(outfit: string, fallbackPaint?: KitOutfitPaint) {
     g.drawImage(tmp, 0, 0, 256, 512, HW + HW / 2, 0, HW / 2, H);
   } else {
     g.fillStyle = "#24426B"; g.fillRect(0, 0, W, H);
+  }
+  if (RO.ric) stitchHem(g);
+  if (torn) {   // zombie clothes: dark rips with frayed edges, blood-brown stains, grime (2026-12-17)
+    let sd = outfit.length * 131 + 7; const R = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+    for (let i = 0; i < 14; i++) { const x = R() * W, y = H * (0.15 + 0.8 * R()), r = 30 + 60 * R(); g.fillStyle = `rgba(${90 + R() * 40 | 0},${20 + R() * 20 | 0},${15 + R() * 10 | 0},${0.45 + 0.3 * R()})`;
+      g.beginPath(); for (let k = 0; k <= 9; k++) { const a = (k / 9) * Math.PI * 2, rr = r * (0.6 + 0.6 * R()); k ? g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.7) : g.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.7); } g.fill(); }
+    for (let i = 0; i < 9; i++) { const x = R() * W, y = H * (0.55 + 0.4 * R()), w = 40 + 50 * R(), h = 30 + 60 * R(); g.fillStyle = "#2a1f1c";
+      g.beginPath(); g.moveTo(x, y); for (let k = 0; k <= 6; k++) g.lineTo(x + (k / 6) * w, y + (k % 2 ? h : h * 0.3)); g.lineTo(x + w, y); g.closePath(); g.fill(); }
+    g.fillStyle = "rgba(60,50,35,0.18)"; for (let i = 0; i < 400; i++) g.fillRect(R() * W, R() * H, 6 + 14 * R(), 4 + 8 * R());
   }
 
   t = new THREE.CanvasTexture(c);
@@ -1051,10 +1152,12 @@ export function buildToonV5(
 function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?: KitOutfitPaint): THREE.Group {
   const root = new THREE.Group();
   const out = outlineV5();
+  const ric = RO.ric;
+  const width = ric ? Math.max(0.86, Math.min(1.16, sty.width ?? 1)) : 1;
   const outfit = sty.outfit ?? "prisoner";
   const mustache: V5Mustache = sty.mustache ?? "none";
   const hairC = sty.hairColor ?? "#3a2518";
-  const skinColor = sty.skinColor ?? sty.skin ?? DEFAULT_SKIN;
+  const skinColor = sty.skinColor ?? sty.skin ?? (ric ? "#fff5f0" : DEFAULT_SKIN);
   const light = resolveLighting(sty);
   const hasGlasses = !!sty.glasses || !!sty.gear?.includes("glasses");
   const hasHat = !!sty.hat && sty.hat !== "none";
@@ -1080,8 +1183,9 @@ function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?
   const right = new THREE.Vector3(-Math.cos(g), 0, Math.sin(g));
   const along = (h: number) => hips.clone().addScaledVector(dir, h);
 
-  const shR = along(V5.shoulderH).addScaledVector(right, V5.shoulderX);
-  const shL = along(V5.shoulderH).addScaledVector(right, -V5.shoulderX);
+  const shoulder = along(ric ? 0.872 : V5.shoulderH).addScaledVector(front, ric ? 0.034 : 0);
+  const shR = shoulder.clone().addScaledVector(right, V5.shoulderX * width);
+  const shL = shoulder.clone().addScaledVector(right, -V5.shoulderX * width);
   const hpR = along(0.08).addScaledVector(right, V5.hipX);
   const hpL = along(0.08).addScaledVector(right, -V5.hipX);
 
@@ -1093,24 +1197,44 @@ function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?
 
   const hR = pose.handsWorld ? v3(pose.handR) : v3(pose.handR).add(down);
   const hL = pose.handsWorld ? v3(pose.handL) : v3(pose.handL).add(down);
-  const aR = ik2(shR, hR, V5.upperArm, V5.forearm, pER);
-  const aL = ik2(shL, hL, V5.upperArm, V5.forearm, pEL);
+  const aR = ric ? ricJoint(shR, hR, pER, false) : ik2(shR, hR, V5.upperArm, V5.forearm, pER);
+  const aL = ric ? ricJoint(shL, hL, pEL, false) : ik2(shL, hL, V5.upperArm, V5.forearm, pEL);
 
-  const ank = (f: Pose3["footR"]) => v3(f.p).add(new THREE.Vector3(0, V5.ankleUp, 0));
-  const lR = ik2(hpR, ank(pose.footR), V5.thigh, V5.shin, pKR);
-  const lL = ik2(hpL, ank(pose.footL), V5.thigh, V5.shin, pKL);
+  const ank = (f: Pose3["footR"]) => v3(f.p).add(new THREE.Vector3(0, ric ? 0.007 : V5.ankleUp, 0));
+  const lR = ric ? ricJoint(hpR, ank(pose.footR), pKR, true) : ik2(hpR, ank(pose.footR), V5.thigh, V5.shin, pKR);
+  const lL = ric ? ricJoint(hpL, ank(pose.footL), pKL, true) : ik2(hpL, ank(pose.footL), V5.thigh, V5.shin, pKL);
+
+  // A drawing-only view of the exact same solved skeleton. No alternate IK or animation clock.
+  if (ric && sty.vectorPreview) {
+    const head = new THREE.Group();
+    head.name = "ricHead";
+    head.position.copy(along(1.49)).addScaledVector(front, 0.082);
+    head.position.add(new THREE.Vector3(pose.head?.dx ?? 0, pose.head?.dy ?? 0, 0));
+    head.rotateY(g + (pose.head?.turn ?? 0));
+    head.rotateX(-(pose.nod ?? 0));
+    head.rotateZ(pose.head?.tilt ?? 0);
+    head.scale.x = 1 + 0.025 * Math.sin(sty.seed ?? 0);
+    const hair = new THREE.Group();
+    hair.scale.set(1.02, 1.08, 1.89);
+    head.add(hair);
+    root.add(head);
+    root.name = "VectorMascot";
+    root.userData = { pose, hips, shR, shL, hpR, hpL, aR, aL, lR, lL };
+    return root;
+  }
 
   // --- 1. SLEEK BEAN/PILL TORSO WITH ENVIRONMENT CEL-GLOW + CHIN CONTACT AO ---
   const torsoQ = new THREE.Quaternion().setFromUnitVectors(Y, dir).multiply(new THREE.Quaternion().setFromAxisAngle(Y, g));
-  const pillMat = makeRefCelMat(pillOutfitTexV5(outfit === "dress" && sty.dressColor ? "dress" + sty.dressColor : outfit, fallbackOutfitPaint), light, false, true);
-  const torso = add(pillTorsoGeoV5(), pillMat, root, true);
+  const pillMat = makeRefCelMat(pillOutfitTexV5(outfit === "dress" && sty.dressColor ? "dress" + sty.dressColor : outfit, fallbackOutfitPaint, !!sty.torn), light, false, true);
+  const torso = add(ric ? ricModel.torso : pillTorsoGeoV5(), pillMat, root, true);
+  torso.scale.x = width;
   torso.position.copy(hips);
   torso.quaternion.copy(torsoQ);
   // a flared skirt (2026-12-16): an open cone from the waist to the knee, cel-shaded in the dress colour, with a darker hem band
   if (sty.skirt) {
     const skM = makeRefCelMat(solidTex(sty.skirt), light, false, false);
     skM.side = THREE.DoubleSide;
-    const sk = add(skirtGeoV5(), skM, root, true);
+    const sk = add(skirtGeoV5(sty.skirtLen ?? 1, sty.skirtFlare ?? 1), skM, root, true);
     sk.position.copy(along(0.30));
     sk.quaternion.copy(torsoQ);
   }
@@ -1133,10 +1257,21 @@ function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?
 
   // --- 2. SLIM MATTE-CHARCOAL STICK ARMS + C-MITTEN TEARDROP NUB HANDS ---
   for (const [sh, a, grip] of [[shR, aR, pose.gripR], [shL, aL, pose.gripL]] as const) {
-    addStickCurve([sh, a.joint, a.tip], V5.limbR, root);
+    addStickCurve([sh, a.joint, a.tip], ric ? 0.032 : V5.limbR, root);
+    if (ric) {
+      const thumb = add(G.sphere, ricInk);
+      thumb.position.copy(a.tip).addScaledVector(right, sh === shR ? -0.064 : 0.064).addScaledVector(front, 0.039);
+      thumb.scale.setScalar(0.042);
+      const axis = a.tip.clone().sub(a.joint).normalize();
+      const cuff = add(G.sphere, makeRefCelMat(solidTex("#fff0ca"), light, false));
+      cuff.position.copy(a.tip).addScaledVector(axis, -0.072);
+      cuff.scale.set(0.071, 0.024, 0.071);
+      cuff.quaternion.setFromUnitVectors(Y, axis);
+    }
     const nub = new THREE.Mesh(G.sphere, stickMatV5());
     nub.position.copy(a.tip);
-    nub.scale.set(V5.limbR * 1.9, V5.limbR * 2.2, V5.limbR * 1.6);
+    if (ric) nub.scale.setScalar(0.083);
+    else nub.scale.set(V5.limbR * 1.9, V5.limbR * 2.2, V5.limbR * 1.6);
     nub.castShadow = true;
     root.add(nub);
     if (grip === "point") {
@@ -1149,6 +1284,13 @@ function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?
   for (const [hp, l, foot] of [[hpR, lR, pose.footR], [hpL, lL, pose.footL]] as const) {
     const gy = foot.p[1] + 0.02;
     const fw = new THREE.Vector3(Math.sin(foot.heading), 0, Math.cos(foot.heading));
+    if (ric) {
+      const toe = l.tip.clone().addScaledVector(fw, 0.205);
+      toe.addScaledVector(new THREE.Vector3(fw.z, 0, -fw.x), hp === hpR ? -0.086 : 0.086);
+      addStickCurve([hp, l.joint, l.tip], 0.038, root);
+      addStickCurve([l.tip, toe], 0.041, root);
+      continue;
+    }
     const anklePos = new THREE.Vector3(l.tip.x, gy, l.tip.z);
     addStickCurve([hp, l.joint, anklePos], V5.limbR, root);
     const toePos = anklePos.clone().addScaledVector(fw, 0.16);
@@ -1163,13 +1305,18 @@ function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?
   head.rotateY(g + (hc.turn ?? 0));
   head.rotateX(-(pose.nod ?? 0));
   head.rotateZ(hc.tilt ?? 0);
+  if (ric) head.name = "ricHead";
   root.add(head);
   // faceV2: a rounder, fuller head (the reference's heads are near-circles that read round in 3/4 too); lifted so the chin gap stays
-  if (RO.faceV2) { head.scale.set(1.06, 1.1, 1.22); head.position.y += V5.headR * 0.07; }
+  if (ric) {
+    head.position.copy(along(1.49)).addScaledVector(front, 0.082);
+    head.position.add(new THREE.Vector3(hc.dx ?? 0, hc.dy ?? 0, 0));
+    head.scale.x = 1 + 0.025 * Math.sin(sty.seed ?? 0);
+  } else if (RO.faceV2) { head.scale.set(1.06, 1.1, 1.22); head.position.y += V5.headR * 0.07; }
 
   const flushK = Math.round((pose.face?.flush ?? 0) * 10) / 10;
   const skullMat = makeRefCelMat(headBaseTexV5(hasHat, flushK > 0 ? "#" + new THREE.Color(skinColor).lerp(new THREE.Color("#e04a42"), 0.62 * flushK).getHexString() : skinColor), light, true, false);
-  add(headGeoV5(), skullMat, head, true);
+  add(ric ? ricModel.skull : headGeoV5(), skullMat, head, true);
 
   const faceM = new THREE.MeshBasicMaterial({
     map: faceTexV5(
@@ -1180,7 +1327,8 @@ function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?
       !!sty.sweat,
       !!sty.intenseEyes,
       !!sty.lashes,
-      !!sty.vampire,
+      !!sty.vampire || sty.zombie === "boss",
+      sty.zombie ?? null,
     ),
     transparent: true,
     depthWrite: false,
@@ -1189,10 +1337,16 @@ function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?
     polygonOffsetUnits: -2,
   });
   faceM.userData.own = true;
-  const fc = new THREE.Mesh(faceCapV5(), faceM);
+  const fc = new THREE.Mesh(ric ? ricModel.face : faceCapV5(), faceM);
   head.add(fc);
 
-  buildHeadgearV5(head, sty, light, add);
+  const gear = ric ? new THREE.Group() : head;
+  if (ric) {
+    gear.scale.set(1.02, 1.08, 1.89);
+    head.add(gear);
+  }
+  buildHeadgearV5(gear, sty, light, add);
+  if (sty.zombie) zombieExtras(sty.zombie, { head, root, light, add, hands: [aR.tip, aL.tip], shoulders: [shR, shL], chest: along(V5.torsoH * 0.75), R: V5.headR });
 
   const cs = contactShadow();
   const fr = pose.footR.p, fl = pose.footL.p;
@@ -1203,4 +1357,75 @@ function buildV5Inner(pose: V5PoseInput, sty: V5StyleInput, fallbackOutfitPaint?
 
   root.userData.toon = true;
   return root;
+}
+
+// ---------------- ZOMBIE TYPES (2026-12-17, zombie_dhaba, after the user's reference sheet) ----------------
+type FaceGeo = { X: (x: number) => number; Yc: (y: number) => number; L: (d: number) => number; sep: number; eyeY: number; ink: string };
+function zombieFace(g: CanvasRenderingContext2D, kind: string, f: FaceGeo) {
+  const { X, Yc, L, sep, eyeY, ink } = f;
+  let sd = kind.length * 977; const R = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+  const glowEyes = (c0: string, c1: string, r = 0.07) => { for (const s of [-1, 1]) { const gx = X(s * sep), gy = Yc(eyeY), gr = g.createRadialGradient(gx, gy, 0, gx, gy, L(r * 1.6));
+    gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.25, c0); gr.addColorStop(0.6, c1); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.beginPath(); g.arc(gx, gy, L(r * 1.6), 0, Math.PI * 2); g.fill(); } };
+  const wound = (x: number, y: number, r: number) => { g.fillStyle = "#7a1c18"; g.beginPath(); for (let i = 0; i <= 10; i++) { const a = (i / 10) * Math.PI * 2, rr = r * (0.7 + 0.5 * R()); i ? g.lineTo(X(x) + Math.cos(a) * L(rr), Yc(y) + Math.sin(a) * L(rr)) : g.moveTo(X(x) + Math.cos(a) * L(rr), Yc(y) + Math.sin(a) * L(rr)); } g.fill();
+    g.fillStyle = "#b8322a"; g.beginPath(); g.arc(X(x), Yc(y), L(r * 0.45), 0, Math.PI * 2); g.fill(); };
+  const lines = (col: string, n: number, w: number, region: [number, number, number, number]) => { g.strokeStyle = col; g.lineWidth = L(w); g.lineCap = "round";
+    for (let i = 0; i < n; i++) { let x = region[0] + R() * (region[2] - region[0]), y = region[1] + R() * (region[3] - region[1]); g.beginPath(); g.moveTo(X(x), Yc(y)); for (let k = 0; k < 4; k++) { x += (R() - 0.5) * 0.12; y += (R() - 0.5) * 0.12; g.lineTo(X(x), Yc(y)); } g.stroke(); } };
+  if (kind === "classic" || kind === "swamp" || kind === "mutant") wound(0.3, -0.1, 0.06);
+  if (kind === "decayed") {   // the right half a skull: bone, an empty socket with a red glint, the nose hole, a row of teeth
+    g.save(); g.beginPath(); g.ellipse(X(0.2), Yc(-0.02), L(0.27), L(0.36), 0, 0, Math.PI * 2); g.clip();
+    g.fillStyle = "#b83a30"; g.fillRect(X(0.0), Yc(0.4), L(0.5), L(0.8)); g.fillStyle = "#eadfc6"; g.beginPath(); g.ellipse(X(0.22), Yc(0.0), L(0.23), L(0.32), 0, 0, Math.PI * 2); g.fill(); g.restore();
+    g.fillStyle = "#1a1210"; g.beginPath(); g.ellipse(X(sep), Yc(eyeY), L(0.08), L(0.07), 0, 0, Math.PI * 2); g.fill(); g.fillStyle = "#e0402a"; g.beginPath(); g.arc(X(sep + 0.01), Yc(eyeY), L(0.022), 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#1a1210"; g.beginPath(); g.moveTo(X(0.06), Yc(-0.03)); g.lineTo(X(0.12), Yc(-0.1)); g.lineTo(X(0.02), Yc(-0.1)); g.closePath(); g.fill();
+    for (let i = 0; i < 4; i++) { g.fillStyle = "#f6f0e0"; g.strokeStyle = ink; g.lineWidth = L(0.008); g.fillRect(X(0.05 + i * 0.05), Yc(-0.16), L(0.042), L(0.06)); g.strokeRect(X(0.05 + i * 0.05), Yc(-0.16), L(0.042), L(0.06)); } }
+  if (kind === "radiation") { lines("rgba(120,255,60,0.55)", 7, 0.012, [-0.38, -0.3, 0.38, 0.3]); glowEyes("#7cff3c", "rgba(60,220,40,0.6)"); }
+  if (kind === "fire") { lines("#ff8a1e", 9, 0.016, [-0.4, -0.35, 0.4, 0.35]); glowEyes("#ffb020", "rgba(255,90,0,0.7)"); }
+  if (kind === "frozen") { g.fillStyle = "rgba(245,252,255,0.75)"; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(X(-0.35 + R() * 0.7), Yc(0.25 + R() * 0.15), L(0.03 + R() * 0.04), 0, Math.PI * 2); g.fill(); } }
+  if (kind === "infected") { lines("rgba(140,40,120,0.6)", 6, 0.012, [0.05, -0.3, 0.4, 0.3]); wound(0.32, 0.16, 0.05); }
+  if (kind === "armored") {   // a steel plate over the right half, rivets, a red glowing eye
+    g.fillStyle = "#8e959c"; g.strokeStyle = ink; g.lineWidth = L(0.016); g.beginPath(); g.moveTo(X(0.03), Yc(0.32)); g.lineTo(X(0.36), Yc(0.26)); g.lineTo(X(0.42), Yc(-0.05)); g.lineTo(X(0.3), Yc(-0.28)); g.lineTo(X(0.03), Yc(-0.3)); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#5d646b"; for (const [x, y] of [[0.08, 0.26], [0.3, 0.22], [0.36, -0.02], [0.25, -0.22], [0.08, -0.24]]) { g.beginPath(); g.arc(X(x), Yc(y), L(0.016), 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = "#2a2e33"; g.beginPath(); g.arc(X(sep), Yc(eyeY), L(0.075), 0, Math.PI * 2); g.fill(); const gx = X(sep), gy = Yc(eyeY), gr = g.createRadialGradient(gx, gy, 0, gx, gy, L(0.07));
+    gr.addColorStop(0, "#fff0f0"); gr.addColorStop(0.3, "#ff2020"); gr.addColorStop(1, "rgba(255,0,0,0)"); g.fillStyle = gr; g.beginPath(); g.arc(gx, gy, L(0.07), 0, Math.PI * 2); g.fill(); }
+  if (kind === "boss") { glowEyes("#ff3a2a", "rgba(255,30,10,0.6)", 0.065); wound(-0.3, -0.12, 0.05);
+    g.fillStyle = "#1a0e0c"; g.beginPath(); g.ellipse(X(0), Yc(-0.17), L(0.13), L(0.06), 0, 0, Math.PI * 2); g.fill(); g.fillStyle = "#f6f0e0";
+    for (let i = 0; i < 6; i++) { const x = -0.11 + i * 0.044; g.beginPath(); g.moveTo(X(x), Yc(-0.12)); g.lineTo(X(x + 0.022), Yc(-0.17)); g.lineTo(X(x + 0.044), Yc(-0.12)); g.fill(); g.beginPath(); g.moveTo(X(x), Yc(-0.22)); g.lineTo(X(x + 0.022), Yc(-0.17)); g.lineTo(X(x + 0.044), Yc(-0.22)); g.fill(); } }
+  if (kind === "mutant") { g.fillStyle = "#e48aa8"; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(X(0.3 + R() * 0.12), Yc(0.05 + R() * 0.25), L(0.03 + R() * 0.03), 0, Math.PI * 2); g.fill(); } }
+}
+const glowSpriteTex = new Map<string, THREE.CanvasTexture>();
+function glowSprite(col: string, size: number) { let t = glowSpriteTex.get(col); if (!t) { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d")!, g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, col); g.addColorStop(0.5, col.replace(/[\d.]+\)$/, "0.35)")); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); t = new THREE.CanvasTexture(c); glowSpriteTex.set(col, t); }
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); s.scale.setScalar(size); s.userData.own = true; return s; }
+/** the 3D extras of a zombie type: on the head (follows it), on the shoulders and hands, glows */
+function zombieExtras(kind: string, o: { head: THREE.Object3D; root: THREE.Object3D; light: V5Lighting; add: (geo: THREE.BufferGeometry, m: THREE.Material, p?: THREE.Object3D, ink?: boolean) => THREE.Mesh;
+  hands: THREE.Vector3[]; shoulders: THREE.Vector3[]; chest: THREE.Vector3; R: number }) {
+  const { head, root, light, add, hands, shoulders, chest, R } = o, cel = (c: string) => makeRefCelMat(solidTex(c), light, false, false);
+  const cone = (m: THREE.Material, parent: THREE.Object3D, p: THREE.Vector3, sx: number, sy: number, rot: [number, number, number] = [Math.PI, 0, 0], ink = true) => { const c = add(G.cone, m, parent, ink); c.position.copy(p); c.scale.set(sx, sy, sx); c.rotation.set(...rot); return c; };
+  const ball = (m: THREE.Material, parent: THREE.Object3D, p: THREE.Vector3, r: number, ink = true) => { const b = add(G.sphere, m, parent, ink); b.position.copy(p); b.scale.setScalar(r); return b; };
+  const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+  if (kind === "radiation" || kind === "swamp") { const slime = cel(kind === "radiation" ? "#7cff3c" : "#8fbf3a");
+    for (let i = 0; i < 6; i++) cone(slime, head, V((-0.9 + i * 0.36) * R, 0.66 * R, 0.5 * R), 0.06 * R, 0.24 * R);
+    for (const h of hands) for (let k = 0; k < 2; k++) cone(slime, root, h.clone().add(V((k - 0.5) * 0.08, -0.1, 0)), 0.03, 0.16);
+    if (kind === "swamp") ball(cel("#5d8a2e"), head, V(0.2 * R, 1.06 * R, -0.1 * R), 0.3 * R);
+    if (kind === "radiation") { const aura = glowSprite("rgba(110,255,60,0.55)", 2.4); aura.position.copy(chest); root.add(aura); } }
+  if (kind === "frozen") { const ice = cel("#cfefff");
+    for (let i = 0; i < 9; i++) cone(ice, head, V((-1.0 + i * 0.25) * R, 0.66 * R, (0.2 + 0.4 * Math.cos(i)) * R), 0.05 * R, (0.18 + 0.1 * (i % 3)) * R);
+    ball(cel("#f4fbff"), head, V(0, 1.12 * R, -0.05 * R), 0.42 * R).scale.set(0.95 * R, 0.25 * R, 0.62 * R);
+    for (const h of [...hands, ...shoulders]) for (let k = 0; k < 3; k++) cone(ice, root, h.clone().add(V((k - 1) * 0.06, -0.08, 0)), 0.025, 0.14); }
+  if (kind === "fire") { const fl = [new THREE.MeshBasicMaterial({ color: "#ff7a1e", transparent: true, opacity: 0.9, toneMapped: false }), new THREE.MeshBasicMaterial({ color: "#ffd23c", transparent: true, opacity: 0.85, toneMapped: false })];
+    // a ring of tongues round the head (big, outside the silhouette like the reference), more on the shoulders and arms
+    for (let i = 0; i < 11; i++) { const a = -1.75 + i * 0.35, c = cone(fl[i % 2], head, V(Math.sin(a) * 1.08 * R, (0.25 + 0.75 * Math.cos(a)) * R, -0.1 * R), (0.2 + 0.05 * (i % 2)) * R, (0.75 + 0.35 * ((i * 7) % 3)) * R, [0, 0, -a * 0.8], false); c.castShadow = false; }
+    for (const sh of shoulders) for (let k = 0; k < 3; k++) { const c = cone(fl[k % 2], root, sh.clone().add(V((k - 1) * 0.07, 0.16, -0.02)), 0.1, 0.42 + 0.1 * k, [0, 0, (k - 1) * 0.3], false); c.castShadow = false; }
+    for (const h of hands) { const c = cone(fl[1], root, h.clone().add(V(0, 0.12, 0)), 0.07, 0.28, [0, 0, 0], false); c.castShadow = false; }
+    const aura = glowSprite("rgba(255,120,30,0.75)", 2.8); aura.position.copy(chest); root.add(aura); }
+  if (kind === "mutant" || kind === "infected") { const pink = cel(kind === "mutant" ? "#e48aa8" : "#d070b8");
+    for (let i = 0; i < 6; i++) ball(pink, head, V((0.72 + 0.12 * Math.sin(i * 2)) * R, (0.2 + 0.18 * i) * R * 0.8, (0.1 + 0.2 * Math.cos(i * 1.7)) * R), (0.16 + 0.05 * (i % 3)) * R);
+    if (kind === "infected") for (let i = 0; i < 3; i++) ball(pink, root, chest.clone().add(V(0.12 - i * 0.1, -0.15 + i * 0.12, 0.2)), 0.06);
+    if (kind === "mutant") { const claw = cel("#f0e6dc"); for (const h of hands) for (let k = 0; k < 3; k++) cone(claw, root, h.clone().add(V((k - 1) * 0.06, -0.12, 0.05)), 0.03, 0.22, [Math.PI * 0.9, 0, (k - 1) * 0.3]);
+      for (const h of hands) ball(pink, root, h.clone().add(V(0, 0.05, 0)), 0.11); } }
+  if (kind === "armored") { const steel = cel("#8e959c"); for (const sh of shoulders) ball(steel, root, sh.clone().add(V(0, 0.04, 0)), 0.14).scale.set(0.16, 0.1, 0.16);
+    const eye = glowSprite("rgba(255,40,30,0.9)", 0.35 * R / 0.455); eye.position.set(0.125 * R * 1.3, 0.06 * R, 0.95 * R); head.add(eye); }
+  if (kind === "boss") { const dark = cel("#2a2a2e"), bone = cel("#e8e2d4"), fur = cel("#e9e4da");
+    for (const [j, sh] of shoulders.entries()) for (let k = 0; k < 3; k++) cone(bone, root, sh.clone().add(V((j ? -1 : 1) * (0.04 + 0.05 * k), 0.1, -0.04 + 0.04 * k)), 0.075, 0.36 - 0.06 * k, [0.15 * (k - 1), 0, (j ? 1 : -1) * (0.35 + 0.25 * k)]);
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; ball(fur, root, chest.clone().add(V(Math.cos(a) * 0.26, 0.32 + 0.03 * Math.sin(i * 3), Math.sin(a) * 0.18)), 0.1); }
+    for (let i = 0; i < 5; i++) { const x = -0.8 + i * 0.4; cone(cel("#b9bcc2"), head, V(x * R, (1.42 + 0.05 * (2 - Math.abs(i - 2))) * R, -0.1 * R), 0.15 * R, 0.5 * R, [0, 0, -x * 0.6]); } }   // silver spikes standing out of the cap
 }

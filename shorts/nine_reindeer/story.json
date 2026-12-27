@@ -1,0 +1,253 @@
+{
+ "title": "How to Survive Santa's Killer Reindeer",
+ "premise": "Every escape fails because of a real reindeer ability; a real craving for salt is what saves you.",
+ "stakes": {
+  "line": 2,
+  "hero": "you, the carrot thief in a sleeveless shirt",
+  "at_risk": "being trampled by nine reindeer",
+  "urgency": "six hours until sunrise"
+ },
+ "big_question": {
+  "question": "what stops them, if running can't?",
+  "asked": 1,
+  "answered": 18
+ },
+ "head_fake": {
+  "expected": "their antlers will drop off before Christmas",
+  "setup": 13,
+  "actual": "they are all female, so the antlers stay on until spring",
+  "turn": 15
+ },
+ "rehooks": [
+  {
+   "line": 4,
+   "closes": "the forest hides you",
+   "opens": "it sees in the dark"
+  },
+  {
+   "line": 7,
+   "closes": "the snow hides you",
+   "opens": "it smells the carrot"
+  },
+  {
+   "line": 11,
+   "closes": "Santa says she is friendly",
+   "opens": "eight more arrive"
+  },
+  {
+   "line": 16,
+   "closes": "why the antlers stay",
+   "opens": "the tree is falling"
+  }
+ ],
+ "turns": [
+  2,
+  6,
+  9,
+  13,
+  17,
+  20,
+  22
+ ],
+ "mechanism": {
+  "lines": [
+   18,
+   21
+  ],
+  "simile": "like ice cream"
+ },
+ "mocker": {
+  "line": 10,
+  "says": "Relax, she's friendly!"
+ },
+ "dialogue_lines": [
+  10
+ ],
+ "plant_payoff": [
+  "hot cocoa (line 3) pays off at line 20",
+  "'she's friendly' (line 10) gives away line 15",
+  "the one stolen carrot (line 1) against nine reindeer in line 23"
+ ],
+ "exaggeration": "nine reindeer hunt one person all night over a carrot",
+ "facts": [
+  {
+   "claim": "top speed about 50 mph / 80 km/h (a peak, not a cruising speed)",
+   "sources": [
+    "https://www.ukri.org/news-and-events/lives-and-livelihoods/future-generations/how-reindeer-are-uniquely-designed-to-pull-santas-sleigh/",
+    "https://www.discoverwildlife.com/mammals/how-far-do-reindeer-migrate"
+   ]
+  },
+  {
+   "claim": "the reflective layer in the eye turns blue in winter and they see UV",
+   "sources": [
+    "https://www.rte.ie/brainstorm/2024/1214/1266646-reindeers-biology-warmth-fitness-sight-steadiness-transport",
+    "https://www.amnh.org/explore/news-blogs/caribou-uv-vision-food"
+   ]
+  },
+  {
+   "claim": "feet click as tendons slip over bone",
+   "sources": [
+    "https://www.uaf.edu/news/archives/news-archives-2002-2010/featured/05/reindeer/sound.php",
+    "https://link.springer.com/10.1038/s41598-022-08303-z"
+   ]
+  },
+  {
+   "claim": "hollow hair helps them float; they swim about 6 mph",
+   "sources": [
+    "https://www.nwf.org/Magazines/National-Wildlife/2011/Reindeer-at-Christmas",
+    "https://www.cairngormreindeer.co.uk/tag/swimming-reindeer/"
+   ]
+  },
+  {
+   "claim": "males usually drop antlers before Christmas, females keep them until spring",
+   "sources": [
+    "https://www.discoverwildlife.com/mammals/why-do-female-reindeer-grow-antlers",
+    "https://www.snopes.com/fact-check/reindeer-games"
+   ]
+  },
+  {
+   "claim": "North Asian herders draw reindeer to camp with salt and human urine",
+   "sources": [
+    "https://gizmodo.com/meet-the-animals-that-go-wild-for-your-pee-1829478458",
+    "https://royalsocietypublishing.org/rstb/article/380/1926/20240203/235012/Multi-species-entanglements-and-stable-isotope"
+   ]
+  },
+  {
+   "claim": "threatened herds run in a circle, the 'reindeer cyclone' (normally round their own young, here round the hero)",
+   "sources": [
+    "https://www.popsci.com/science/reindeer-cyclone/",
+    "https://livescience.com/64778-vikings-reindeer-cyclone.html"
+   ]
+  },
+  {
+   "claim": "they smell lichen under about 90-100 cm of soft snow",
+   "sources": [
+    "https://paliskunnat.fi/reindeer/?p=67",
+    "https://link.springer.com/content/pdf/10.1186/s40462-021-00276-4.pdf"
+   ]
+  }
+ ],
+ "simplified": "Males USUALLY drop theirs by December (a few keep them, and castrated males do too). 'Turn blue' is the layer behind the retina. That a person looks dark in UV is an inference from fur and urine absorbing it. The herd circling a person is staged; real cyclones protect the calves. Smelling a carrot is inferred from lichen.",
+ "beats": [
+  {
+   "line": 1,
+   "show": "yanks the carrot, the reindeer turns",
+   "camera": "face close-up, pull back"
+  },
+  {
+   "line": 2,
+   "show": "gallop behind the hero, low moon",
+   "camera": "side track"
+  },
+  {
+   "line": 3,
+   "show": "hides behind a pine with a thermos",
+   "camera": "push through trunks"
+  },
+  {
+   "line": 4,
+   "show": "two blue eyes switch on in the dark",
+   "camera": "slow push to the eyes",
+   "hide": "salt and that they are female"
+  },
+  {
+   "line": 5,
+   "show": "dives under the snow, one eye peeking",
+   "camera": "drop to snow level"
+  },
+  {
+   "line": 6,
+   "show": "hoof lands beside the face, tendon flicks",
+   "camera": "macro on the hoof"
+  },
+  {
+   "line": 7,
+   "show": "nose sniffs down to the carrot",
+   "camera": "push down the nose"
+  },
+  {
+   "line": 8,
+   "show": "ice cracks in a star, hero drops in",
+   "camera": "crane up over the lake"
+  },
+  {
+   "line": 9,
+   "show": "antlers cut the water like a fin",
+   "camera": "skim the water"
+  },
+  {
+   "line": 10,
+   "show": "Santa waves with a mug",
+   "camera": "swing to Santa",
+   "hide": "salt and that they are female"
+  },
+  {
+   "line": 11,
+   "show": "eight pairs of blue eyes on the ridge",
+   "camera": "rise to the ridge"
+  },
+  {
+   "line": 12,
+   "show": "nine reindeer swirl, snow wall rises",
+   "camera": "aerial over the cyclone"
+  },
+  {
+   "line": 13,
+   "show": "climbs a pine out of the swirl",
+   "camera": "spiral up the trunk",
+   "hide": "salt and that they are female"
+  },
+  {
+   "line": 14,
+   "show": "moon slides, antlers stay",
+   "camera": "slow drift",
+   "hide": "salt and that they are female"
+  },
+  {
+   "line": 15,
+   "show": "they toss their heads proudly",
+   "camera": "push to a face"
+  },
+  {
+   "line": 16,
+   "show": "nine rams, roots tear out",
+   "camera": "shake, tilt down"
+  },
+  {
+   "line": 17,
+   "show": "hero hangs from the tilting tree",
+   "camera": "push to the face",
+   "hide": "salt and that they are female"
+  },
+  {
+   "line": 18,
+   "show": "salt block in moonlight",
+   "camera": "macro"
+  },
+  {
+   "line": 19,
+   "show": "herd trots to a camp",
+   "camera": "aerial"
+  },
+  {
+   "line": 20,
+   "show": "looks at the empty thermos, then at us",
+   "camera": "quick push to the eyes"
+  },
+  {
+   "line": 21,
+   "show": "from behind only, letters appear below",
+   "camera": "crane from the back"
+  },
+  {
+   "line": 22,
+   "show": "nine skid to a stop, tongues out",
+   "camera": "low, along the snow"
+  },
+  {
+   "line": 23,
+   "show": "walk home at sunrise, carrot held out, nine faces stare at one carrot",
+   "camera": "aerial sunrise"
+  }
+ ]
+}

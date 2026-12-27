@@ -1,0 +1,7 @@
+// The numbered frames of the approval sheets: a line (from 0), the word it lands on and a small offset. npx tsx shorts/nine_reindeer/sheet_frames.ts -> sheet_frames.json, prints the frame numbers
+import fs from "node:fs"; import { wordOf, FRAMES } from "./layout";
+const P: [number, string, number, number?][] = [[0, "If", -4], [0, "bother", 14], [1, "fifty", 6], [1, "sunrise", 8], [2, "forest", 2], [2, "hot", 14], [3, "eyes", 3], [3, "blue", 10], [3, "dark", 0], [4, "bury", 3], [4, "breath", 0], [5, "click", 4, 1], [5, "tendons", 12], [5, "above", 4], [6, "smell", 10], [6, "feet", 0],
+  [7, "run", 4], [7, "onto", 12], [7, "shatters", -1], [7, "shatters", 8], [8, "floats", 6], [8, "faster", 4], [9, "waves", 6], [9, "friendly", 2], [10, "up", 0], [11, "race", 28], [11, "antlers", 0], [12, "climb", 6], [12, "Christmas", 0], [13, "Two", 0], [13, "off", 0], [14, "aren't", 6], [14, "keep", 10],
+  [15, "ram", 12], [15, "falling", 4], [16, "stop", 8], [17, "salt", 8], [18, "herders", 6], [18, "pee", 0], [19, "drank", 4], [19, "cocoa", 2], [20, "sign", 8], [20, "snow", 6], [21, "brakes", 4], [21, "lick", 6], [22, "follow", 6], [22, "return", 14], [22, "One", 6], [22, "Nine", 25]];
+const lines = fs.readFileSync("shorts/nine_reindeer/voice_en.txt", "utf8").split("\n").filter(Boolean), J = P.map(([s, w, o, nth], i) => ({ n: i + 1, f: Math.min(FRAMES - 1, Math.max(0, wordOf(s, w, nth ?? 0) + o)), s, t: lines[s] }));
+fs.writeFileSync("shorts/nine_reindeer/sheet_frames.json", JSON.stringify(J)); console.log(J.map((q) => q.f).join(" "));

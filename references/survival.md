@@ -6,8 +6,8 @@ was approved by the channel owner; the two finished episodes are the worked exam
 
 | example | threat | what to copy from it |
 |---|---|---|
-| `shorts/croc_swamp` | a realistic animal (kit/real/croc.ts), a tide | the ATTACK WINDOW (attack.ts): approach → stare → false calm → burst → fight → the hero's move → splash back; cuts + shake inside it; fear acting; fx; fear.ts |
-| `shorts/dracula_castle` | a legend's villain (public domain, the user's own design), a castle | night/day story clock, impossible poses (a toon turned over in sets.ts), interiors open on one side, entering rooms through windows, gothic score |
+| `shorts/croc_swamp` | a realistic animal (kit/real/croc.ts), a tide | the ATTACK WINDOW (attack.ts): approach → stare → false calm → burst → fight → the hero's move → splash back; continuous tracking through it; fear acting; fx; fear.ts |
+| `shorts/dracula_castle` | a legend's villain (public domain, the user's own design), a castle | night/day story clock, impossible poses (a character turned over in sets.ts), interiors open on one side, entering rooms through windows, gothic score |
 
 Start a new episode from the closest one: `node scripts/new_short.mjs <name> --from croc_swamp` (or `--from dracula_castle`),
 then replace the script, the beat sheet, the story clock, the world, the cast and the attack beats.
@@ -15,6 +15,9 @@ then replace the script, the beat sheet, the story clock, the world, the cast an
 ## 1. The story (the "Stranded" formula, from the three reference transcripts)
 - Hook, one line: "If you're stranded in [place], [the obvious danger] isn't the worst part" / "If you spend a night in…".
   Second person, present tense, no names, no backstory.
+- **The first seven seconds** (storytelling.md §0, 2026-12-27) win over the two examples: the threat is in the picture within 1 s and the
+  first thing goes wrong in line 1 or 2. Both examples explain in line 2 ("You see, …"); do not copy that. Prefer a danger in the
+  viewer's own life (bed, tent, home) over a famous monster, and make it exact (7 meters, not "huge").
 - The loop, 6-9 times: "So you [build / do a concrete, visible thing]. But [it fails]." Each "but" comes from one of three
   sources, mixed: the threat gets smarter; nature hits (tide, rain, cold, sun, wind); the hero's own fix causes the next
   problem. Every fix is a physical object the set shows, so the world changes every few seconds.
@@ -22,7 +25,7 @@ then replace the script, the beat sheet, the story clock, the world, the cast an
 - "That night…": the threat's big move. A false calm right before it.
 - The way out is a REAL, checkable mechanism (the tide drains to the sea; a vampire can't cross running water in the 1897
   novel; fladry flags stop wolves), told after "Well," at ~60-70 %, with 2 sources each in story.json.
-- The ending pays off a word of the hook ("the tide is finally on your side"). 200-245 words, `checkers/script_check.py`.
+- The ending pays off a word of the hook ("the tide is finally on your side"). 150-245 words, `checkers/script_check.py`.
 - Topics: check YouTube saturation first (avoid what many channels already did). Villains: public domain (Dracula, the
   Minotaur, the Headless Horseman, Medusa, folklore) or invented. NEVER a studio's character (no Joker, Thanos, Pennywise…):
   copyright strikes. A design the USER supplies as an image is theirs: follow it (the Count's cape, widow's peak and fangs).
@@ -35,20 +38,18 @@ then replace the script, the beat sheet, the story clock, the world, the cast an
   effort), `facePant` (after). Bodies from points (`poseFromPoints`): thrown down onto the back, crab-crawl backwards, kneel
   and shove, climb, dive aside; `tremble` 0..1 on everything scared; `flinch(F, hits)` 2 frames after each strike.
 - The rule from the reference: the hero's body reacts 2-3 frames AFTER the threat's move, and every reaction answers it.
-- Impossible poses (crawling head-first down a wall, lying in a box) = a toon built in sets.ts and turned over as a group
+- Impossible poses (crawling head-first down a wall, lying in a box) = a character built in sets.ts and turned over as a group
   (dracula_castle/sets.ts `countSpecial`); flatten it against walls (scale z 0.5) and drop the cape so the limbs read.
 
 ## 3. The threat and the attack window
-- Real animals are realistic models next to the toon hero (kit/real/croc.ts: a bending spine, scales, wet skin, teeth,
+- Real animals are realistic models next to the bean hero (kit/real/croc.ts: a bending spine, scales, wet skin, teeth,
   slit-pupil eyes with eyeshine, clawed legs). Another animal: build it the same way (spine of rings + rigid head + legs),
   check it on a turnaround in daylight first (croc_attack_test `CrocModel`).
 - The attack window (croc_swamp/attack.ts) is ONE module with the beats on the narration's words (`AB`), the threat's pose,
-  the hero's pose, the slab/prop, the fx events and the shots. The film's camera is `hookedCamera(base, HOOK)` (layout.ts);
-  attack.ts sets `HOOK.cam = attackCamera(SHOTS, IMPACTS)` and `HOOK.win`.
+  the hero's pose, the slab/prop, the fx events and the camera targets. Use the same `filmCamera` path throughout. Translate any inherited attack shots into timed keys on that path.
 - Stage it like the reference (threat.ts header): slow approach and a stare (eye close-up) → false calm → the burst from
   OUTSIDE the frame in ~0.25 s, a near miss within ~0.3 m of the face → the fight (snaps, thrash, the platform tips, splinters)
-  → the hero's planted move → the threat recoils / falls back. Shots every 1-1.6 s with hard cuts, impact shake; the last shot
-  flies back to the one-take camera's next key. Declare the window in checks.ts `sweeps` (its cuts are on purpose).
+  → the hero's planted move → the threat recoils / falls back. Track the action in one take and keep the hero and threat in frame at contact. Check continuity through the attack.
 - Effects (kit/film/fx.ts, events on frames): splash (droplets + spray), ripples, splinters, dust, embers, steam, bubbles.
   Leaves sway in the wind (croc_swamp/sets.ts `WIND`).
 
@@ -67,14 +68,15 @@ then replace the script, the beat sheet, the story clock, the world, the cast an
 - Subtitles at the very bottom (`captionBottom: 150`, the template's default).
 - The set shows what the script names (a mangrove swamp with prop roots, a castle on a cliff over a gorge, huge peaks).
 - The camera never passes through a wall: rooms are open on one side (a loggia) or entered through a window; craning out of a
-  roofless room and over walls. After every render run `sh scripts/black_scan.sh out/<n>/<n>_en.mp4` (must say PASS).
+  roofless room and over walls. After every render run `sh scripts/black_scan.sh out/<n>/final/final_english_video.mp4` (must say PASS).
 - Before every long render: `npx tsx scripts/pose_scan.ts <n>` (a single bad number stops Remotion mid-render).
 - Characters on walls/water: keep the camera on the side the character faces; never behind a cape.
-- Stills review: one frame per key line (18-20), fix, re-render the failing ones, then the user approves the sheet BEFORE the
+- After cast approval, stills review: one frame per key line (18-20), fix, re-render the failing ones, then the user approves the sheet BEFORE the
   voice and the full render (the user's order: frames first, then the video).
 
 ## 6. Delivery
+Follow [channel workflow](channel-workflow.md) for the recurring lead, both approval stops, English MP4, Hindi MP3, cleanup and YouTube upload.
 - English: Gemini "Enzo" one take (`audio/make_voice_gemini.py <dir> --one-take`); Hindi dub: hi-in-storyteller-1
   (`audio/dub.py`, punchy style, `--lead` / `--tmax` to fit long lines without a new request). Free tier: 10 requests/day;
   an empty answer is retried once automatically (audio/gemini_tts.py).
-- Title: "How to Survive / Escape X" (Ricks style), tags + a short keyword description; upload private, only on the user's yes.
+- Title: "How to Survive / Escape X" with an exact X ("a 7-Meter Crocodile Swamp"), no hashtag in the title; tags + a short keyword description; upload private, only on the user's yes.

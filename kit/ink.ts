@@ -60,8 +60,12 @@ const inkMat = (o: Required<Pick<InkOpts, "width" | "min" | "max">>, planes: THR
   return m;
 };
 
+let off = 0;
+/** builds something without any outline: the real world (kit/real/world.ts), where only people are drawn */
+export const withoutInk = <T>(build: () => T): T => { off++; try { return build(); } finally { off--; } };
 /** inks every opaque mesh under `root` (once). Returns the outlines it created (to hide them: c.visible = false) */
 export const inkOutline = (root: THREE.Object3D, o: InkOpts = {}) => {
+  if (off) return [] as THREE.Mesh[];
   const cfg = { width: o.width ?? 0.014, min: o.min ?? 1.4, max: o.max ?? 5 }, mats = new Map<THREE.Plane[] | null, THREE.ShaderMaterial>(), list: THREE.Mesh[] = [], out: THREE.Mesh[] = [];
   const walk = (ob: THREE.Object3D) => { if (ob.userData.noInk || ob.userData.isInk) return;
     const me = ob as THREE.Mesh; if (me.isMesh && !(ob as unknown as { isSprite?: boolean }).isSprite) list.push(me); ob.children.forEach(walk); };

@@ -1,0 +1,95 @@
+{
+  "short": "toy_car_to_space",
+  "scene": "city",
+  "members": [
+    {
+      "id": "hero",
+      "role": "casual",
+      "gender": "boy",
+      "age": "young",
+      "from": "you",
+      "note": "main character: 90s red check shirt, white PLOT TWIST 2407 tee, blue jeans",
+      "bean": {
+        "name": "hero",
+        "style": "plain",
+        "skin": "#fcd6a3",
+        "body": "#c81f2b",
+        "clothes": "#c81f2b",
+        "hair": "#070608",
+        "hat": "#c81f2b",
+        "cheek": "#fea4a8",
+        "eyes": "#251533",
+        "mouth": "#271425",
+        "ratio": 1.05,
+        "main": "nineties",
+        "look": {
+          "strands": true,
+          "fabric": true,
+          "hair": "sidepart",
+          "top": "hoodie",
+          "bottom": "trousers",
+          "sleeves": "long",
+          "hat": "none",
+          "extras": [],
+          "nose": "none",
+          "print": "none",
+          "build": 0.36,
+          "accent": "#fbf4e6",
+          "bottomColor": "#6794c4",
+          "shoes": "#f3f0ea",
+          "metal": "#c9ccd2",
+          "sleeveColor": "#c81f2b",
+          "band": "#a81822",
+          "bag": "#15151a",
+          "frame": "#15151a"
+        }
+      }
+    },
+    {
+      "id": "parent",
+      "role": "parent",
+      "gender": "girl",
+      "age": "adult",
+      "from": "neighbor",
+      "note": "house dress with a belt; ponytail, glasses",
+      "bean": {
+        "name": "Neighbor",
+        "style": "plain",
+        "skin": "#fcd6a3",
+        "body": "#5a8a9c",
+        "clothes": "#fff3dc",
+        "hair": "#a8402a",
+        "hat": "#e0a93b",
+        "cheek": "#fea4a8",
+        "eyes": "#251533",
+        "mouth": "#6a1f33",
+        "ratio": 1.059,
+        "look": {
+          "strands": true,
+          "fabric": true,
+          "hair": "ponytail",
+          "top": "dress",
+          "bottom": "longskirt",
+          "sleeves": "short",
+          "hat": "none",
+          "extras": [
+            "earrings"
+          ],
+          "glasses": "round",
+          "lashes": true,
+          "nose": "none",
+          "print": "dots",
+          "build": 0.37,
+          "accent": "#e0a93b",
+          "bottomColor": "#5a8a9c",
+          "shoes": "#3a2a2c",
+          "metal": "#f2c14e",
+          "sleeveColor": "#5a8a9c",
+          "band": "#fff3dc",
+          "bag": "#5a7a4a",
+          "frame": "#2f3f5c"
+        }
+      }
+    }
+  ]
+}

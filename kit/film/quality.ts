@@ -1,5 +1,5 @@
 // KIT · PICTURE QUALITY PRESETS for kit/film/Short.tsx (FilmSpec.quality).
-//   "vq1" (the DEFAULT since 2026-12-15): the tent_hideout R&D's iter17 world and post chain (experiments/tent_hideout_vq, REPORT.md:
+//   "vq1" (legacy fallback for unpinned films): the tent_hideout R&D's iter17 world and post chain (experiments/tent_hideout_vq, REPORT.md:
 //         74.0 vs 71.3 for the shipped look). Post: colour grade (saturation + vibrance, S-curve, cool shadows / warm highlights, indigo
 //         vignette), ambient occlusion (characters kept in the AO pass), bloom on light sources, depth of field BEHIND the focus only
 //         (characters and foreground stay sharp), a soft display glow. Light: warmer key, saturated sky fill, warm ground bounce.
@@ -10,7 +10,8 @@
 import * as THREE from "three";
 import type { FX, Grade } from "./postfx";
 
-export type Quality = "v1" | "vq1";
+import { nightFX } from "../cinema/studio";
+export type Quality = "v1" | "vq1" | "cinema" | "real";
 export let DEFAULT_QUALITY: Quality = "vq1";
 export const setDefaultQuality = (q: Quality) => { DEFAULT_QUALITY = q; };
 export type QualityPreset = { post: boolean; fx: FX; cssVignette: boolean;
@@ -75,7 +76,12 @@ const lightVQ1 = (scene: THREE.Scene, night: number) => {
 const gradeVQ1: Grade = { sat: 1.2, vib: 0.18, contrast: 0.26, lift: [0.025, 0.03, 0.065], gain: [1.02, 1.0, 0.98], gamma: 1.0,
   shadowTint: [-0.02, 0.0, 0.05], hiTint: [0.03, 0.015, -0.02], split: 1.0, vignette: 0.62, vigColor: [0.08, 0.06, 0.2] };
 
+/** REAL (2026-12-27): for worlds of kit/real materials. No repainting of materials; contact AO, a little bloom on lamps and sunlit metal, depth of field behind the focus, a photographic grade */
+export const realFX: FX = { toneMapping: THREE.ACESFilmicToneMapping, exposure: 0.92, ao: { radius: 0.42, distanceFalloff: 1, thickness: 0.5, scale: 1.25, blend: 0.85, charShaders: true }, bloom: { strength: 0.14, radius: 0.45, threshold: 1.35 }, dof: { aperture: 0.0011, maxblur: 0.0045, bgOnly: true },
+  grade: { sat: 1.08, vib: 0.14, contrast: 0.20, lift: [0.004, 0.006, 0.014], gain: [1.02, 1.0, 0.985], gamma: 1.03, shadowTint: [-0.012, 0.0, 0.03], hiTint: [0.022, 0.010, -0.018], split: 0.7, vignette: 0.24, vigColor: [0.03, 0.04, 0.10] } };
 export const QUALITY: Record<Quality, QualityPreset> = {
+  real: { post: true, cssVignette: false, fx: realFX },
+  cinema: { post: true, cssVignette: false, fx: nightFX, world: worldVQ1 },
   v1: { post: false, fx: {}, cssVignette: true },
   vq1: { post: true, cssVignette: false, world: worldVQ1, perFrame: lightVQ1, focus: (d) => d * 1.15,
     fx: { ao: { radius: 0.9, distanceFalloff: 1, thickness: 1, scale: 1.3, blend: 0.9, charShaders: true },

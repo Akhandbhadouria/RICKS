@@ -1,0 +1,216 @@
+{
+  "stakes": {
+    "hero": "inventor",
+    "at_risk": "window in the next flight path",
+    "urgency": "one more launch",
+    "line": 3
+  },
+  "big_question": {
+    "question": "Can the toy rocket reach space?",
+    "asked": 1,
+    "answered": 14
+  },
+  "head_fake": {
+    "setup": 11,
+    "turn": 12,
+    "expected": "Bigger tanks solve range",
+    "actual": "Empty mass remains"
+  },
+  "rehooks": [
+    {
+      "line": 2,
+      "show": "Air rushes back and car races ahead"
+    },
+    {
+      "line": 3,
+      "show": "Car stays down under open window"
+    },
+    {
+      "line": 5,
+      "show": "Neighbor points and laughs"
+    },
+    {
+      "line": 6,
+      "show": "Paper tube replaces wheels"
+    },
+    {
+      "line": 7,
+      "show": "Tube hits pane and neighbor jumps"
+    },
+    {
+      "line": 8,
+      "show": "Engine ignites on pad then tumbles"
+    },
+    {
+      "line": 9,
+      "show": "Three fins steady flight then plume fades"
+    },
+    {
+      "line": 11,
+      "show": "Larger tanks drain and shells remain"
+    },
+    {
+      "line": 13,
+      "show": "Hero considers empty weight"
+    },
+    {
+      "line": 14,
+      "show": "Stack divides and spent stage drops"
+    },
+    {
+      "line": 16,
+      "show": "Upper stage reaches space without seating"
+    },
+    {
+      "line": 18,
+      "show": "Reveal seat and oxygen before hot return"
+    },
+    {
+      "line": 20,
+      "show": "Shield glows and chute slows splashdown"
+    }
+  ],
+  "turns": [
+    8,
+    10,
+    15,
+    17,
+    19,
+    21
+  ],
+  "mechanism": {
+    "lines": [
+      14,
+      16
+    ]
+  },
+  "mocker": {
+    "line": 5,
+    "says": "Try taking the wheels off!"
+  },
+  "dialogue_lines": [
+    5
+  ],
+  "plant_payoff": [
+    "Toy car opens and ends the film"
+  ],
+  "simplified": [
+    "Fictional neighbor and impact. Cartoon progression from toy to full vehicle. Guidance, propulsion and life support abbreviated."
+  ],
+  "beats": [
+    {
+      "line": 1,
+      "show": "Hero straps balloon to car",
+      "camera": "floor macro",
+      "hide": "engine"
+    },
+    {
+      "line": 2,
+      "show": "Air rushes back and car races ahead",
+      "camera": "track wheels",
+      "hide": "lift"
+    },
+    {
+      "line": 3,
+      "show": "Car stays down under open window",
+      "camera": "tilt from tires to sill",
+      "hide": "tube"
+    },
+    {
+      "line": 5,
+      "show": "Neighbor points and laughs",
+      "camera": "rise to face",
+      "hide": "collision"
+    },
+    {
+      "line": 6,
+      "show": "Paper tube replaces wheels",
+      "camera": "return to workbench",
+      "hide": "impact"
+    },
+    {
+      "line": 7,
+      "show": "Tube hits pane and neighbor jumps",
+      "camera": "follow arc",
+      "hide": "engine"
+    },
+    {
+      "line": 8,
+      "show": "Engine ignites on pad then tumbles",
+      "camera": "climb past gantry",
+      "hide": "fins"
+    },
+    {
+      "line": 9,
+      "show": "Three fins steady flight then plume fades",
+      "camera": "orbit tail to clouds",
+      "hide": "bigger tanks"
+    },
+    {
+      "line": 11,
+      "show": "Larger tanks drain and shells remain",
+      "camera": "move through outer wall",
+      "hide": "separation"
+    },
+    {
+      "line": 13,
+      "show": "Hero considers empty weight",
+      "camera": "pull back",
+      "hide": "joint"
+    },
+    {
+      "line": 14,
+      "show": "Stack divides and spent stage drops",
+      "camera": "track separation collar",
+      "hide": "space"
+    },
+    {
+      "line": 16,
+      "show": "Upper stage reaches space without seating",
+      "camera": "rise to nose",
+      "hide": "seat"
+    },
+    {
+      "line": 18,
+      "show": "Reveal seat and oxygen before hot return",
+      "camera": "glide into cabin",
+      "hide": "parachute"
+    },
+    {
+      "line": 20,
+      "show": "Shield glows and chute slows splashdown",
+      "camera": "descend to toy car matching opening",
+      "hide": "toy until final line"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Balloon car propulsion",
+      "sources": [
+        "https://www.sciencebuddies.org/stem-activities/balloon-car",
+        "https://www.grc.nasa.gov/www/K-12/TRC/Rockets/rocket_car.html"
+      ]
+    },
+    {
+      "claim": "Tail fins help stabilize flight in air",
+      "sources": [
+        "https://www.sciencelearn.org.nz/resources/392-rocket-aerodynamics",
+        "https://howthingsfly.si.edu/ask-an-explainer/how-do-size-shape-and-number-fins-affect-performance-rocket"
+      ]
+    },
+    {
+      "claim": "Stage separation sheds dry mass",
+      "sources": [
+        "https://ocw.mit.edu/courses/16-50-introduction-to-propulsion-systems-spring-2012/8c272e14e6e30005e832430f022bb0ad_MIT16_50S12_lec2.pdf",
+        "https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/avs/III.4.2.1_Rockets_and_Launch_Vehicles.pdf"
+      ]
+    },
+    {
+      "claim": "Crew cabin and oxygen, reentry heating, heat shield, parachutes and ocean recovery",
+      "sources": [
+        "https://www.nasa.gov/reference/crew-module/",
+        "https://www.esa.int/pl/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/orion-spacecraft"
+      ]
+    }
+  ]
+}

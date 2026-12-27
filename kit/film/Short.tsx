@@ -1,6 +1,6 @@
 // KIT · THE FILM (the benchmark's frame loop), shared by every short. A short only supplies a FilmSpec:
 //   camAt (one continuous camera, kit/camera_path.ts), nightAt (day → night blend), mountWorld (its sets on one map),
-//   castAt (actors and props per frame; toon characters by default, `characters: "card"` for the flat cards), words (captions) and the audio file. Every frame:
+//   castAt (actors and props per frame; new shorts set `characters: "bean"`, earlier ones are toon or `"card"`), words (captions) and the audio file. Every frame:
 //   camera → light blend + fog/shadow/near plane that follow the camera's height → sea → sets → characters → props.
 //   export const MyShort = (p: ShortProps) => <Short spec={SPEC} {...p} />;
 import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
@@ -14,6 +14,8 @@ import { buildCharacter, disposeCharacter, type Env } from "../character/build";
 import { applySiteLight } from "../character/paint";
 import { buildToon, disposeToon, DEFAULT_LOOK, type ToonStyle, type ToonPose } from "../character/toon/build_toon";
 import type { Style3 } from "../character/build";
+import { BeanStage } from "../character/bean/stage";
+import { beanFromToon, isBean, type BeanPose3 } from "../character/bean/style";
 import { Sea, type Wave, type SeaColors } from "../sea";
 import { INK } from "../ink";
 import { texBase, texturesReady } from "../materials";
@@ -42,9 +44,11 @@ export type FilmSpec = {
   makeProp?: (kind: string) => THREE.Group;
   /** camera height (m) where the look goes from "on the ground" to "high over the land" */ heights?: [number, number];
   background?: string;
-  /** which characters: "toon" (the default: 3D toon after docs/toon_reference.webp) or "card" (flat cards; the Alcatraz short) */
-  characters?: "toon" | "card";
-  /** picture quality (kit/film/quality.ts): "vq1" = post chain + world pass (the default since 2026-12-15), "v1" = the look before.
+  /** which characters: "bean" (every new short since 2026-12-26: kit/character/bean; a toon style in the cast is redrawn as a bean),
+   *  "toon" (shorts made before that; stays the default so they re-render unchanged) or "card" (flat cards; the Alcatraz short).
+   *  An actor whose style is a BeanStyle is a bean in any film */
+  characters?: "bean" | "toon" | "card";
+  /** picture quality (kit/film/quality.ts): "cinema" = new-short preset, "vq1" = legacy post chain, "v1" = the look before.
    *  Finished shorts pin "v1" so they re-render unchanged. */
   quality?: Quality;
   /** words per caption: 1 = one word at a time (the default since 2026-12-15); finished shorts pin 4 (the older chunks) */
@@ -59,16 +63,20 @@ const Scene: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
   const { camera, scene, gl, advance, invalidate, size } = useThree(), cam = camera as THREE.PerspectiveCamera;
   const Q = QUALITY[spec.quality ?? DEFAULT_QUALITY];
   const W = useMemo(() => {
-    texBase(staticFile("tex/")); gl.toneMapping = THREE.NeutralToneMapping; gl.localClippingEnabled = true; gl.toneMappingExposure = 1.0;
-    const root = new THREE.Group(), L = mountLights(scene, gl), sea = spec.sea === false ? null : new Sea(root, spec.sea?.waves), world = spec.mountWorld(root);
+    texBase(staticFile("tex/")); gl.toneMapping = Q.fx.toneMapping ?? THREE.NeutralToneMapping; gl.localClippingEnabled = true; gl.toneMappingExposure = Q.fx.exposure ?? 1.0;
+    scene.userData.gl = gl; const root = new THREE.Group(), L = mountLights(scene, gl), sea = spec.sea === false ? null : new Sea(root, spec.sea?.waves), world = spec.mountWorld(root);
     const chars = new THREE.Group(); chars.userData.vqSkip = true; chars.scale.setScalar(spec.dScale); root.add(chars); scene.add(root);
-    return { root, L, sea, world, chars, props: new PropPool(root, spec.makeProp ?? makeProp), load: async () => { await L.load(skyUrls(staticFile)); await texturesReady(); Q.world?.(scene); } };
+    const beans = new BeanStage(scene, gl, root);
+    return { root, L, sea, world, chars, beans, props: new PropPool(root, spec.makeProp ?? makeProp), load: async () => { await L.load(skyUrls(staticFile)); await texturesReady(); Q.world?.(scene); } };
   }, [scene, gl, spec]);
   // the post chain (vq1) takes over drawing; v1 draws plainly
   const post = useMemo(() => Q.post ? new PostChain(gl, scene, cam, size.width, size.height, Q.fx) : null, [gl, scene, cam, size.width, size.height, Q]);
   useFrame(() => { if (post) { const c2 = spec.camAt(F); const fd = new THREE.Vector3(...c2.target).distanceTo(new THREE.Vector3(...c2.pos)); post.render(Q.focus ? Q.focus(fd) : fd); } else gl.render(scene, cam); }, 1);
+  const [, setLit] = useState(0);
   const [handle] = useState(() => delayRender("skies and textures"));
   useEffect(() => { (async () => { try { await W.load(); } catch (e) { console.error(e); }
+    // the light was blended before the skies had arrived: a film with kit/env runs this frame once more with them, or the first frame of every render tab is lit differently
+    if (scene.userData.settle) { setLit(1); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }
     advance(performance.now()); requestAnimationFrame(() => { advance(performance.now()); continueRender(handle); }); })(); }, [W, handle, advance]);
 
   // 1) the camera: one path, no cuts
@@ -91,12 +99,16 @@ const Scene: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
   const { actors, props } = spec.castAt(F);
   { const fl = W.sea ? actors.find((a) => a.float) : undefined; W.chars.position.y = fl && W.sea ? W.sea.height(fl.pose.hips[0] * spec.dScale, fl.pose.hips[2] * spec.dScale, t) : 0; W.chars.updateMatrixWorld(true); }
   const camD = W.chars.worldToLocal(cam.position.clone());
-  const toon = (spec.characters ?? "toon") === "toon";
+  const toon = (spec.characters ?? "toon") !== "card", asBean = (a: Actor) => isBean(a.style) ? a.style : spec.characters === "bean" ? beanFromToon(a.style as ToonStyle, a.id) : null;
+  useEffect(() => () => W.beans.dispose(), [W]);
   useLayoutEffect(() => {
-    const gs = actors.map((a) => {
+    const beans = actors.flatMap((a) => { const style = asBean(a); return style ? [{ id: a.id, style, pose: a.pose as BeanPose3, ground: a.ground, shadow: a.shadow }] : []; });
+    if (beans.length) { const dawn = (h: Hour) => h === "dawn" ? 1 : h === "afternoon" ? 0.35 : 0, storm = (h: Hour) => h === "night" ? 0.94 : 0, m = (g: (h: Hour) => number) => g(hA) + (g(hB) - g(hA)) * night, back = new THREE.Vector3(); cam.getWorldDirection(back).negate();
+      W.beans.frame(cam, spec.dScale, beans, { dir: e.sun.clone().normalize().addScaledVector(back, 0.9).normalize(), air: [m(dawn), m(storm)], aces: Q.post && Q.fx.toneMapping === THREE.ACESFilmicToneMapping, lift: W.chars.position.y }); }
+    const gs = actors.filter((a) => !asBean(a)).map((a) => {
       if (toon) { const st = a.style as ToonStyle;
-        // look v6: the key light comes from the scene sun's side, biased toward the camera so faces stay lit
-        if ((st.look ?? DEFAULT_LOOK) === "v6" && !st.lightDir) { const toCam = new THREE.Vector3(); cam.getWorldDirection(toCam).negate(); const k = e.sun.clone().normalize().addScaledVector(toCam, 0.9).normalize();
+        // v6 and ric: the key light comes from the scene sun's side, biased toward the camera so faces stay lit
+        if (["v6", "ric"].includes(st.look ?? DEFAULT_LOOK) && !st.lightDir) { const toCam = new THREE.Vector3(); cam.getWorldDirection(toCam).negate(); const k = e.sun.clone().normalize().addScaledVector(toCam, 0.9).normalize();
           return buildToon(a.pose as ToonPose, { night, ...st, lightDir: [k.x, k.y, k.z] }); }
         return buildToon(a.pose as ToonPose, { night, ...st }); }
       const env: Env = { cam: [camD.x, camD.y, camD.z], light: e.character.key.dir, ground: a.ground, shadow: e.character.shadow, shadowStrength: a.shadow ?? e.character.shadowStrength, shadowLength: e.character.shadowLength };
@@ -105,7 +117,7 @@ const Scene: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
     if (!toon) applySiteLight(W.chars, { color: e.character.color, ambient: e.character.ambient });
     W.props.place(props, cam);
     invalidate();
-    return () => gs.forEach((g) => { W.chars.remove(g); toon ? disposeToon(g) : disposeCharacter(g); });
+    return () => { W.beans.group.clear(); gs.forEach((g) => { W.chars.remove(g); toon ? disposeToon(g) : disposeCharacter(g); }); };
   });
   return null;
 };

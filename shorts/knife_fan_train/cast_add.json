@@ -1,0 +1,59 @@
+[
+ {
+  "id": "business",
+  "role": "business",
+  "gender": "boy",
+  "age": "adult",
+  "costume": "boss",
+  "set": {
+   "name": "snow boss",
+   "hair": "#2a1b18",
+   "look": {
+    "hair": "crew",
+    "moustache": true,
+    "beard": false,
+    "glasses": null
+   }
+  }
+ },
+ {
+  "id": "shoveler",
+  "role": "mechanic",
+  "gender": "boy",
+  "age": "adult",
+  "costume": "railman"
+ },
+ {
+  "id": "stoker",
+  "role": "builder",
+  "gender": "girl",
+  "age": "adult",
+  "costume": "artisan"
+ },
+ {
+  "id": "grandma",
+  "role": "elder",
+  "gender": "girl",
+  "age": "old",
+  "costume": "maid"
+ },
+ {
+  "id": "child",
+  "role": "kid",
+  "gender": "girl",
+  "age": "young",
+  "set": {
+   "hair": "#a8402a",
+   "body": "#2f9fd0",
+   "clothes": "#ffe08a",
+   "look": {
+    "hair": "pigtails",
+    "hat": "beanie",
+    "glasses": null,
+    "freckles": true,
+    "accent": "#ffcf3a",
+    "sleeveColor": "#2f9fd0"
+   }
+  }
+ }
+]

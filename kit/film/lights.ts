@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { palette, mountLight, skyBlend, paintedSky, type Light, type SkyBlend, type Preset } from "../light";
 import type { SeaColors } from "../sea";
 
-export type Hour = "afternoon" | "night" | "dawn" | "sunny";
+export type Hour = "afternoon" | "night" | "dawn" | "sunny" | "alpine";
 export type ShipPreset = Preset & { skyTint: string; skyCol: string; groundCol: string; sea: SeaColors; expo: number;
   /** PAINTED sky (kit/light paintedSky: gradient + sun halo + golden clouds) over the HDRI background; the HDRI still gives the environment light. paint 0-1 = how much */
   painted: { top: string; hor: string; paint: number; halo: number };
@@ -42,6 +42,10 @@ export const PRESETS = {
 PRESETS.sunny = { ...PRESETS.afternoon,
   light: { sun: [-0.42, 0.74, 0.53], strength: 2.73, fill: 1.334, warm: "#fff2de", soft: 3.2 },
   env: 0.4, skyCol: "#d6e6fd", groundCol: "#f6e4cc" };
+
+/** LOW CLEAR SUN (the "real" look, 2026-12-27): strong warm key from the front at 30 degrees, a little to one side, long crisp shadows, a weak blue fill so that shapes keep their dark side.
+ *  Sky, reflections and fog come from kit/real/air.ts (RealSky) in the short's sets. */
+PRESETS.alpine = { ...PRESETS.sunny, light: { sun: [0.2, 0.5, 0.84], strength: 4.4, fill: 0.72, warm: "#ffe2b8", soft: 1.5 }, env: 0.62, skyCol: "#8db8f2", groundCol: "#c9d6ea", fog: [90, 1100], fogColor: "#9cc3ea" };
 
 export type PointLamp = { pos: [number, number, number]; color: string; strength: number; reach: number };
 /** what the set exposes to the characters every frame */
@@ -91,7 +95,7 @@ export const mountLights = (scene: THREE.Scene, gl: THREE.WebGLRenderer): Lights
         const d2 = new Float32Array(img.data.length); for (let i = 0; i < d2.length; i++) d2[i] = Math.min(img.data[i], 3);
         const noSun = new THREE.DataTexture(d2, img.width, img.height, THREE.RGBAFormat, THREE.FloatType); noSun.mapping = THREE.EquirectangularReflectionMapping; noSun.flipY = t.flipY; noSun.minFilter = noSun.magFilter = THREE.LinearFilter; noSun.needsUpdate = true;
         const pm = new THREE.PMREMGenerator(gl); envs[h] = { env: pm.fromEquirectangular(noSun).texture, az: (((bi % img.width) + 0.5) / img.width - 0.5) * 2 * Math.PI }; pm.dispose(); noSun.dispose(); t.dispose(); }
-      envs.sunny = envs.afternoon; },   // the sunny day shares the afternoon sky
+      envs.sunny = envs.afternoon; envs.alpine = envs.afternoon; },   // the sunny day shares the afternoon sky
     blend: (a, b, k) => {
       const A = PRESETS[a], B = PRESETS[b];
       const sun = new THREE.Vector3(...A.light.sun).normalize().lerp(new THREE.Vector3(...B.light.sun).normalize(), k).normalize();
