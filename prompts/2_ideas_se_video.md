@@ -36,6 +36,7 @@ RUKO, meri "haan" lo.
 STEP 5: AWAAZ AUR FILM
 Padho: sound_and_subtitles.md.
 Karo: pehle emotions wali English + Hindi script do aur RUKO, awaaz main dunga. Phir meri audio par film sync karo, har action ki awaaz aur music lagao, render karke poora check karo.
+Sound effects: sound_and_subtitles.md ka "Sound sources" hissa follow karo. Pehle earshot, asli recording chahiye to Openverse se sirf CC0, kit ki apni sound aakhir mein. Har sound uske action wale frame par lage, aur batao kaunsi kahan se aayi.
 Do: out/<name>/final/ mein sirf youtube_metadata.txt, final_english_video.mp4, hindi_audio_track.mp3.
 
 HAMESHA

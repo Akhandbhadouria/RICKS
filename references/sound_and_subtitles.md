@@ -71,8 +71,51 @@ Purpose: the numbers for the voice, the word clock, the mix, the word-by-word su
 3. It must print PASS for loudness/peak, no gap > 4 s, a hit on frame 0. Put the mix in `public/` and play it in the composition.
 Levels against the voice: hits −7..−12, actions −13..−17, steps −17..−20, whooshes −18..−22, beds −24..−30.
 
+## Sound sources: which sound comes from where (the owner's order of 2026-12-28; every new short)
+Two open projects are part of the sound step: **earshot** (https://github.com/Leonxlnx/earshot, makes effects on this computer, installed by
+`scripts/setup.sh` in `.venv312`) and **Openverse** (https://openverse.org, from https://github.com/WordPress/openverse, a search for free recordings; use the
+website, do not install the server). For each cue, in this order:
+1. **earshot** for every action the viewer sees: engine, metal, impact, splash, whoosh, door, tick. Look the id up, never guess it:
+   `.venv312/bin/earshot sounds`. Test one: `.venv312/bin/earshot make --help`.
+2. **A real recording from Openverse** where a made sound seems fake: sea, rain, a crowd, birds, a real engine bed. At most three or four per video.
+   Audio search, licence **CC0 only**; check the licence again on the page of the source. Few searches a day are free without an account: when the limit is
+   reached, stop and use 1 or 3, never work around it. Save the file in `shorts/<name>/sounds/` and write its title, author, link and licence in
+   `shorts/<name>/sounds/SOURCES.md`.
+3. **The kit's own sounds** (`"own/<sound>"`, `audio/foley.py`) for steps, cloth, wind, small touches, and when 1 and 2 have nothing that fits.
+
+`audio/film_mix.py` does **not** call earshot: an id without a finished take is quietly replaced by the nearest own sound. So make the takes first. Save this
+as `shorts/<name>/takes.py`:
+
+```python
+"""Fills sfx_cache: real/<name> = a piece of sounds/ (REAL below), own/<name> = audio/foley.py, everything else = earshot."""
+import sys, os, json, collections, numpy as np
+D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(D)); sys.path.insert(0, os.path.join(R, "audio"))
+import sfx_earshot as SX; from foley import Foley; from loudness import SR, read_audio, write_wav
+from earshot import api
+REAL = {}   # "sea_bed": ("beach.wav", 80, 20)  -> file in sounds/, start second, length in seconds; cue id "real/sea_bed"
+class Make:
+    @staticmethod
+    def make(want, out, sound, **k):
+        if sound.startswith("own/"): return Foley.make(want, out, sound, **k)
+        if not sound.startswith("real/"): return api.make(want, out=out, sound=sound, **k)
+        f, a, d = REAL[sound[5:]]; x, _ = read_audio(os.path.join(D, "sounds", f), SR); y = np.atleast_2d(x)[:, int(a * SR):int((a + d) * SR)].astype(float).copy()
+        n = min(int(0.05 * SR), y.shape[1] // 4); y[:, :n] *= np.linspace(0, 1, n); y[:, -n:] *= np.linspace(1, 0, n)
+        y *= 0.7 / max(1e-9, np.abs(y).max()); write_wav(out, y if y.shape[0] > 1 else np.vstack([y[0], y[0]])); return {"summary": "real " + sound}
+C = os.path.join(D, "sfx_cache"); os.makedirs(C, exist_ok=True); cues = json.load(open(os.path.join(D, "sfx_cues.json")))
+for c in cues: SX.render({k: v for k, v in c.items() if k not in ("fade_in", "fade_out")}, C, Make)
+print("DONE", dict(collections.Counter(c["sound"].split("/")[0] if c["sound"].startswith(("own/", "real/")) else "earshot" for c in cues)))
+```
+
+Order: `npx tsx scripts/export_cues.ts <name>` → `.venv312/bin/python -I shorts/<name>/takes.py` → `audio/film_mix.py` (below). Run `takes.py` again after every
+change of the cues. If the mix prints "no take on this computer", a take is missing: fix it, do not deliver. An unknown earshot id stops with an error: choose
+another id from the list.
+
+**Sound on the picture:** the cue's frame comes from the animation code (contact, splash, engine start), never typed by hand; the loudest moment of the sound
+sits on the contact frame. The owner's voice stays the clearest thing. With the film, tell the owner how many cues came from each source, and the links of
+the real recordings.
+
 ## The default sound of a new short (since 2026-12-27, as in `shorts/holey_fence/`)
-1. Cues: `sfx.ts` → `npx tsx scripts/export_cues.ts <name>`. `"own/<sound>"` ids are made by `audio/foley.py` without any download (step, plank, nail, storm, gust, sift, brick, brook, hiss, clink, cloth, swell, zip, rattle, dig, slither, rope, ...: list at the top of the file). Other ids use saved takes; when there is none on this computer the nearest own sound is used and printed: listen to or measure those.
+1. Cues: `sfx.ts` → `npx tsx scripts/export_cues.ts <name>`. `"own/<sound>"` ids are made by `audio/foley.py` without any download (step, plank, nail, storm, gust, sift, brick, brook, hiss, clink, cloth, swell, zip, rattle, dig, slither, rope, ...: list at the top of the file). Other ids need `takes.py` first ("Sound sources" above); without it saved takes are used, and when there is none on this computer the nearest own sound is used and printed: listen to or measure those.
 2. Score: `shorts/<name>/moods.json`, a mood from each sentence on (sneak comic chase dread triumph warm desert western none). Choose them from the story.
 3. `.venv312/bin/python -I audio/film_mix.py <name> <voice.wav> out/<name>/mix_en.wav`: 48 kHz, −14 LUFS, voice always above music. The first word must not be covered by the hit on frame 0.
 4. Hindi: `audio/dub_fit.py` puts each sentence on the English clock, then the same mix with the Hindi voice.
