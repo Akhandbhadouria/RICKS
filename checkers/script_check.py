@@ -11,6 +11,7 @@ so % of words ≈ % of time; 60 s ≈ 3.7 words/s).
 import json, re, sys, os
 
 W_PER_S = 3.7
+CATEGORIES = ("engineering and inventions", "vehicles and machines", "survival and problem-solving", "what-if scenarios", "science and unexpected discoveries", "funny experimental stories")
 
 
 def words(s):
@@ -71,13 +72,27 @@ def main():
         ft = L("first_trouble"); ln = ft.get("line"); wd = (words(ft.get("word") or "") or [""])[0].lower()
         if ln in range(1, len(lines) + 1) and wd in [w.lower() for w in words(lines[ln - 1])]:
             at = sec(start[ln - 1] + [w.lower() for w in words(lines[ln - 1])].index(wd))
-            check("FIRST TROUBLE", ln <= 2 and at <= 7.0 and filled(ft.get("what")), f"'{ft.get('what')}' on \"{ft['word']}\", line {ln}, ~{at:.1f} s (line 1-2, aim for 6 s, never after 7)")
+            lim = 5.0 if st.get("standard") else 7.0   # the owner, 2026-12-28: hook + twist inside five seconds (story.json "standard"); scripts from before keep 7
+            check("FIRST TROUBLE", ln <= 2 and at <= lim and filled(ft.get("what")), f"'{ft.get('what')}' on \"{ft['word']}\", line {ln}, ~{at:.1f} s (line 1-2, by {lim:.0f} s)")
         else:
             check("FIRST TROUBLE", False, "story.json first_trouble needs line, word (spoken in that line) and what")
         check("THREAT IN THE FIRST SECOND", filled(st.get("first_second")), f"first_second: {st.get('first_second') or 'missing'} (what the viewer sees of the danger before 1 s)")
         idea = L("idea")
-        check("IDEA: personal", filled(idea.get("personal")), f"{idea.get('personal') or 'missing'} (a fear from the viewer's own life: bed, tent, home, family)")
+        check("IDEA: personal", filled(idea.get("personal")), f"{idea.get('personal') or 'missing'} (something from the viewer's own life: bed, home, car, train, job)")
         check("IDEA: specific", filled(idea.get("specific")), f"{idea.get('specific') or 'missing'} (the exact threat: size, number, place)")
+        # ---------- the owner's story standard of 2026-12-28 (references/storytelling.md §0A) ----------
+        if st.get("standard"):
+            check("CATEGORY", st.get("category") in CATEGORIES, f"{st.get('category') or 'missing'} (one of: {', '.join(CATEGORIES)}; ask the owner when the request names none)")
+            mt = L("middle_twist"); m_at = mt.get("line")
+            ok = m_at in range(1, len(lines) + 1) and 25 <= pct(m_at) <= 75 and filled(mt.get("what")) and filled(mt.get("why_logical"))
+            check("MIDDLE TWIST", ok, f"'{mt.get('what')}', line {m_at}{f' ({pct(m_at):.0f} %)' if m_at in range(1, len(lines) + 1) else ''}: 25-75 %, with why it is logical")
+            fr = L("final_reveal")
+            check("FINAL REVEAL", fr.get("line") in range(1, len(lines) + 1) and pct(fr["line"]) >= 80 and filled(fr.get("answers")), f"line {fr.get('line')}: answers '{fr.get('answers')}' (≥ 80 %, says which promise of the hook it keeps)")
+            va = [v for v in st.get("visual_actions") or [] if filled(v)]
+            check("VISUAL ACTIONS", len(va) >= 5, f"{len(va)} things a machine, vehicle, object or nature does on screen (≥ 5; talking and standing do not count)")
+            ev = L("evaluation"); need = ("curiosity", "pacing", "visual", "originality", "logic", "retention")
+            low = [k for k in need if not isinstance(ev.get(k), (int, float)) or ev[k] < 3]
+            check("SELF-EVALUATION", not low, f"{ev} (1-5 each, none under 3{'; rework: ' + ', '.join(low) if low else ''})")
         # ---------- the four retention techniques ----------
         s = L("stakes")
         ok = all(s.get(k) for k in ("hero", "at_risk", "urgency")) and s.get("line") and pct(s["line"]) <= 20

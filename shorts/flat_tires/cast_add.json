@@ -1,0 +1,41 @@
+[
+ {
+  "id": "driver",
+  "role": "mechanic",
+  "gender": "boy",
+  "age": "adult",
+  "from": "driver",
+  "note": "tow truck driver: orange stitched work jacket, buttons, chest pocket, navy suspenders, spotted neckerchief, tool belt, navy trousers, cap, long bushy beard",
+  "set": {
+   "name": "driver",
+   "body": "#f08a24",
+   "clothes": "#fff3dc",
+   "hair": "#6b3a20",
+   "hat": "#1f3a63",
+   "look": {
+    "hair": "crew",
+    "top": "railman",
+    "bottom": "trousers",
+    "sleeves": "long",
+    "hat": "cap",
+    "extras": [
+     "toolbelt"
+    ],
+    "beard": true,
+    "moustache": true,
+    "glasses": null,
+    "tie": false,
+    "print": "none",
+    "nose": "line",
+    "build": 0.48,
+    "accent": "#1f4fa0",
+    "bottomColor": "#24395f",
+    "sleeveColor": "#f08a24",
+    "shoes": "#3b2a22",
+    "metal": "#f2c14e",
+    "band": "#ffd23f",
+    "bag": "#8a4a24"
+   }
+  }
+ }
+]

@@ -1,0 +1,777 @@
+[
+ {
+  "f": 0,
+  "sound": "sea/bed",
+  "db": -25,
+  "note": "the beach",
+  "loop": 72.5,
+  "fade_in": 0.05,
+  "fade_out": 0.4
+ },
+ {
+  "f": 0,
+  "sound": "own/hiss",
+  "db": -13,
+  "note": "the valve opens",
+  "dur": 1.2,
+  "seed": 1
+ },
+ {
+  "f": 24,
+  "sound": "own/hiss",
+  "db": -21,
+  "note": "all four tires",
+  "loop": 3,
+  "fade_in": 0.15,
+  "fade_out": 0.6,
+  "dur": 2.5,
+  "seed": 2
+ },
+ {
+  "f": 50,
+  "sound": "tick/metal",
+  "db": -18,
+  "note": "the valve cap",
+  "seed": 1
+ },
+ {
+  "f": 82,
+  "sound": "own/cloth",
+  "db": -18,
+  "note": "he turns to the sea",
+  "seed": 1
+ },
+ {
+  "f": 114,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "the car settles",
+  "dur": 0.7,
+  "seed": 1
+ },
+ {
+  "f": 154,
+  "sound": "water/plop",
+  "db": -18,
+  "note": "it creeps closer"
+ },
+ {
+  "f": 175,
+  "sound": "sea/lick",
+  "db": -14,
+  "note": "the first wave"
+ },
+ {
+  "f": 205,
+  "sound": "tractor/idle",
+  "db": -13,
+  "note": "a big diesel comes",
+  "loop": 3.6666666666666665,
+  "fade_in": 0.5,
+  "fade_out": 0.5,
+  "rate": 1.15
+ },
+ {
+  "f": 212,
+  "sound": "splash/small",
+  "db": -16,
+  "note": "at the bumper"
+ },
+ {
+  "f": 265,
+  "sound": "chain/rattle",
+  "db": -18,
+  "note": "its hook swings",
+  "seed": 1
+ },
+ {
+  "f": 293,
+  "sound": "own/hiss",
+  "db": -14,
+  "note": "the air brake",
+  "dur": 0.6,
+  "seed": 4
+ },
+ {
+  "f": 296,
+  "sound": "own/thunk",
+  "db": -14,
+  "note": "it stops",
+  "seed": 1
+ },
+ {
+  "f": 313,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "he leans out",
+  "dur": 0.7,
+  "seed": 12
+ },
+ {
+  "f": 319,
+  "sound": "tractor/idle",
+  "db": -23,
+  "note": "the diesel idles",
+  "loop": 4.366666666666666,
+  "fade_in": 0.15,
+  "fade_out": 0.3,
+  "rate": 0.9
+ },
+ {
+  "f": 353,
+  "sound": "own/cloth",
+  "db": -19,
+  "note": "a sandwich in his hand",
+  "seed": 3
+ },
+ {
+  "f": 389,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "he taps the door",
+  "seed": 1
+ },
+ {
+  "f": 411,
+  "sound": "jump/spring",
+  "db": -18,
+  "note": "very funny",
+  "max": 0.5
+ },
+ {
+  "f": 450,
+  "sound": "chain/rattle",
+  "db": -12,
+  "note": "the chain",
+  "seed": 2
+ },
+ {
+  "f": 466,
+  "sound": "own/clink",
+  "db": -11,
+  "note": "hooked",
+  "rate": 0.8,
+  "seed": 1
+ },
+ {
+  "f": 480,
+  "sound": "tractor/idle",
+  "db": -13,
+  "note": "he floors it",
+  "loop": 1.3,
+  "fade_in": 0.1,
+  "fade_out": 0.3,
+  "rate": 1.45
+ },
+ {
+  "f": 490,
+  "sound": "own/twang",
+  "db": -13,
+  "note": "the chain pulls tight",
+  "rate": 0.7,
+  "seed": 1
+ },
+ {
+  "f": 519,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "the car slides",
+  "loop": 1.0333333333333334,
+  "fade_in": 0.15,
+  "fade_out": 0.3,
+  "dur": 1.2,
+  "seed": 1
+ },
+ {
+  "f": 519,
+  "sound": "tractor/idle",
+  "db": -20,
+  "note": "the truck pulls",
+  "loop": 2.466666666666667,
+  "fade_in": 0.15,
+  "fade_out": 0.3,
+  "rate": 1.3
+ },
+ {
+  "f": 550,
+  "sound": "own/thunk",
+  "db": -13,
+  "note": "one metre",
+  "seed": 2
+ },
+ {
+  "f": 576,
+  "sound": "own/cloth",
+  "db": -19,
+  "note": "he grins",
+  "seed": 4
+ },
+ {
+  "f": 595,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "he pats the wheel",
+  "seed": 9
+ },
+ {
+  "f": 642,
+  "sound": "tractor/idle",
+  "db": -12,
+  "note": "the engine screams",
+  "loop": 3.433333333333333,
+  "fade_in": 0.1,
+  "fade_out": 0.2,
+  "rate": 1.75
+ },
+ {
+  "f": 646,
+  "sound": "own/sift",
+  "db": -14,
+  "note": "sand flies",
+  "loop": 3.3,
+  "fade_in": 0.15,
+  "fade_out": 0.3,
+  "dur": 2.5,
+  "seed": 1
+ },
+ {
+  "f": 680,
+  "sound": "own/dig",
+  "db": -11,
+  "note": "the sand is thrown",
+  "seed": 1
+ },
+ {
+  "f": 696,
+  "sound": "own/dig",
+  "db": -12,
+  "note": "again",
+  "seed": 2
+ },
+ {
+  "f": 724,
+  "sound": "own/dig",
+  "db": -12,
+  "note": "deeper",
+  "seed": 3
+ },
+ {
+  "f": 745,
+  "sound": "own/deep",
+  "db": -9,
+  "note": "its own grave",
+  "dur": 0.9,
+  "seed": 1
+ },
+ {
+  "f": 751,
+  "sound": "own/creak",
+  "db": -14,
+  "note": "the frame groans",
+  "dur": 0.9,
+  "seed": 3,
+  "rate": 0.7
+ },
+ {
+  "f": 780,
+  "sound": "whoosh/heavy",
+  "db": -18,
+  "note": "up into the air"
+ },
+ {
+  "f": 797,
+  "sound": "own/creak",
+  "db": -14,
+  "note": "both go down",
+  "dur": 0.8,
+  "seed": 5,
+  "rate": 0.8
+ },
+ {
+  "f": 817,
+  "sound": "chain/rattle",
+  "db": -12,
+  "note": "the chain",
+  "seed": 2
+ },
+ {
+  "f": 846,
+  "sound": "own/deep",
+  "db": -12,
+  "note": "the heavy one",
+  "dur": 0.7,
+  "seed": 2
+ },
+ {
+  "f": 893,
+  "sound": "sea/crash",
+  "db": -7,
+  "note": "the wave jumps"
+ },
+ {
+  "f": 924,
+  "sound": "splash/big",
+  "db": -10,
+  "note": "through the window"
+ },
+ {
+  "f": 938,
+  "sound": "water/plop",
+  "db": -13,
+  "note": "his sandwich goes"
+ },
+ {
+  "f": 959,
+  "sound": "splash/small",
+  "db": -13,
+  "note": "it lands",
+  "seed": 2,
+  "rate": 0.8
+ },
+ {
+  "f": 1018,
+  "sound": "own/clink",
+  "db": -11,
+  "note": "off the hook",
+  "seed": 3
+ },
+ {
+  "f": 1027,
+  "sound": "metal/drop",
+  "db": -15,
+  "note": "it falls on the sand",
+  "rate": 0.8
+ },
+ {
+  "f": 1027,
+  "sound": "whoosh/heavy",
+  "db": -21,
+  "note": "to the pedal",
+  "rate": 1.3
+ },
+ {
+  "f": 1046,
+  "sound": "own/creak",
+  "db": -18,
+  "note": "the pedal",
+  "dur": 0.4,
+  "seed": 6,
+  "rate": 1.5
+ },
+ {
+  "f": 1070,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "like an egg",
+  "seed": 3,
+  "rate": 1.5
+ },
+ {
+  "f": 1091,
+  "sound": "car_engine/start",
+  "db": -16,
+  "note": "your car wakes",
+  "max": 1.6
+ },
+ {
+  "f": 1105,
+  "sound": "own/slither",
+  "db": -14,
+  "note": "the wheels turn once",
+  "loop": 1.1333333333333333,
+  "fade_in": 0.15,
+  "fade_out": 0.3,
+  "dur": 1,
+  "seed": 3
+ },
+ {
+  "f": 1137,
+  "sound": "own/boing",
+  "db": -15,
+  "note": "nothing",
+  "seed": 1,
+  "max": 0.6
+ },
+ {
+  "f": 1144,
+  "sound": "own/tap",
+  "db": -19,
+  "note": "a crab walks off",
+  "seed": 0,
+  "rate": 1.8
+ },
+ {
+  "f": 1148,
+  "sound": "own/tap",
+  "db": -19,
+  "note": "a crab walks off",
+  "seed": 1,
+  "rate": 1.8
+ },
+ {
+  "f": 1152,
+  "sound": "own/tap",
+  "db": -19,
+  "note": "a crab walks off",
+  "seed": 2,
+  "rate": 1.8
+ },
+ {
+  "f": 1156,
+  "sound": "own/tap",
+  "db": -19,
+  "note": "a crab walks off",
+  "seed": 3,
+  "rate": 1.8
+ },
+ {
+  "f": 1177,
+  "sound": "own/cloth",
+  "db": -18,
+  "note": "hands up",
+  "seed": 5
+ },
+ {
+  "f": 1212,
+  "sound": "whoosh/heavy",
+  "db": -20,
+  "note": "round to the truck"
+ },
+ {
+  "f": 1226,
+  "sound": "own/creak",
+  "db": -15,
+  "note": "the truck sinks on",
+  "dur": 0.9,
+  "seed": 7,
+  "rate": 0.7
+ },
+ {
+  "f": 1244,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "into the sand",
+  "dur": 0.7,
+  "seed": 2
+ },
+ {
+  "f": 1278,
+  "sound": "own/thunk",
+  "db": -13,
+  "note": "a hard tire",
+  "seed": 4
+ },
+ {
+  "f": 1329,
+  "sound": "own/tap",
+  "db": -12,
+  "note": "a high heel",
+  "seed": 5,
+  "rate": 1.4
+ },
+ {
+  "f": 1361,
+  "sound": "own/deep",
+  "db": -13,
+  "note": "all that weight",
+  "dur": 0.6,
+  "seed": 4
+ },
+ {
+  "f": 1381,
+  "sound": "tick/metal",
+  "db": -14,
+  "note": "one tiny spot",
+  "seed": 3
+ },
+ {
+  "f": 1414,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "it spins",
+  "loop": 1.4,
+  "fade_in": 0.15,
+  "fade_out": 0.3,
+  "dur": 1.4,
+  "seed": 5
+ },
+ {
+  "f": 1433,
+  "sound": "own/dig",
+  "db": -12,
+  "note": "it cuts",
+  "seed": 5
+ },
+ {
+  "f": 1448,
+  "sound": "own/dig",
+  "db": -11,
+  "note": "deeper",
+  "seed": 6
+ },
+ {
+  "f": 1473,
+  "sound": "own/whoosh",
+  "db": -20,
+  "note": "to the soft one",
+  "dur": 0.6,
+  "seed": 3
+ },
+ {
+  "f": 1495,
+  "sound": "own/hiss",
+  "db": -15,
+  "note": "the air goes",
+  "dur": 1.1,
+  "seed": 6
+ },
+ {
+  "f": 1525,
+  "sound": "toy/squeak",
+  "db": -19,
+  "note": "the rubber spreads",
+  "rate": 0.6
+ },
+ {
+  "f": 1546,
+  "sound": "step/snow",
+  "db": -12,
+  "note": "a snowshoe"
+ },
+ {
+  "f": 1585,
+  "sound": "own/tap",
+  "db": -16,
+  "note": "same car",
+  "seed": 7
+ },
+ {
+  "f": 1607,
+  "sound": "own/sift",
+  "db": -17,
+  "note": "same sand",
+  "dur": 0.6,
+  "seed": 4
+ },
+ {
+  "f": 1657,
+  "sound": "own/thunk",
+  "db": -13,
+  "note": "it holds",
+  "seed": 6
+ },
+ {
+  "f": 1665,
+  "sound": "own/lamp",
+  "db": -16,
+  "note": "it works"
+ },
+ {
+  "f": 1694,
+  "sound": "tractor/idle",
+  "db": -19,
+  "note": "your engine, gently",
+  "loop": 5.933333333333334,
+  "fade_in": 0.4,
+  "fade_out": 0.6,
+  "rate": 1.3
+ },
+ {
+  "f": 1719,
+  "sound": "own/creak",
+  "db": -18,
+  "note": "the pedal",
+  "dur": 0.4,
+  "seed": 8,
+  "rate": 1.5
+ },
+ {
+  "f": 1744,
+  "sound": "own/slither",
+  "db": -13,
+  "note": "out of the hole",
+  "loop": 1.4,
+  "fade_in": 0.15,
+  "fade_out": 0.3,
+  "dur": 1.6,
+  "seed": 8
+ },
+ {
+  "f": 1786,
+  "sound": "own/thunk",
+  "db": -13,
+  "note": "free",
+  "seed": 8
+ },
+ {
+  "f": 1792,
+  "sound": "own/whoosh",
+  "db": -17,
+  "note": "away",
+  "dur": 0.8,
+  "seed": 5
+ },
+ {
+  "f": 1811,
+  "sound": "sea/wash",
+  "db": -8,
+  "note": "the next wave"
+ },
+ {
+  "f": 1822,
+  "sound": "splash/big",
+  "db": -13,
+  "note": "into the hole"
+ },
+ {
+  "f": 1845,
+  "sound": "bubble/rise",
+  "db": -13,
+  "note": "full"
+ },
+ {
+  "f": 1876,
+  "sound": "own/whoosh",
+  "db": -20,
+  "note": "up to the road",
+  "dur": 0.6,
+  "seed": 6
+ },
+ {
+  "f": 1893,
+  "sound": "own/hiss",
+  "db": -14,
+  "note": "the pump",
+  "dur": 0.25,
+  "seed": 10
+ },
+ {
+  "f": 1897,
+  "sound": "own/thunk",
+  "db": -18,
+  "note": "the handle",
+  "seed": 10,
+  "rate": 1.4
+ },
+ {
+  "f": 1902,
+  "sound": "own/hiss",
+  "db": -14,
+  "note": "the pump",
+  "dur": 0.25,
+  "seed": 11
+ },
+ {
+  "f": 1906,
+  "sound": "own/thunk",
+  "db": -18,
+  "note": "the handle",
+  "seed": 11,
+  "rate": 1.4
+ },
+ {
+  "f": 1911,
+  "sound": "own/hiss",
+  "db": -14,
+  "note": "the pump",
+  "dur": 0.25,
+  "seed": 12
+ },
+ {
+  "f": 1915,
+  "sound": "own/thunk",
+  "db": -18,
+  "note": "the handle",
+  "seed": 12,
+  "rate": 1.4
+ },
+ {
+  "f": 1920,
+  "sound": "own/hiss",
+  "db": -14,
+  "note": "the pump",
+  "dur": 0.25,
+  "seed": 13
+ },
+ {
+  "f": 1924,
+  "sound": "own/thunk",
+  "db": -18,
+  "note": "the handle",
+  "seed": 13,
+  "rate": 1.4
+ },
+ {
+  "f": 1940,
+  "sound": "own/cloth",
+  "db": -17,
+  "note": "he looks back",
+  "seed": 8
+ },
+ {
+  "f": 1957,
+  "sound": "own/whoosh",
+  "db": -18,
+  "note": "out to sea",
+  "dur": 0.8,
+  "seed": 7
+ },
+ {
+  "f": 1981,
+  "sound": "sea/roll",
+  "db": -12,
+  "note": "the sea over the truck"
+ },
+ {
+  "f": 1999,
+  "sound": "own/deep",
+  "db": -13,
+  "note": "only a roof",
+  "dur": 0.7,
+  "seed": 6
+ },
+ {
+  "f": 2045,
+  "sound": "water/plop",
+  "db": -14,
+  "note": "water all round"
+ },
+ {
+  "f": 2054,
+  "sound": "toy/squeak",
+  "db": -17,
+  "note": "he hugs the tire",
+  "rate": 0.7,
+  "seed": 1
+ },
+ {
+  "f": 2088,
+  "sound": "own/creak",
+  "db": -16,
+  "note": "the roof rocks",
+  "dur": 0.8,
+  "seed": 9
+ },
+ {
+  "f": 2116,
+  "sound": "own/creak",
+  "db": -16,
+  "note": "a sign",
+  "dur": 0.5,
+  "seed": 10,
+  "rate": 1.3
+ },
+ {
+  "f": 2137,
+  "sound": "own/boing",
+  "db": -13,
+  "note": "no sleeping here",
+  "seed": 3
+ },
+ {
+  "f": 2138,
+  "sound": "sea/lick",
+  "db": -14,
+  "note": "the last wave"
+ }
+]

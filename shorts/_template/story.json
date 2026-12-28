@@ -1,7 +1,9 @@
 {
+  "standard": "2026-12-28",
+  "category": "TODO one of the six (references/storytelling.md §0A); ask the owner when the request names none",
   "title": "The X That Y (25-45 chars, states the paradox, never the answer)",
   "idea": {
-    "personal": "TODO the fear from the viewer's own life (bed, tent, home, family)",
+    "personal": "TODO the fear or thing from the viewer's own life (bed, home, car, train, job)",
     "specific": "TODO the exact threat: size, number, place (7-meter crocodile, not crocodile)"
   },
   "first_second": "TODO what the viewer sees of the danger before 1 s",
@@ -27,6 +29,26 @@
     "setup": 7,
     "actual": "the logical surprise",
     "turn": 8
+  },
+  "middle_twist": {
+    "line": 9,
+    "what": "TODO what nobody expected",
+    "why_logical": "TODO why it makes sense afterwards"
+  },
+  "final_reveal": {
+    "line": 20,
+    "answers": "TODO which promise of the hook the ending keeps"
+  },
+  "visual_actions": [
+    "TODO at least five things a machine, vehicle, object or nature does on screen"
+  ],
+  "evaluation": {
+    "curiosity": 0,
+    "pacing": 0,
+    "visual": 0,
+    "originality": 0,
+    "logic": 0,
+    "retention": 0
   },
   "rehooks": [
     {

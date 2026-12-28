@@ -1,0 +1,635 @@
+[
+ {
+  "f": 0,
+  "sound": "own/deep",
+  "db": -16,
+  "note": "a shadow on the wall",
+  "dur": 0.6,
+  "seed": 1
+ },
+ {
+  "f": 43,
+  "sound": "own/cloth",
+  "db": -19,
+  "note": "he turns",
+  "seed": 1
+ },
+ {
+  "f": 82,
+  "sound": "own/swell",
+  "db": -19,
+  "note": "something was there",
+  "dur": 0.6
+ },
+ {
+  "f": 120,
+  "sound": "own/thunk",
+  "db": -17,
+  "note": "the fridge shuts",
+  "seed": 1
+ },
+ {
+  "f": 187,
+  "sound": "own/clink",
+  "db": -18,
+  "note": "the empty stand",
+  "rate": 1.2
+ },
+ {
+  "f": 200,
+  "sound": "own/cloth",
+  "db": -19,
+  "note": "arms up",
+  "seed": 2
+ },
+ {
+  "f": 262,
+  "sound": "own/cloth",
+  "db": -18,
+  "note": "the officer leans in",
+  "seed": 3
+ },
+ {
+  "f": 290,
+  "sound": "own/boing",
+  "db": -18,
+  "note": "a toy rat",
+  "rate": 1.4,
+  "max": 0.4
+ },
+ {
+  "f": 362,
+  "sound": "own/clink",
+  "db": -15,
+  "note": "a clean plate",
+  "rate": 1.4,
+  "seed": 2
+ },
+ {
+  "f": 379,
+  "sound": "own/clink",
+  "db": -18,
+  "note": "in the rack",
+  "rate": 1.7,
+  "seed": 3
+ },
+ {
+  "f": 386,
+  "sound": "own/whoosh",
+  "db": -20,
+  "note": "to the front door",
+  "dur": 0.6
+ },
+ {
+  "f": 397,
+  "sound": "own/lever",
+  "db": -13,
+  "note": "a lock shuts",
+  "seed": 0,
+  "rate": 1
+ },
+ {
+  "f": 412,
+  "sound": "own/lever",
+  "db": -13,
+  "note": "a lock shuts",
+  "seed": 1,
+  "rate": 1.06
+ },
+ {
+  "f": 435,
+  "sound": "own/lever",
+  "db": -13,
+  "note": "a lock shuts",
+  "seed": 2,
+  "rate": 1.12
+ },
+ {
+  "f": 443,
+  "sound": "own/whoosh",
+  "db": -20,
+  "note": "back to the kitchen",
+  "dur": 0.6,
+  "seed": 2
+ },
+ {
+  "f": 489,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "only bones",
+  "rate": 0.8,
+  "seed": 4
+ },
+ {
+  "f": 509,
+  "sound": "own/tap",
+  "db": -19,
+  "note": "he runs round the island",
+  "seed": 0,
+  "rate": 0.7,
+  "pan": 0
+ },
+ {
+  "f": 515,
+  "sound": "own/tap",
+  "db": -19,
+  "note": "he runs round the island",
+  "seed": 1,
+  "rate": 0.75,
+  "pan": 0
+ },
+ {
+  "f": 521,
+  "sound": "own/tap",
+  "db": -19,
+  "note": "he runs round the island",
+  "seed": 2,
+  "rate": 0.7,
+  "pan": 0
+ },
+ {
+  "f": 527,
+  "sound": "own/tap",
+  "db": -19,
+  "note": "he runs round the island",
+  "seed": 3,
+  "rate": 0.75,
+  "pan": 0
+ },
+ {
+  "f": 573,
+  "sound": "own/sift",
+  "db": -18,
+  "note": "flour falls",
+  "dur": 1.6
+ },
+ {
+  "f": 619,
+  "sound": "own/step",
+  "db": -20,
+  "note": "a print in the flour",
+  "seed": 0,
+  "pan": 0.3
+ },
+ {
+  "f": 628,
+  "sound": "own/step",
+  "db": -20,
+  "note": "a print in the flour",
+  "seed": 1,
+  "pan": 0.21999999999999997
+ },
+ {
+  "f": 637,
+  "sound": "own/step",
+  "db": -20,
+  "note": "a print in the flour",
+  "seed": 2,
+  "pan": 0.13999999999999999
+ },
+ {
+  "f": 646,
+  "sound": "own/step",
+  "db": -20,
+  "note": "a print in the flour",
+  "seed": 3,
+  "pan": 0.06
+ },
+ {
+  "f": 655,
+  "sound": "own/step",
+  "db": -20,
+  "note": "a print in the flour",
+  "seed": 4,
+  "pan": -0.020000000000000018
+ },
+ {
+  "f": 664,
+  "sound": "own/step",
+  "db": -20,
+  "note": "a print in the flour",
+  "seed": 5,
+  "pan": -0.10000000000000003
+ },
+ {
+  "f": 673,
+  "sound": "own/step",
+  "db": -20,
+  "note": "a print in the flour",
+  "seed": 6,
+  "pan": -0.18
+ },
+ {
+  "f": 682,
+  "sound": "own/step",
+  "db": -20,
+  "note": "a print in the flour",
+  "seed": 7,
+  "pan": -0.26000000000000006
+ },
+ {
+  "f": 714,
+  "sound": "own/deep",
+  "db": -16,
+  "note": "beside your bed",
+  "dur": 0.6,
+  "seed": 3
+ },
+ {
+  "f": 749,
+  "sound": "own/tick",
+  "db": -15,
+  "note": "a camera in the bear",
+  "seed": 1
+ },
+ {
+  "f": 755,
+  "sound": "own/clink",
+  "db": -21,
+  "note": "its red light",
+  "rate": 2
+ },
+ {
+  "f": 800,
+  "sound": "own/lever",
+  "db": -13,
+  "note": "the key turns",
+  "seed": 5
+ },
+ {
+  "f": 822,
+  "sound": "own/whoosh",
+  "db": -21,
+  "note": "to bed",
+  "dur": 0.6,
+  "seed": 3
+ },
+ {
+  "f": 869,
+  "sound": "own/rattle",
+  "db": -20,
+  "note": "an empty wrapper",
+  "max": 0.4,
+  "rate": 1.6
+ },
+ {
+  "f": 910,
+  "sound": "own/tick",
+  "db": -16,
+  "note": "the tablet",
+  "seed": 2
+ },
+ {
+  "f": 964,
+  "sound": "own/whoosh",
+  "db": -20,
+  "note": "to the door",
+  "dur": 0.7,
+  "seed": 4
+ },
+ {
+  "f": 1006,
+  "sound": "own/creak",
+  "db": -12,
+  "note": "the bedroom door",
+  "dur": 0.9,
+  "seed": 1
+ },
+ {
+  "f": 1008,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "bare feet",
+  "seed": 0,
+  "rate": 0.7,
+  "pan": 0
+ },
+ {
+  "f": 1018,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "bare feet",
+  "seed": 1,
+  "rate": 0.75,
+  "pan": 0
+ },
+ {
+  "f": 1028,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "bare feet",
+  "seed": 2,
+  "rate": 0.7,
+  "pan": 0
+ },
+ {
+  "f": 1038,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "bare feet",
+  "seed": 3,
+  "rate": 0.75,
+  "pan": 0
+ },
+ {
+  "f": 1048,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "bare feet",
+  "seed": 4,
+  "rate": 0.7,
+  "pan": 0
+ },
+ {
+  "f": 1058,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "bare feet",
+  "seed": 5,
+  "rate": 0.75,
+  "pan": 0
+ },
+ {
+  "f": 1068,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "bare feet",
+  "seed": 6,
+  "rate": 0.7,
+  "pan": 0
+ },
+ {
+  "f": 1088,
+  "sound": "own/whoosh",
+  "db": -19,
+  "note": "closer",
+  "dur": 0.6,
+  "seed": 5
+ },
+ {
+  "f": 1110,
+  "sound": "own/cloth",
+  "db": -11,
+  "note": "the sheet falls",
+  "seed": 5
+ },
+ {
+  "f": 1122,
+  "sound": "own/deep",
+  "db": -13,
+  "note": "it is you",
+  "dur": 0.8,
+  "seed": 5
+ },
+ {
+  "f": 1187,
+  "sound": "own/cloth",
+  "db": -20,
+  "note": "hands up",
+  "seed": 6
+ },
+ {
+  "f": 1264,
+  "sound": "own/swell",
+  "db": -17,
+  "note": "a brain",
+  "dur": 0.6,
+  "seed": 2
+ },
+ {
+  "f": 1296,
+  "sound": "own/lamp",
+  "db": -14,
+  "note": "one half switches on"
+ },
+ {
+  "f": 1349,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "a leg kicks",
+  "seed": 3
+ },
+ {
+  "f": 1362,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "the other",
+  "seed": 4
+ },
+ {
+  "f": 1412,
+  "sound": "own/hiss",
+  "db": -23,
+  "note": "it breathes out",
+  "dur": 1
+ },
+ {
+  "f": 1446,
+  "sound": "own/hiss",
+  "db": -24,
+  "note": "and again",
+  "dur": 0.9,
+  "seed": 1
+ },
+ {
+  "f": 1481,
+  "sound": "own/hiss",
+  "db": -18,
+  "note": "an egg in the pan",
+  "dur": 0.9,
+  "seed": 2
+ },
+ {
+  "f": 1489,
+  "sound": "own/pan",
+  "db": -18,
+  "note": "the pan",
+  "max": 0.4
+ },
+ {
+  "f": 1524,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "back to bed",
+  "seed": 0,
+  "rate": 0.7,
+  "pan": -0.2
+ },
+ {
+  "f": 1533,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "back to bed",
+  "seed": 1,
+  "rate": 0.75,
+  "pan": -0.2
+ },
+ {
+  "f": 1542,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "back to bed",
+  "seed": 2,
+  "rate": 0.7,
+  "pan": -0.2
+ },
+ {
+  "f": 1551,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "back to bed",
+  "seed": 3,
+  "rate": 0.75,
+  "pan": -0.2
+ },
+ {
+  "f": 1560,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "back to bed",
+  "seed": 4,
+  "rate": 0.7,
+  "pan": -0.2
+ },
+ {
+  "f": 1569,
+  "sound": "own/tap",
+  "db": -18,
+  "note": "back to bed",
+  "seed": 5,
+  "rate": 0.75,
+  "pan": -0.2
+ },
+ {
+  "f": 1597,
+  "sound": "own/whoosh",
+  "db": -21,
+  "note": "morning",
+  "dur": 0.7,
+  "seed": 6
+ },
+ {
+  "f": 1624,
+  "sound": "own/cloth",
+  "db": -18,
+  "note": "he sits up",
+  "seed": 7
+ },
+ {
+  "f": 1700,
+  "sound": "own/cloth",
+  "db": -21,
+  "note": "arms up",
+  "seed": 8
+ },
+ {
+  "f": 1757,
+  "sound": "own/cloth",
+  "db": -15,
+  "note": "into the pillow",
+  "seed": 9
+ },
+ {
+  "f": 1901,
+  "sound": "own/creak",
+  "db": -10,
+  "note": "the closet",
+  "dur": 1.3,
+  "seed": 3,
+  "rate": 0.85
+ },
+ {
+  "f": 1970,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "slippers",
+  "seed": 0,
+  "rate": 0.7,
+  "pan": 0.3
+ },
+ {
+  "f": 1981,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "slippers",
+  "seed": 1,
+  "rate": 0.75,
+  "pan": 0.3
+ },
+ {
+  "f": 1992,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "slippers",
+  "seed": 2,
+  "rate": 0.7,
+  "pan": 0.3
+ },
+ {
+  "f": 2003,
+  "sound": "own/tap",
+  "db": -17,
+  "note": "slippers",
+  "seed": 3,
+  "rate": 0.75,
+  "pan": 0.3
+ },
+ {
+  "f": 2004,
+  "sound": "own/swirl",
+  "db": -21,
+  "note": "a sponge on the plate",
+  "dur": 0.4,
+  "seed": 0,
+  "rate": 1.5
+ },
+ {
+  "f": 2012,
+  "sound": "own/swirl",
+  "db": -21,
+  "note": "a sponge on the plate",
+  "dur": 0.4,
+  "seed": 1,
+  "rate": 1.5
+ },
+ {
+  "f": 2020,
+  "sound": "own/swirl",
+  "db": -21,
+  "note": "a sponge on the plate",
+  "dur": 0.4,
+  "seed": 2,
+  "rate": 1.5
+ },
+ {
+  "f": 2028,
+  "sound": "own/swirl",
+  "db": -21,
+  "note": "a sponge on the plate",
+  "dur": 0.4,
+  "seed": 3,
+  "rate": 1.5
+ },
+ {
+  "f": 2028,
+  "sound": "own/clink",
+  "db": -16,
+  "note": "clean",
+  "rate": 1.5,
+  "seed": 6
+ },
+ {
+  "f": 2045,
+  "sound": "own/cloth",
+  "db": -14,
+  "note": "the blanket",
+  "seed": 10
+ },
+ {
+  "f": 2071,
+  "sound": "own/cloth",
+  "db": -18,
+  "note": "tucked in",
+  "seed": 11
+ }
+]

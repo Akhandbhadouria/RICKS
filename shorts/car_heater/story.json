@@ -1,0 +1,230 @@
+{
+ "standard": "2026-12-28",
+ "category": "vehicles and machines",
+ "title": "Why He Turned the Car Heater Up in 40°C Heat",
+ "idea": {
+  "personal": "your own car overheating in 40-degree summer traffic",
+  "specific": "red-lined temperature gauge, 40-degree heat, one heater core inside the dashboard"
+ },
+ "first_second": "thick steam pouring from the car hood, the red gauge needle, and your hand cranking the heater dial to max",
+ "first_trouble": {
+  "line": 2,
+  "word": "slams",
+  "what": "the temperature needle slams past the red limit and the engine hood shakes violently"
+ },
+ "premise": "A car's cabin heater is a secondary radiator (heater core) that pulls heat out of the engine coolant and vents it into the cabin.",
+ "stakes": {
+  "line": 1,
+  "hero": "you, driving your overheating car",
+  "at_risk": "your engine blowing a head gasket in stuck traffic",
+  "urgency": "steam is already pouring out and the needle pins the red wall"
+ },
+ "big_question": {
+  "question": "How can blasting hot air inside a hot car cool down an overheating engine?",
+  "asked": 1,
+  "answered": 13
+ },
+ "head_fake": {
+  "expected": "turning the AC on max cools everything down, and water on the engine fixes it",
+  "setup": 4,
+  "actual": "the AC adds load and overheats it worse, and the heater looks useless for ten seconds before dropping the needle",
+  "turn": 11
+ },
+ "middle_twist": {
+  "line": 8,
+  "what": "pouring bottled water onto the scorching engine block flash-boils into a geyser that knocks your friend backward",
+  "why_logical": "water hitting a superheated engine flashes to steam immediately instead of cooling it"
+ },
+ "rehooks": [
+  {
+   "line": 6,
+   "closes": "will the AC cool things down",
+   "opens": "can splashing water on the engine save it"
+  },
+  {
+   "line": 8,
+   "closes": "will the water bottle cool the block",
+   "opens": "how do you escape stuck traffic with the needle pinned"
+  },
+  {
+   "line": 11,
+   "closes": "you crank the heater to max",
+   "opens": "did the crazy heater trick fail too"
+  }
+ ],
+ "turns": [
+  2,
+  3,
+  6,
+  8,
+  10,
+  11,
+  12,
+  13,
+  17,
+  20
+ ],
+ "mechanism": {
+  "lines": [
+   13,
+   16
+  ],
+  "simile": "hot water through house pipes"
+ },
+ "mocker": {
+  "line": 3,
+  "says": "Cool the engine, not roast us!"
+ },
+ "dialogue_lines": [
+  3
+ ],
+ "plant_payoff": [
+  "roast us comes back when your friend rides past fanning himself in the tow truck cab",
+  "the AC he trusted leaves another SUV smoking on a flatbed"
+ ],
+ "final_reveal": {
+  "answers": "the hook: cranking the heater in 40-degree heat saved the engine while the AC-loving friend ends up on a tow truck",
+  "line": 20
+ },
+ "visual_actions": [
+  "hand cranks heater dial to max while steam pours from hood",
+  "red temperature needle slams the limit and hood rattles",
+  "thicker white steam blasts out of the front grille",
+  "water hits the hot engine block and erupts into a boiling geyser",
+  "dashboard cutaway shows glowing coolant flowing through the heater core",
+  "blower fan pushes heat waves into the cabin while the needle drops",
+  "car rolls into the shaded workshop and flatbed tow truck passes with smoking SUV"
+ ],
+ "exaggeration": "a single splash of bottled water erupts like a geyser knocking your friend backward",
+ "facts": [
+  {
+   "claim": "Turning the cabin heater on max draws heat from the engine coolant via the heater core, acting as a secondary radiator to help cool an overheating engine",
+   "sources": [
+    "https://roadsterguru.com/car-overheating-what-to-do/",
+    "https://greatwater360autocare.com/blog/why-turning-on-the-heater-helps-an-overheating-car/"
+   ]
+  },
+  {
+   "claim": "Running the AC puts extra load on an overheating engine and adds heat under the hood",
+   "sources": [
+    "https://roadsterguru.com/car-overheating-what-to-do/",
+    "https://www.cardekho.com/india-car-news/what-to-do-if-your-car-engine-overheats-in-summer-30562.htm"
+   ]
+  }
+ ],
+ "simplified": "Turning on the heater only helps if coolant is still circulating; if a hose burst and coolant is empty, you must shut off the engine immediately. The friend, the SUV on the tow truck, and the dramatic water geyser are invented for the story.",
+ "evaluation": {
+  "curiosity": 5,
+  "pacing": 5,
+  "visual": 5,
+  "originality": 4,
+  "logic": 5,
+  "retention": 5
+ },
+ "beats": [
+  {
+   "line": 1,
+   "show": "your hand cranking the red heater dial to max, thick steam pouring from the car hood",
+   "camera": "macro on heater dial, pull back through windshield to steam pouring off the hood",
+   "hide": "why heating the cabin cools the engine"
+  },
+  {
+   "line": 2,
+   "show": "dashboard temperature needle slams past red limit, engine hood vibrates",
+   "camera": "tight on gauge cluster",
+   "hide": "the heater core inside the dash"
+  },
+  {
+   "line": 3,
+   "show": "sweating friend in passenger seat wipes brow and points at heater",
+   "camera": "close-up on friend's face",
+   "hide": "the AC failure coming next"
+  },
+  {
+   "line": 4,
+   "show": "friend slams AC button and spins cold dial to blue max",
+   "camera": "hand on AC dial"
+  },
+  {
+   "line": 5,
+   "show": "blue cold air ribbons hit your face, friend leans back grinning",
+   "camera": "medium on both faces in cabin"
+  },
+  {
+   "line": 6,
+   "show": "red warning light flashes, thick white steam blasts from the front grille",
+   "camera": "whip out to front grille in steam"
+  },
+  {
+   "line": 7,
+   "show": "friend leaps out holding a water bottle and pops the hood latch",
+   "camera": "follow friend around to front bumper"
+  },
+  {
+   "line": 8,
+   "show": "water hits hot block, boiling steam geyser knocks friend onto the asphalt",
+   "camera": "low angle as geyser erupts"
+  },
+  {
+   "line": 9,
+   "show": "line of stopped cars ahead, gauge needle pinned hard right",
+   "camera": "crane up over stuck traffic, then back to gauge"
+  },
+  {
+   "line": 10,
+   "show": "you switch off AC, roll windows down, twist heater dial full right",
+   "camera": "follow your hand across console to window and dial"
+  },
+  {
+   "line": 11,
+   "show": "heat shimmer inside cabin, red needle stays completely frozen",
+   "camera": "hold on needle and sweating hero",
+   "hide": "coolant flowing into the heater core"
+  },
+  {
+   "line": 12,
+   "show": "you stare at the glowing red vents, confused",
+   "camera": "face to camera"
+  },
+  {
+   "line": 13,
+   "show": "x-ray cutaway of dashboard revealing the finned metal heater core",
+   "camera": "push through dashboard skin into cutaway"
+  },
+  {
+   "line": 14,
+   "show": "glowing orange coolant flows from engine block through heater core tubes",
+   "camera": "track along coolant pipe into dashboard"
+  },
+  {
+   "line": 15,
+   "show": "spinning blower fan pushes heat waves off the fins into the cabin",
+   "camera": "side cutaway of fan and airflow"
+  },
+  {
+   "line": 16,
+   "show": "brief flashback/cutaway of AC compressor straining and radiator glowing hotter",
+   "camera": "pull back to engine bay"
+  },
+  {
+   "line": 17,
+   "show": "red needle drops smoothly out of danger zone, hood stops shaking",
+   "camera": "tight on gauge, pull back to calm hood"
+  },
+  {
+   "line": 18,
+   "show": "car rolls smoothly into a shaded open-front workshop bay",
+   "camera": "wide tracking beside car into workshop"
+  },
+  {
+   "line": 19,
+   "show": "flatbed tow truck rumbles past on the road outside",
+   "camera": "pan from workshop bay to road"
+  },
+  {
+   "line": 20,
+   "show": "smoking SUV on the flatbed, friend in truck cab fanning himself with his shirt",
+   "camera": "medium on friend in tow truck cab, pull back to full road"
+  }
+ ]
+}

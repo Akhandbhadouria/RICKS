@@ -1,0 +1,251 @@
+{
+  "title": "Can You Save Your House From a Flood?",
+  "idea": {
+    "personal": "Losing your home and a keepsake from Grandma.",
+    "specific": "The Maas breaches your sandbag wall in Maasbommel."
+  },
+  "first_second": "Brown water surges against your sandbags as your neighbor pulls a bag loose.",
+  "first_trouble": {
+    "line": 2,
+    "word": "pours",
+    "what": "Water rushes through his gap"
+  },
+  "premise": "A neighbor welcomes water beneath his house because its hollow base floats.",
+  "stakes": {
+    "line": 1,
+    "hero": "You, a riverside homeowner",
+    "at_risk": "Your home and Grandma’s cup",
+    "urgency": "The Maas is overtopping the bags"
+  },
+  "big_question": {
+    "question": "Why let the river through?",
+    "asked": 1,
+    "answered": 15
+  },
+  "head_fake": {
+    "expected": "He carried the TV upstairs.",
+    "setup": 12,
+    "actual": "He is still downstairs.",
+    "turn": 13
+  },
+  "rehooks": [
+    {
+      "line": 5,
+      "closes": "He refuses the bag",
+      "opens": "Your wall breaks"
+    },
+    {
+      "line": 6,
+      "closes": "Pump starts",
+      "opens": "Power fails"
+    },
+    {
+      "line": 8,
+      "closes": "Sofa comes loose",
+      "opens": "Water reaches the cup"
+    },
+    {
+      "line": 11,
+      "closes": "You reach the roof",
+      "opens": "How is he dry?"
+    },
+    {
+      "line": 17,
+      "closes": "The base floats",
+      "opens": "Why stay in place?"
+    },
+    {
+      "line": 19,
+      "closes": "The posts guide the house",
+      "opens": "What will he do with the kettle?"
+    }
+  ],
+  "turns": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    13,
+    15,
+    17,
+    19,
+    20,
+    21
+  ],
+  "mechanism": {
+    "lines": [
+      15,
+      18
+    ],
+    "simile": "like a boat"
+  },
+  "mocker": {
+    "line": 4,
+    "says": "Saving that one for a rainy day?"
+  },
+  "dialogue_lines": [
+    4
+  ],
+  "plant_payoff": [
+    "Grandma’s drifting teacup becomes the tea service on the roof.",
+    "The river that breached your wall lifts his house."
+  ],
+  "exaggeration": "The neighbor’s kitchen rises precisely to the roof edge for tea.",
+  "facts": [
+    {
+      "claim": "Maasbommel on the Maas has amphibious homes with hollow, buoyant concrete bases.",
+      "sources": [
+        "https://www.factorarchitecten.nl/project/drijvende-woningen-maasbommel/",
+        "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands",
+        "https://www.theguardian.com/artanddesign/2004/may/24/architecture"
+      ]
+    },
+    {
+      "claim": "Rising water beneath the base lifts the home.",
+      "sources": [
+        "https://www.factorarchitecten.nl/project/drijvende-woningen-maasbommel/",
+        "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands"
+      ]
+    },
+    {
+      "claim": "Steel guide posts allow vertical travel while restraining drift.",
+      "sources": [
+        "https://www.factorarchitecten.nl/project/drijvende-woningen-maasbommel/",
+        "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands"
+      ]
+    }
+  ],
+  "simplified": "Fictional adjacent homes, flood timing, bag removal, sofa and tea gag. The missing bag frames an inlet to the space below the home. Removing bags is neither required nor flood advice. The living room and kitchen share one ground floor.",
+  "beats": [
+    {
+      "line": 1,
+      "show": "You brace the wall. Your neighbor removes a bag beside his blue window with a chipped yellow sill.",
+      "camera": "Start at wet hands and face, widen to both houses.",
+      "hide": "base and guide posts"
+    },
+    {
+      "line": 2,
+      "show": "Water curls through the gap toward the crawlspace.",
+      "camera": "Follow the surge low.",
+      "hide": "destination below the house"
+    },
+    {
+      "line": 3,
+      "show": "You offer the bag. He refuses and backs up to the blue window.",
+      "camera": "Rise to his hand.",
+      "hide": "house underside"
+    },
+    {
+      "line": 4,
+      "show": "He grins and points at the soaked bag.",
+      "camera": "Push into the grin.",
+      "hide": "steel guides"
+    },
+    {
+      "line": 5,
+      "show": "Your wall tears open behind you.",
+      "camera": "Swing past your shoulder to the burst.",
+      "hide": "neighbor base"
+    },
+    {
+      "line": 6,
+      "show": "Pump spits water then its light dies.",
+      "camera": "Track hose to motor.",
+      "hide": "other house"
+    },
+    {
+      "line": 7,
+      "show": "Sofa wedges on the turn.",
+      "camera": "Climb backward with the strain.",
+      "hide": "cup afloat"
+    },
+    {
+      "line": 8,
+      "show": "Water frees the sofa and you recoil.",
+      "camera": "Drop to step height.",
+      "hide": "other house"
+    },
+    {
+      "line": 9,
+      "show": "You catch the floating floral cup by its handle.",
+      "camera": "Follow the cup to your nose.",
+      "hide": "tea ending"
+    },
+    {
+      "line": 10,
+      "show": "Phone to ear, cup tucked away, you climb through the roof hatch.",
+      "camera": "Crane through the open terrace side.",
+      "hide": "relative floor heights"
+    },
+    {
+      "line": 11,
+      "show": "He lounges on the sofa in TV light.",
+      "camera": "Push across to the dry interior.",
+      "hide": "window trim and ground"
+    },
+    {
+      "line": 12,
+      "show": "You glance at your own upper floor.",
+      "camera": "Match your eyeline toward the upstairs curtains.",
+      "hide": "blue sill"
+    },
+    {
+      "line": 13,
+      "show": "He waves over the familiar chipped yellow sill of the window beside which he stood earlier.",
+      "camera": "Arc close past the blue frame.",
+      "hide": "underside and posts"
+    },
+    {
+      "line": 14,
+      "show": "You stare from the roof as he sips.",
+      "camera": "Pull back over the mug to your face.",
+      "hide": "flotation"
+    },
+    {
+      "line": 15,
+      "show": "Reveal the hollow concrete base beneath the living room.",
+      "camera": "Descend into a sectional view.",
+      "hide": "guide connections"
+    },
+    {
+      "line": 16,
+      "show": "Water surrounds the sealed base and lifts the home.",
+      "camera": "Track the rising waterline in section.",
+      "hide": "guides"
+    },
+    {
+      "line": 17,
+      "show": "A branch drifts past the stationary corner.",
+      "camera": "Pan with branch then hold on corner.",
+      "hide": "post detail"
+    },
+    {
+      "line": 18,
+      "show": "Guide collars slide up steel posts.",
+      "camera": "Follow a collar upward.",
+      "hide": "alignment with roof"
+    },
+    {
+      "line": 19,
+      "show": "Kitchen window reaches roof height beside you.",
+      "camera": "Rise into a shared profile.",
+      "hide": "pour"
+    },
+    {
+      "line": 20,
+      "show": "He tips the pot and you hold out the rescued floral cup.",
+      "camera": "Macro on stream and flower motif.",
+      "hide": "full height comparison"
+    },
+    {
+      "line": 21,
+      "show": "You cradle the cup above your drowned home while his dry house rises beside you.",
+      "camera": "Pull back to the opening two-house composition on house.",
+      "hide": "no further reveal"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "title": "Can You Survive the Quietest Room on Earth?",
+  "idea": {
+    "personal": "alone in the dark, you hear somebody else in the room with you",
+    "specific": "a real room at minus 24.9 decibels, and exactly one heartbeat too many"
+  },
+  "first_second": "your frightened face in a room of giant spikes, two pulses beating as rings in the air: one from your chest, one from the dark behind you",
+  "first_trouble": {
+    "line": 2,
+    "word": "louder",
+    "what": "the heartbeat that is not yours grows louder"
+  },
+  "premise": "In near-total silence your hearing turns itself up, so a heartbeat that seems to come closer was in the room all along.",
+  "stakes": {
+    "line": 2,
+    "hero": "you, locked in for the one-hour test",
+    "at_risk": "you are shut in the dark with somebody you cannot see",
+    "urgency": "the other heart gets louder with every beat"
+  },
+  "big_question": {
+    "question": "Whose is the second heartbeat, and why does it get louder?",
+    "asked": 1,
+    "answered": 14
+  },
+  "head_fake": {
+    "expected": "it is only your own heartbeat coming back from the walls",
+    "setup": 11,
+    "actual": "this room has no echo, so it cannot be yours",
+    "turn": 12
+  },
+  "rehooks": [
+    {
+      "line": 4,
+      "closes": "nobody will open the door",
+      "opens": "now you cannot see either"
+    },
+    {
+      "line": 8,
+      "closes": "what you can hear in here",
+      "opens": "your own senses fail you"
+    },
+    {
+      "line": 12,
+      "closes": "it is your own echo",
+      "opens": "it cannot be, so somebody is there"
+    },
+    {
+      "line": 17,
+      "closes": "why it got louder",
+      "opens": "who was in here first"
+    }
+  ],
+  "turns": [
+    2,
+    4,
+    5,
+    8,
+    10,
+    12,
+    13,
+    14,
+    17,
+    18,
+    20
+  ],
+  "mechanism": {
+    "lines": [
+      14,
+      17
+    ],
+    "simile": "like a radio looking for a station"
+  },
+  "mocker": {
+    "line": 3,
+    "says": "Nobody lasts an hour in there."
+  },
+  "dialogue_lines": [
+    3
+  ],
+  "plant_payoff": [
+    "two heartbeats (line 1) -> the man behind you (line 20)",
+    "no echo (line 6) -> nothing bounces in here (line 12)",
+    "the scientist laughs (line 3) -> isn't laughing anymore (line 18)",
+    "the quietest room: first and last sentence"
+  ],
+  "exaggeration": "hearing another person's heartbeat across a room, and a man who has sat there unnoticed since his own test",
+  "facts": [
+    {
+      "claim": "the quietest room is an anechoic chamber measured at -24.9 dBA (said as minus 25)",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2024/8/inside-quietest-place-on-earth-where-you-can-hear-your-blood-pumping-and-eyes-blinking",
+        "https://www.guinnessworldrecords.com/world-records/quietest-place-"
+      ]
+    },
+    {
+      "claim": "there is no echo, because long wedges on the walls absorb the sound",
+      "sources": [
+        "https://www.mprnews.org/2012/04/03/daily-circuit-quiet-room/",
+        "https://en.wikipedia.org/wiki/Anechoic_chamber"
+      ]
+    },
+    {
+      "claim": "visitors report hearing heart, lungs, stomach and their own eyelids",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2024/8/inside-quietest-place-on-earth-where-you-can-hear-your-blood-pumping-and-eyes-blinking",
+        "https://www.smithsonianmag.com/smart-news/earths-quietest-room-you-can-hear-yourself-blink-180948160/"
+      ]
+    },
+    {
+      "claim": "people can become disoriented in there",
+      "sources": [
+        "https://www.guinnessworldrecords.com/news/2024/8/inside-quietest-place-on-earth-where-you-can-hear-your-blood-pumping-and-eyes-blinking",
+        "https://en.wikipedia.org/wiki/Anechoic_chamber"
+      ]
+    },
+    {
+      "claim": "hearing adapts to silence: with less sound coming in, the brain raises its gain",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9872081",
+        "https://discovery-pp.ucl.ac.uk/1538563/1/Schaette_Brotherton_2017.pdf"
+      ]
+    }
+  ],
+  "simplified": "The locked door, the scientist, the hour and the man are invented. Visitors are not locked in. The gain studies used earplugs for days, not minutes in a chamber, and the effect on loudness varies between studies; the lab's founder says ears adapt while you sit there. The popular claim that nobody lasts 45 minutes is NOT used as a fact: a visitor to another chamber stayed 67 minutes.",
+  "beats": [
+    {
+      "line": 1,
+      "show": "your face, spikes all round, two pulse rings: one from your chest, one from the dark",
+      "camera": "close-up of the face, f0",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 2,
+      "show": "the second ring swells and shakes your hair",
+      "camera": "slow push past your ear into the dark",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 3,
+      "show": "you knock on the padded door; she laughs behind the little window",
+      "camera": "two-shot through the window"
+    },
+    {
+      "line": 4,
+      "show": "her finger on the switch; the light dies, only a faint blue rim stays",
+      "camera": "macro on the switch, back to you"
+    },
+    {
+      "line": 5,
+      "show": "you clap; the ring of sound shrinks to nothing",
+      "camera": "follow the ring outward"
+    },
+    {
+      "line": 6,
+      "show": "the ring slides between the spikes and vanishes",
+      "camera": "fly between two spikes"
+    },
+    {
+      "line": 7,
+      "show": "lungs like bellows, stomach gurgles, eyelids slam like doors",
+      "camera": "chest, belly, macro on the eye"
+    },
+    {
+      "line": 8,
+      "show": "you stand, the wire floor seems to tip",
+      "camera": "slow roll within the limit"
+    },
+    {
+      "line": 9,
+      "show": "you crawl on the wire mesh, one hand out",
+      "camera": "low, from under the mesh",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 10,
+      "show": "your hand finds only spikes, then the door",
+      "camera": "one move along the walls",
+      "hide": "the one place you do not search: right behind you"
+    },
+    {
+      "line": 11,
+      "show": "you sit down and laugh, relieved",
+      "camera": "warm medium shot",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 12,
+      "show": "the smile falls",
+      "camera": "push to the face"
+    },
+    {
+      "line": 13,
+      "show": "the second ring beats huge",
+      "camera": "ring fills the frame",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 14,
+      "show": "your ears, glowing softly, open up",
+      "camera": "orbit to the ear"
+    },
+    {
+      "line": 15,
+      "show": "inside your head a radio dial turns up",
+      "camera": "dive into the ear"
+    },
+    {
+      "line": 16,
+      "show": "tiny sounds appear as small rings: a hair, a thread, a blink",
+      "camera": "macro glide",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 17,
+      "show": "an hourglass view of the empty chair as you first walked in, a second ring already there",
+      "camera": "pull back wide",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 18,
+      "show": "light on; her smile is gone",
+      "camera": "window, her face",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 19,
+      "show": "her finger counts: one, two",
+      "camera": "from her finger to you",
+      "hide": "that anybody sits behind you"
+    },
+    {
+      "line": 20,
+      "show": "behind your shoulder an old bearded man, finger on his lips",
+      "camera": "slow orbit round you, ends in the framing of the first shot"
+    }
+  ]
+}

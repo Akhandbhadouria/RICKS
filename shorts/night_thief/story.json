@@ -1,0 +1,221 @@
+{
+  "title": "Can You Catch the Stranger in Your House?",
+  "idea": {
+    "personal": "your own home at night: somebody is inside while you sleep",
+    "specific": "one person living alone, food gone every single night, footprints that stop at your bed"
+  },
+  "first_second": "you stare into an open fridge full of bitten food, a long shadow slides over the kitchen wall behind you",
+  "first_trouble": {
+    "line": 2,
+    "word": "gone",
+    "what": "a whole birthday cake has disappeared overnight"
+  },
+  "premise": "In sleep eating, the moving part of the brain is awake and the thinking part is not, so you rob your own fridge and remember nothing.",
+  "stakes": {
+    "line": 2,
+    "hero": "you, alone in your home",
+    "at_risk": "you are asleep while somebody walks through your house",
+    "urgency": "it happens every night, and it comes closer to your bed"
+  },
+  "big_question": {
+    "question": "Who eats the food if you live alone?",
+    "asked": 1,
+    "answered": 13
+  },
+  "head_fake": {
+    "expected": "the camera will show a burglar",
+    "setup": 9,
+    "actual": "the thief on the video is you",
+    "turn": 11
+  },
+  "rehooks": [
+    {
+      "line": 4,
+      "closes": "it is only rats",
+      "opens": "who washes the dishes"
+    },
+    {
+      "line": 7,
+      "closes": "the thief leaves tracks",
+      "opens": "they lead to your bed"
+    },
+    {
+      "line": 11,
+      "closes": "who the thief is",
+      "opens": "how you can do it asleep"
+    },
+    {
+      "line": 18,
+      "closes": "there never was a stranger",
+      "opens": "what else is on the video"
+    }
+  ],
+  "turns": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    12,
+    13,
+    16,
+    18,
+    19
+  ],
+  "mechanism": {
+    "lines": [
+      13,
+      16
+    ],
+    "simile": "like an empty robot"
+  },
+  "mocker": {
+    "line": 3,
+    "says": "Must be rats!"
+  },
+  "dialogue_lines": [
+    3
+  ],
+  "plant_payoff": [
+    "rats don't wash the dishes (line 4) -> she washes the plate (line 20)",
+    "every night: first and last sentence",
+    "footprints lead back to your bed (line 7) -> you walk back to bed (line 15)"
+  ],
+  "exaggeration": "a sleepwalker eats a whole cake and a whole chicken, and a stranger looks after him every night",
+  "facts": [
+    {
+      "claim": "people with sleep-related eating disorder prepare and eat food while asleep and remember little or nothing",
+      "sources": [
+        "https://my.clevelandclinic.org/health/diseases/21730-sleep-related-eating-disorders",
+        "https://www.foxnews.com/health/rare-sleep-disorder-causes-people-cook-eat-food-asleep"
+      ]
+    },
+    {
+      "claim": "in sleepwalking the motor areas are awake-like while areas for thinking stay in sleep",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2647795",
+        "https://pubmed.ncbi.nlm.nih.gov/22329925/"
+      ]
+    },
+    {
+      "claim": "a woman lived unnoticed in a man's closet in Japan for about a year; missing food and a camera gave her away",
+      "sources": [
+        "https://www.nbcnews.com/news/amp/wbna24889337",
+        "https://www.taipeitimes.com/News/world/archives/2008/05/31/2003413390"
+      ]
+    }
+  ],
+  "simplified": "The story is invented and joins two real things: sleep eating and the 2008 closet case. In the real case the woman took the food; nobody was sleepwalking and nobody was tucked in. Sleep eating is a medical condition: the description says to see a doctor.",
+  "beats": [
+    {
+      "line": 1,
+      "show": "you before the open fridge at night, a long shadow slides over the wall behind you",
+      "camera": "close-up, f0",
+      "hide": "that the thief is you"
+    },
+    {
+      "line": 2,
+      "show": "an empty cake stand, one candle still on it, crumbs",
+      "camera": "push to the stand"
+    },
+    {
+      "line": 3,
+      "show": "the officer in your kitchen laughs, a toy mouse in two fingers",
+      "camera": "two-shot, the officer higher in frame"
+    },
+    {
+      "line": 4,
+      "show": "plates washed and stacked, one drop falls",
+      "camera": "macro on the plates",
+      "hide": "who washed them"
+    },
+    {
+      "line": 5,
+      "show": "new locks click shut; the oven dish stands empty at dawn",
+      "camera": "along three locks to the dish"
+    },
+    {
+      "line": 6,
+      "show": "flour falls like snow over the floor",
+      "camera": "low, flour toward the lens"
+    },
+    {
+      "line": 7,
+      "show": "white footprints, one after the other, up to your bed",
+      "camera": "follow the prints, end on your face",
+      "hide": "that the thief is you"
+    },
+    {
+      "line": 8,
+      "show": "cameras in a plant, on a lamp, in a teddy; the key turns",
+      "camera": "one move over the cameras",
+      "hide": "the closet: never more than an ordinary door in the background"
+    },
+    {
+      "line": 9,
+      "show": "an empty chocolate wrapper; you hold up the tablet",
+      "camera": "orbit to the tablet"
+    },
+    {
+      "line": 10,
+      "show": "grainy night picture: a door opens, a dark figure",
+      "camera": "dive into the screen",
+      "hide": "the face of the figure"
+    },
+    {
+      "line": 11,
+      "show": "zoom: your own sleeping face, cheeks full",
+      "camera": "push to the face"
+    },
+    {
+      "line": 12,
+      "show": "you and the you on the screen look at each other",
+      "camera": "two faces, one frame"
+    },
+    {
+      "line": 13,
+      "show": "the brain as a house at night: one window lights up",
+      "camera": "inside the head"
+    },
+    {
+      "line": 14,
+      "show": "legs and hands run a control room, the thinker snores in his armchair",
+      "camera": "glide from lit room to dark room"
+    },
+    {
+      "line": 15,
+      "show": "sleeping you fries an egg, chews, shuffles off",
+      "camera": "side view through the kitchen",
+      "hide": "the closet: never more than an ordinary door in the background"
+    },
+    {
+      "line": 16,
+      "show": "morning, you stretch and know nothing",
+      "camera": "wide, sunlight"
+    },
+    {
+      "line": 17,
+      "show": "you laugh, fall back into the pillow",
+      "camera": "medium, warm",
+      "hide": "the closet: never more than an ordinary door in the background"
+    },
+    {
+      "line": 18,
+      "show": "the tablet beside you keeps playing",
+      "camera": "push to the tablet"
+    },
+    {
+      "line": 19,
+      "show": "in the night picture the closet door opens by itself",
+      "camera": "slow push into the dark gap",
+      "hide": "who is inside"
+    },
+    {
+      "line": 20,
+      "show": "an elderly woman washes the plate, then pulls the blanket up to your chin",
+      "camera": "follow her to the bed, ends on your face as in the first shot"
+    }
+  ]
+}
