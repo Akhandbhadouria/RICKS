@@ -1,0 +1,555 @@
+[
+ {
+  "f": 0,
+  "sound": "own/thunk",
+  "db": -17,
+  "note": "sandbag",
+  "seed": 22
+ },
+ {
+  "f": 21,
+  "sound": "own/thunk",
+  "db": -24,
+  "note": "sandbags",
+  "seed": 0
+ },
+ {
+  "f": 43,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "save",
+  "seed": 1
+ },
+ {
+  "f": 57,
+  "sound": "own/gust",
+  "db": -24,
+  "note": "house",
+  "seed": 2
+ },
+ {
+  "f": 80,
+  "sound": "own/sift",
+  "db": -24,
+  "note": "pulls",
+  "seed": 3
+ },
+ {
+  "f": 105,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "out",
+  "seed": 4
+ },
+ {
+  "f": 126,
+  "sound": "own/brook",
+  "db": -24,
+  "note": "river",
+  "seed": 100
+ },
+ {
+  "f": 134,
+  "sound": "own/pour",
+  "db": -24,
+  "note": "pours",
+  "seed": 101
+ },
+ {
+  "f": 158,
+  "sound": "own/swirl",
+  "db": -24,
+  "note": "gap",
+  "seed": 102
+ },
+ {
+  "f": 181,
+  "sound": "own/step",
+  "db": -24,
+  "note": "run",
+  "seed": 200
+ },
+ {
+  "f": 186,
+  "sound": "own/step",
+  "db": -24,
+  "note": "over",
+  "seed": 201
+ },
+ {
+  "f": 202,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "last",
+  "seed": 202
+ },
+ {
+  "f": 210,
+  "sound": "own/thunk",
+  "db": -24,
+  "note": "bag",
+  "seed": 203
+ },
+ {
+  "f": 228,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "waves",
+  "seed": 204
+ },
+ {
+  "f": 265,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "laughs",
+  "seed": 300
+ },
+ {
+  "f": 282,
+  "sound": "own/gust",
+  "db": -24,
+  "note": "saving",
+  "seed": 301
+ },
+ {
+  "f": 315,
+  "sound": "own/brook",
+  "db": -24,
+  "note": "rainy",
+  "seed": 302
+ },
+ {
+  "f": 351,
+  "sound": "own/rumble",
+  "db": -24,
+  "note": "own",
+  "seed": 400
+ },
+ {
+  "f": 361,
+  "sound": "own/creak",
+  "db": -24,
+  "note": "wall",
+  "seed": 401
+ },
+ {
+  "f": 370,
+  "sound": "own/roar",
+  "db": -19,
+  "note": "bursts",
+  "seed": 402
+ },
+ {
+  "f": 407,
+  "sound": "own/lever",
+  "db": -24,
+  "note": "start",
+  "seed": 500
+ },
+ {
+  "f": 419,
+  "sound": "own/hum",
+  "db": -24,
+  "note": "pump",
+  "seed": 501
+ },
+ {
+  "f": 434,
+  "sound": "own/tick",
+  "db": -24,
+  "note": "power",
+  "seed": 502
+ },
+ {
+  "f": 441,
+  "sound": "own/snap",
+  "db": -24,
+  "note": "cuts",
+  "seed": 503
+ },
+ {
+  "f": 471,
+  "sound": "own/creak",
+  "db": -24,
+  "note": "drag",
+  "seed": 600
+ },
+ {
+  "f": 485,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "sofa",
+  "seed": 601
+ },
+ {
+  "f": 491,
+  "sound": "own/step",
+  "db": -24,
+  "note": "halfway",
+  "seed": 602
+ },
+ {
+  "f": 503,
+  "sound": "own/step",
+  "db": -24,
+  "note": "upstairs",
+  "seed": 603
+ },
+ {
+  "f": 534,
+  "sound": "own/thunk",
+  "db": -24,
+  "note": "stuck",
+  "seed": 604
+ },
+ {
+  "f": 561,
+  "sound": "own/brook",
+  "db": -24,
+  "note": "water",
+  "seed": 700
+ },
+ {
+  "f": 568,
+  "sound": "own/swirl",
+  "db": -24,
+  "note": "lifts",
+  "seed": 701
+ },
+ {
+  "f": 590,
+  "sound": "own/plank",
+  "db": -24,
+  "note": "off",
+  "seed": 702
+ },
+ {
+  "f": 604,
+  "sound": "own/tap",
+  "db": -24,
+  "note": "steps",
+  "seed": 703
+ },
+ {
+  "f": 629,
+  "sound": "own/clink",
+  "db": -24,
+  "note": "grab",
+  "seed": 800
+ },
+ {
+  "f": 658,
+  "sound": "own/swirl",
+  "db": -24,
+  "note": "teacup",
+  "seed": 801
+ },
+ {
+  "f": 681,
+  "sound": "own/brook",
+  "db": -24,
+  "note": "floats",
+  "seed": 802
+ },
+ {
+  "f": 701,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "nose",
+  "seed": 803
+ },
+ {
+  "f": 729,
+  "sound": "own/tick",
+  "db": -24,
+  "note": "call",
+  "seed": 900
+ },
+ {
+  "f": 739,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "help",
+  "seed": 901
+ },
+ {
+  "f": 751,
+  "sound": "own/step",
+  "db": -24,
+  "note": "climb",
+  "seed": 902
+ },
+ {
+  "f": 771,
+  "sound": "own/plank",
+  "db": -24,
+  "note": "roof",
+  "seed": 903
+ },
+ {
+  "f": 805,
+  "sound": "own/gust",
+  "db": -24,
+  "note": "water",
+  "seed": 1000
+ },
+ {
+  "f": 829,
+  "sound": "own/tick",
+  "db": -24,
+  "note": "watching",
+  "seed": 1001
+ },
+ {
+  "f": 845,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "dry",
+  "seed": 1002
+ },
+ {
+  "f": 905,
+  "sound": "own/creak",
+  "db": -24,
+  "note": "moved",
+  "seed": 1100
+ },
+ {
+  "f": 909,
+  "sound": "own/step",
+  "db": -24,
+  "note": "upstairs",
+  "seed": 1101
+ },
+ {
+  "f": 951,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "waves",
+  "seed": 1200
+ },
+ {
+  "f": 970,
+  "sound": "own/gust",
+  "db": -24,
+  "note": "same",
+  "seed": 1201
+ },
+ {
+  "f": 998,
+  "sound": "own/creak",
+  "db": -24,
+  "note": "window",
+  "seed": 1202
+ },
+ {
+  "f": 1043,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "room",
+  "seed": 1300
+ },
+ {
+  "f": 1055,
+  "sound": "own/brook",
+  "db": -24,
+  "note": "dry",
+  "seed": 1301
+ },
+ {
+  "f": 1085,
+  "sound": "own/whoosh",
+  "db": -24,
+  "note": "well",
+  "seed": 1400
+ },
+ {
+  "f": 1104,
+  "sound": "own/gust",
+  "db": -24,
+  "note": "town",
+  "seed": 1401
+ },
+ {
+  "f": 1150,
+  "sound": "own/rumble",
+  "db": -24,
+  "note": "houses",
+  "seed": 1402
+ },
+ {
+  "f": 1176,
+  "sound": "own/creak",
+  "db": -24,
+  "note": "hollow",
+  "seed": 1403
+ },
+ {
+  "f": 1199,
+  "sound": "own/thunk",
+  "db": -24,
+  "note": "boxes",
+  "seed": 1404
+ },
+ {
+  "f": 1230,
+  "sound": "own/brook",
+  "db": -24,
+  "note": "floodwater",
+  "seed": 1500
+ },
+ {
+  "f": 1244,
+  "sound": "own/pour",
+  "db": -24,
+  "note": "fills",
+  "seed": 1501
+ },
+ {
+  "f": 1265,
+  "sound": "own/swirl",
+  "db": -24,
+  "note": "underneath",
+  "seed": 1502
+ },
+ {
+  "f": 1300,
+  "sound": "own/creak",
+  "db": -24,
+  "note": "house",
+  "seed": 1503
+ },
+ {
+  "f": 1309,
+  "sound": "own/rumble",
+  "db": -24,
+  "note": "floats",
+  "seed": 1504
+ },
+ {
+  "f": 1333,
+  "sound": "own/brook",
+  "db": -24,
+  "note": "boat",
+  "seed": 1505
+ },
+ {
+  "f": 1358,
+  "sound": "own/gust",
+  "db": -24,
+  "note": "keeps",
+  "seed": 1600
+ },
+ {
+  "f": 1372,
+  "sound": "own/swirl",
+  "db": -24,
+  "note": "drifting",
+  "seed": 1601
+ },
+ {
+  "f": 1402,
+  "sound": "own/brass",
+  "db": -24,
+  "note": "steel",
+  "seed": 1700
+ },
+ {
+  "f": 1410,
+  "sound": "own/tap",
+  "db": -24,
+  "note": "posts",
+  "seed": 1701
+ },
+ {
+  "f": 1423,
+  "sound": "own/creak",
+  "db": -24,
+  "note": "guide",
+  "seed": 1702
+ },
+ {
+  "f": 1458,
+  "sound": "own/tick",
+  "db": -24,
+  "note": "down",
+  "seed": 1703
+ },
+ {
+  "f": 1486,
+  "sound": "own/plank",
+  "db": -24,
+  "note": "kitchen",
+  "seed": 1800
+ },
+ {
+  "f": 1493,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "window",
+  "seed": 1801
+ },
+ {
+  "f": 1502,
+  "sound": "own/creak",
+  "db": -24,
+  "note": "rises",
+  "seed": 1802
+ },
+ {
+  "f": 1531,
+  "sound": "own/step",
+  "db": -24,
+  "note": "roof",
+  "seed": 1803
+ },
+ {
+  "f": 1554,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "reaches",
+  "seed": 1900
+ },
+ {
+  "f": 1573,
+  "sound": "own/pour",
+  "db": -24,
+  "note": "fills",
+  "seed": 1901
+ },
+ {
+  "f": 1592,
+  "sound": "own/clink",
+  "db": -24,
+  "note": "cup",
+  "seed": 1902
+ },
+ {
+  "f": 1625,
+  "sound": "own/cloth",
+  "db": -24,
+  "note": "carried",
+  "seed": 2000
+ },
+ {
+  "f": 1642,
+  "sound": "own/clink",
+  "db": -24,
+  "note": "cup",
+  "seed": 2001
+ },
+ {
+  "f": 1682,
+  "sound": "own/brook",
+  "db": -24,
+  "note": "river",
+  "seed": 2002
+ },
+ {
+  "f": 1710,
+  "sound": "own/gust",
+  "db": -24,
+  "note": "house",
+  "seed": 2003
+ }
+]

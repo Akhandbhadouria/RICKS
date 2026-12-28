@@ -1,0 +1,120 @@
+[
+  {
+    "id": "friend",
+    "gender": "boy",
+    "set": {
+      "name": "SUV friend",
+      "hair": "#693219",
+      "body": "#ffb522",
+      "clothes": "#fff6df",
+      "look": {
+        "hair": "swept",
+        "top": "tee",
+        "print": "star",
+        "sleeves": "short",
+        "sleeveColor": "#ffb522",
+        "bottom": "shorts",
+        "bottomColor": "#154360",
+        "accent": "#0b6173",
+        "shoes": "#184358"
+      }
+    }
+  },
+  {
+    "id": "busDriver",
+    "role": "driver",
+    "gender": "girl",
+    "set": {
+      "name": "Bus driver",
+      "body": "#247e88",
+      "hat": "#113e59",
+      "look": {
+        "hair": "ponytail",
+        "sleeveColor": "#247e88",
+        "bottom": "trousers",
+        "bottomColor": "#203652",
+        "band": "#ffcc52"
+      }
+    }
+  },
+  {
+    "id": "towDriver",
+    "role": "mechanic",
+    "gender": "boy",
+    "set": {
+      "name": "Tow driver",
+      "body": "#ba5123",
+      "hat": "#49312e",
+      "look": {
+        "hair": "crew",
+        "sleeveColor": "#ba5123",
+        "bottomColor": "#ba5123",
+        "band": "#fba333"
+      }
+    }
+  },
+  {
+    "id": "commuter",
+    "role": "office",
+    "gender": "girl",
+    "set": {
+      "name": "Commuter"
+    }
+  },
+  {
+    "id": "student",
+    "role": "college",
+    "gender": "boy",
+    "set": {
+      "name": "College student"
+    }
+  },
+  {
+    "id": "shopper",
+    "role": "parent",
+    "gender": "girl",
+    "set": {
+      "name": "Shopper"
+    }
+  },
+  {
+    "id": "local",
+    "role": "elder",
+    "gender": "boy",
+    "set": {
+      "name": "Local resident"
+    }
+  },
+  {
+    "id": "barista",
+    "role": "waiter",
+    "gender": "girl",
+    "set": {
+      "name": "Cafe server"
+    }
+  },
+  {
+    "id": "courier",
+    "role": "driver",
+    "gender": "boy",
+    "set": {
+      "name": "Courier"
+    }
+  },
+  {
+    "id": "rider",
+    "role": "artist",
+    "gender": "girl",
+    "set": {
+      "name": "Bus passenger"
+    }
+  },
+  {
+    "id": "tech",
+    "role": "mechanic",
+    "gender": "girl",
+    "set": {
+      "name": "Garage mechanic"
+    }
+  }
+]

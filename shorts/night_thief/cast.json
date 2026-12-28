@@ -1,0 +1,146 @@
+{
+ "short": "night_thief",
+ "scene": "city",
+ "members": [
+  {
+   "id": "hero",
+   "role": "casual",
+   "gender": "boy",
+   "age": "young",
+   "from": "you",
+   "note": "main character: 90s red check shirt, white PLOT TWIST 2407 tee, blue jeans",
+   "bean": {
+    "name": "hero",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#dc2430",
+    "clothes": "#faf8f3",
+    "hair": "#070608",
+    "hat": "#c81f2b",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.05,
+    "main": "nineties",
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "sidepart",
+     "top": "flannel",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [],
+     "nose": "none",
+     "print": "none",
+     "build": 0.36,
+     "accent": "#d8202e",
+     "bottomColor": "#3f73b8",
+     "shoes": "#f6f3ee",
+     "metal": "#f3cf5a",
+     "sleeveColor": "#dc2430",
+     "band": "#a81822",
+     "bag": "#15151a",
+     "frame": "#3a1620"
+    }
+   }
+  },
+  {
+   "id": "officer",
+   "role": "police",
+   "gender": "boy",
+   "age": "adult",
+   "from": "officer",
+   "note": "police officer: navy uniform with gold buttons, peaked cap, black moustache, broad build",
+   "bean": {
+    "name": "officer",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#27468c",
+    "clothes": "#dfe9f5",
+    "hair": "#2b1d1a",
+    "hat": "#1d3268",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.059,
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "crew",
+     "top": "uniform",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "peaked",
+     "extras": [
+      "toolbelt"
+     ],
+     "nose": "line",
+     "tie": true,
+     "build": 0.46,
+     "accent": "#16234a",
+     "bottomColor": "#1d2f5e",
+     "shoes": "#1c1a20",
+     "metal": "#f2c14e",
+     "sleeveColor": "#27468c",
+     "band": "#f2c14e",
+     "bag": "#c98a2f",
+     "frame": "#2f3f5c",
+     "moustache": true,
+     "beard": false,
+     "print": "none"
+    }
+   }
+  },
+  {
+   "id": "woman",
+   "role": "casual",
+   "gender": "girl",
+   "age": "old",
+   "from": "woman",
+   "note": "the woman from the closet: silver bun, lavender dressing gown, pink scarf, slippers",
+   "bean": {
+    "name": "woman",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#a78bd0",
+    "clothes": "#fbeef2",
+    "hair": "#d2cdd6",
+    "hat": "#e0a93b",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#6a1f33",
+    "ratio": 1.064,
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "bun",
+     "top": "robe",
+     "bottom": "longskirt",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [
+      "scarf"
+     ],
+     "lashes": true,
+     "nose": "line",
+     "build": 0.4,
+     "accent": "#e58aa8",
+     "bottomColor": "#a78bd0",
+     "shoes": "#e58aa8",
+     "metal": "#f2c14e",
+     "sleeveColor": "#a78bd0",
+     "band": "#e58aa8",
+     "bag": "#a8553a",
+     "frame": "#2a2230",
+     "tie": false,
+     "print": "none"
+    }
+   }
+  }
+ ],
+ "notPeople": [
+  "police",
+  "stranger"
+ ]
+}

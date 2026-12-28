@@ -1,0 +1,239 @@
+{
+ "standard": "2026-12-28",
+ "category": "vehicles and machines",
+ "title": "He Flattened All 4 Tires as the Tide Came In",
+ "idea": {
+  "personal": "your own car, stuck, and the water is coming",
+  "specific": "four tires, one incoming tide, one tow truck twice your size"
+ },
+ "first_second": "a hissing tire valve, a sinking bumper and the sea behind it",
+ "first_trouble": {
+  "line": 1,
+  "word": "sinking",
+  "what": "it is your own car, and it is sinking in front of the tide"
+ },
+ "premise": "Soft tires make a longer footprint, so sand carries a car that hard tires cut into.",
+ "stakes": {
+  "line": 1,
+  "hero": "you, with a small car",
+  "at_risk": "your car, and you are in it",
+  "urgency": "the tide climbs with every line"
+ },
+ "big_question": {
+  "question": "Why flatten your own tires when you need to escape?",
+  "asked": 1,
+  "answered": 13
+ },
+ "head_fake": {
+  "expected": "the giant truck pulls you out",
+  "setup": 6,
+  "actual": "the truck digs itself in",
+  "turn": 7
+ },
+ "middle_twist": {
+  "line": 8,
+  "what": "the rescuer is sinking too, and you are chained to him",
+  "why_logical": "he is heavier and spins hard tires: the very thing the answer explains"
+ },
+ "rehooks": [
+  {
+   "line": 8,
+   "closes": "will the truck save you",
+   "opens": "how do you escape the truck"
+  },
+  {
+   "line": 11,
+   "closes": "you try the soft tires",
+   "opens": "did the silly idea fail"
+  },
+  {
+   "line": 17,
+   "closes": "why it works",
+   "opens": "will the hole let you go"
+  }
+ ],
+ "turns": [
+  2,
+  4,
+  7,
+  8,
+  9,
+  11,
+  12,
+  13,
+  17,
+  18,
+  20
+ ],
+ "mechanism": {
+  "lines": [
+   13,
+   16
+  ],
+  "simile": "a high heel against a snowshoe"
+ },
+ "mocker": {
+  "line": 4,
+  "says": "Flat tires? Planning to sleep here?"
+ },
+ "dialogue_lines": [
+  4
+ ],
+ "plant_payoff": [
+  "'Planning to sleep here?' comes back to the man who said it",
+  "the hole you leave is the hole the sea fills"
+ ],
+ "final_reveal": {
+  "answers": "the hook: soft tires were the way out, hard ones the trap",
+  "line": 20
+ },
+ "visual_actions": [
+  "air hisses out of the tires",
+  "the chain snaps tight and drags the car",
+  "the truck throws sand and drops",
+  "the chain is unhooked",
+  "a cutaway of the tire under the sand",
+  "the car climbs out",
+  "the wave fills the hole",
+  "the tires are pumped up"
+ ],
+ "exaggeration": "the sea swallows the truck up to its roof within minutes",
+ "facts": [
+  {
+   "claim": "Lower tire pressure makes the footprint longer and spreads the weight, so the tire sinks less",
+   "sources": [
+    "https://unsealed4x4.com.au/the-science-of-sand-driving-in-your-4wd/",
+    "https://www.bridgestone.com.au/learn/bridgestone-insider/4x4/sand-driving-in-a-4wd",
+    "https://expeditionportal.com/tires-for-overlanding-sand/"
+   ]
+  },
+  {
+   "claim": "Spinning tires at road pressure dig into soft sand",
+   "sources": [
+    "https://www.bridgestone.com.au/learn/bridgestone-insider/4x4/sand-driving-in-a-4wd",
+    "https://expeditionportal.com/tires-for-overlanding-sand/"
+   ]
+  },
+  {
+   "claim": "Tires must be pumped up again before the road",
+   "sources": [
+    "https://unsealed4x4.com.au/the-science-of-sand-driving-in-your-4wd/",
+    "https://www.bridgestone.com.au/learn/bridgestone-insider/4x4/sand-driving-in-a-4wd"
+   ]
+  }
+ ],
+ "simplified": "Letting some air out is one of several steps (dig, ramp, no spinning); pressure depends on the car. The people, the truck and the sandwich are invented.",
+ "evaluation": {
+  "curiosity": 4,
+  "pacing": 4,
+  "visual": 5,
+  "originality": 3,
+  "logic": 4,
+  "retention": 4
+ },
+ "beats": [
+  {
+   "line": 1,
+   "show": "your hand on a hissing valve, the bumper sinking, the sea right behind",
+   "camera": "macro on the valve, pull back until car and sea are in one frame",
+   "hide": "why it helps"
+  },
+  {
+   "line": 2,
+   "show": "foam runs under the bumper",
+   "camera": "low, at the waterline"
+  },
+  {
+   "line": 3,
+   "show": "a huge tow truck brakes, sand flies over you",
+   "camera": "crane up its wheel to the driver"
+  },
+  {
+   "line": 4,
+   "show": "he points at the flat tires and slaps his door",
+   "camera": "close-up, his face"
+  },
+  {
+   "line": 5,
+   "show": "the chain snaps tight, water jumps off it",
+   "camera": "runs along the chain from truck to car"
+  },
+  {
+   "line": 6,
+   "show": "the car jerks forward, you cheer through the window",
+   "camera": "rides beside the car, toward the road"
+  },
+  {
+   "line": 7,
+   "show": "two fountains of sand, the truck drops to its axles",
+   "camera": "whip back to the wheels"
+  },
+  {
+   "line": 8,
+   "show": "the chain pulls your nose down toward the sinking truck",
+   "camera": "top view: two cars, one chain, the sea"
+  },
+  {
+   "line": 9,
+   "show": "a wave through his window, a sandwich floats away",
+   "camera": "follows the sandwich"
+  },
+  {
+   "line": 10,
+   "show": "you unhook, jump in, one toe on the pedal",
+   "camera": "macro on the toe"
+  },
+  {
+   "line": 11,
+   "show": "the wheel turns once, stops; a crab watches",
+   "camera": "still, at wheel height",
+   "hide": "the footprint of the soft tire"
+  },
+  {
+   "line": 12,
+   "show": "you look at the tire, then at the truck",
+   "camera": "face to camera"
+  },
+  {
+   "line": 13,
+   "show": "cutaway: a hard tire on a tiny patch, a stiletto beside it in the sand",
+   "camera": "dives under the sand"
+  },
+  {
+   "line": 14,
+   "show": "the wheel saws down like a drill",
+   "camera": "follows it down"
+  },
+  {
+   "line": 15,
+   "show": "the tire flattens long, a snowshoe lies over it",
+   "camera": "side cutaway, slow slide"
+  },
+  {
+   "line": 16,
+   "show": "the grains under the long patch stay still",
+   "camera": "pull back out of the sand"
+  },
+  {
+   "line": 17,
+   "show": "the car climbs out, water pours from the hole",
+   "camera": "low, in front of the car"
+  },
+  {
+   "line": 18,
+   "show": "the hole vanishes under a wave",
+   "camera": "top view, same frame as line 8"
+  },
+  {
+   "line": 19,
+   "show": "on the asphalt, a hand pump, tires swell",
+   "camera": "rises with the pump handle",
+   "hide": "the truck"
+  },
+  {
+   "line": 20,
+   "show": "only a roof above water, the driver on it with a spare tire like a pillow",
+   "camera": "turns from your face to the sea, frame of line 1"
+  }
+ ]
+}

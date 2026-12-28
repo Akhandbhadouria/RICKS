@@ -44,6 +44,9 @@ for (const f of fs.readdirSync(src)) {
   // Keep attack acting and effects on the original clock and track them with the base camera.
   if (f === "layout.ts") t = t.replace(/(export const camAt\s*=\s*)hookedCamera\((\w+),\s*\w+\)/g, '$1$2');
   if (f === "vox_cues.json") t = "[]";
+  // every new story meets the owner's story standard (references/storytelling.md §0A), also when it starts from an older short
+  if (f === "story.json") t = JSON.stringify({ standard: "2026-12-28", ...JSON.parse(t) }, null, 2) + "\n";
+  if (f === "checks.ts" && !/troubleByS/.test(t)) t = t.replace(/(height:\s*HEIGHT)(\s*\}\))/, "$1, limits: { troubleByS: 5 }$2");
   // these are the people of the other film: scripts/cast_short.ts replaces them with this story's own
   if (f === "cast.json") t = JSON.stringify({ ...JSON.parse(t), short: name, copied: true }, null, 1) + "\n";
   // and these are its places: scripts/env_short.ts reads this story's own
@@ -60,6 +63,7 @@ export { LEAD, DEW, PIP, beanStyle, BeanStage, Performer, perform } from "../../
 ${/export const who\b/.test(fs.readFileSync(path.join(dst, "cast.ts"), "utf8")) ? 'export { who, CAST } from "./cast";\n' : ""}`);
 console.log(`Created ${dst} from ${src}. Read references/channel-workflow.md first.
 THE LOOK IS FIXED (owner, 2026-12-27; reference film shorts/holey_fence): quality "real", RealWorld, withLife, main character in the red check shirt. Do not change Film.tsx.${old ? `\n${asked} has the older drawn look, so only its texts were copied, to ${dst}/old/ (story, camera, staging, threat: read them, rebuild the scene in the new look).` : ""}
+0. The request names no kind of story? Ask the owner which category first (references/storytelling.md §0A).
 1. Write ${dst}/voice_en.txt (tell it to "you": that is the main character), then: npx tsx scripts/cast_short.ts ${name}   It finds the people and dresses each one for the role (cast.json).
    node scripts/cast_sheet.mjs ${name}   shows the complete cast. Wait for approval. After the script is approved fill youtube.json: python3 scripts/youtube_txt.py ${name}
 2. npx tsx scripts/env_short.ts ${name}   finds the places (env.json). Read references/environment.md to the end, then build each one in sets.ts with world.place(plan("<id>"), ...); own objects from pbr(...) and surface(...) with rounded edges.

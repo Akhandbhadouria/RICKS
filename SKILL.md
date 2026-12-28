@@ -23,6 +23,10 @@ the world is built in code with three.js and turned into video by Remotion, fram
 
 ## THE LOOK of every new short (the owner's yes, 2026-12-27)
 
+For realism revisions use **Fix → Render → Compare → Improve → Lock**. Preserve the original frames, character rig, timing and camera. Compare matched stills at identical resolution from before the event, peak action, contact and recovery. Inspect the full frame and the contact crop. Check for sliding props, clipped glass, stretched flow, excessive foam and repeated textures. Re-render affected samples after corrections. Lock the tested code and reference frames only after the environment scan and film checks pass. A technical lock leaves the owner's preview approval pending.
+
+For upscale waterfront homes, use coordinated masonry, reveals, metal flashings, curtains, inhabited interiors and warm practical lights. Keep wear proportional to maintenance. See `references/environment.md` section 3 and `shorts/flood_house/{finish,flow,pump}.ts` for tested examples. Refit world coordinates, water levels, reach and timing to the new scene.
+
 Reference film: `shorts/holey_fence/`. The owner called it perfect and wants every video in the same structure, texture, colours, objects and movement. The template has it built in; whichever agent works here, the result must look the same.
 
 - **Only people are drawn.** The world is real: `quality: "real"`, `hours: ["alpine", "night"]`, `sea: false`, `RealWorld` (`kit/real/world.ts`), own objects from `pbr(...)` and `surface(...)` with rounded, worn edges. No outline, no flat paint on the world.
@@ -124,6 +128,8 @@ Get the complete cast approved first, then the full frame sheets. Bundle set sti
 | Path | What for |
 |---|---|
 | `references/storytelling.md` | **the storytelling engine**: Stakes, Big Question, Head Fake, Re-Hook; three story shapes; visual rules; the process for a new topic; the checks; the evaluation |
+| `references/story_examples.md` | six complete scripts with metadata and why each works |
+| `references/metadata.md` | title, description, tags, thumbnail, vidIQ with few credits |
 | `references/script.md` | idea recipe, script formula, the G checklist |
 | `teardowns/ricksclips-style/teardown.md` | the six reference Shorts analysed beat by beat with timestamps (the evidence behind storytelling.md) |
 | `references/production_sheet.md` | one row per sentence: action, face, camera, transition |
@@ -176,8 +182,10 @@ Get the complete cast approved first, then the full frame sheets. Bundle set sti
 - If this environment cannot render (no Node, no browser), say so plainly: idea, script, production sheet and code can still be done here; the render runs on the user's computer.
 
 ### Step 1. Story and script → `references/storytelling.md` (first), then `references/script.md`
-- **The first seven seconds** (`storytelling.md` §0, the owner's yes on 2026-12-27): danger in the picture within 1 s, the first trouble in
-  line 1 or 2 (by ~6 s), line 2 never explains. The idea must be personal and specific before a script is written.
+- **The story standard** (`storytelling.md` §0A, the owner's order of 2026-12-28) comes first and applies by itself: ask for the category when the request names
+  none (six choices), hook + twist inside 5 s, setup, escalation with one middle twist, a final reveal that keeps the hook's promise, machines and nature acting on
+  screen. Complete examples with the reasons: `references/story_examples.md`.
+- **The first seconds** (`storytelling.md` §0): danger in the picture within 1 s, the first trouble in line 1 or 2 (by 5 s), line 2 never explains. The idea must be personal and specific before a script is written.
 - Idea: a real mechanism with a spectacular or ridiculous side. Present 3-5 candidates in a table (mechanism, paradox hook, stakes,
   head fake, reveal view, payoff image, story shape A/B/C). Check every fact the voice will say in 2 independent sources (search);
   if a fact does not hold, drop it or change idea. Original stories only: the reference's shape, never its lines or topics.

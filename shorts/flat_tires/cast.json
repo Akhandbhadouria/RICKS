@@ -1,0 +1,97 @@
+{
+ "short": "flat_tires",
+ "scene": "city",
+ "members": [
+  {
+   "id": "hero",
+   "role": "casual",
+   "gender": "boy",
+   "age": "young",
+   "from": "you",
+   "note": "main character: 90s red check shirt, white PLOT TWIST 2407 tee, blue jeans",
+   "bean": {
+    "name": "hero",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#dc2430",
+    "clothes": "#faf8f3",
+    "hair": "#070608",
+    "hat": "#c81f2b",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.05,
+    "main": "nineties",
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "sidepart",
+     "top": "flannel",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [],
+     "nose": "none",
+     "print": "none",
+     "build": 0.36,
+     "accent": "#d8202e",
+     "bottomColor": "#3f73b8",
+     "shoes": "#f6f3ee",
+     "metal": "#f3cf5a",
+     "sleeveColor": "#dc2430",
+     "band": "#a81822",
+     "bag": "#15151a",
+     "frame": "#3a1620"
+    }
+   }
+  },
+  {
+   "id": "driver",
+   "role": "mechanic",
+   "gender": "boy",
+   "age": "adult",
+   "from": "driver",
+   "note": "work jumpsuit and cap; crew cut, beard",
+   "bean": {
+    "name": "driver",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#f08a24",
+    "clothes": "#fff3dc",
+    "hair": "#6b3a20",
+    "hat": "#1f3a63",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.061,
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "crew",
+     "top": "railman",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "cap",
+     "extras": [
+      "toolbelt"
+     ],
+     "moustache": true,
+     "nose": "line",
+     "build": 0.48,
+     "accent": "#1f4fa0",
+     "bottomColor": "#24395f",
+     "shoes": "#3b2a22",
+     "metal": "#f2c14e",
+     "sleeveColor": "#f08a24",
+     "band": "#ffd23f",
+     "bag": "#8a4a24",
+     "frame": "#2a2230",
+     "beard": true,
+     "glasses": null,
+     "tie": false,
+     "print": "none"
+    }
+   }
+  }
+ ]
+}

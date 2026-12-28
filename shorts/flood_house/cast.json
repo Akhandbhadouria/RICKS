@@ -1,0 +1,95 @@
+{
+ "short": "flood_house",
+ "scene": "rain",
+ "members": [
+  {
+   "id": "hero",
+   "role": "casual",
+   "gender": "boy",
+   "age": "young",
+   "from": "you",
+   "note": "main character: 90s red check shirt, white PLOT TWIST 2407 tee, blue jeans",
+   "bean": {
+    "name": "hero",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#dc2430",
+    "clothes": "#faf8f3",
+    "hair": "#070608",
+    "hat": "#c81f2b",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.05,
+    "main": "nineties",
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "sidepart",
+     "top": "flannel",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "none",
+     "extras": [],
+     "nose": "none",
+     "print": "none",
+     "build": 0.36,
+     "accent": "#d8202e",
+     "bottomColor": "#3f73b8",
+     "shoes": "#f6f3ee",
+     "metal": "#f3cf5a",
+     "sleeveColor": "#dc2430",
+     "band": "#a81822",
+     "bag": "#15151a",
+     "frame": "#3a1620"
+    }
+   }
+  },
+  {
+   "id": "parent",
+   "role": "parent",
+   "gender": "boy",
+   "age": "adult",
+   "from": "neighbor",
+   "note": "hoodie, rain hat and boots; short fringe, moustache, glasses",
+   "bean": {
+    "name": "Neighbor",
+    "style": "plain",
+    "skin": "#fcd6a3",
+    "body": "#3f8a9a",
+    "clothes": "#fff0dc",
+    "hair": "#b5702f",
+    "hat": "#f0b92b",
+    "cheek": "#fea4a8",
+    "eyes": "#251533",
+    "mouth": "#271425",
+    "ratio": 1.062,
+    "look": {
+     "strands": true,
+     "fabric": true,
+     "hair": "fringe",
+     "top": "hoodie",
+     "bottom": "trousers",
+     "sleeves": "long",
+     "hat": "sunhat",
+     "extras": [],
+     "glasses": "round",
+     "moustache": true,
+     "nose": "line",
+     "build": 0.369,
+     "accent": "#c8453a",
+     "bottomColor": "#33405c",
+     "shoes": "#f0b92b",
+     "metal": "#f2c14e",
+     "sleeveColor": "#3f8a9a",
+     "band": "#28446f",
+     "bag": "#a8553a",
+     "frame": "#5a3324"
+    }
+   }
+  }
+ ],
+ "notPeople": [
+  "elder"
+ ]
+}

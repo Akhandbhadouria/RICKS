@@ -1,0 +1,51 @@
+ENGLISH VOICEOVER — PRODUCTION DIRECTIONS ONLY
+Read only the text between BEGIN SPOKEN TEXT and END SPOKEN TEXT. Do not say the markers, headings, line numbers or directions. Preserve every word and the order. No ad-libs.
+Use one warm, deep American storyteller voice (Gemini Enzo preferred). Tell a friend what happened to them. Keep the danger believable and the humor understated. Only the quote on line 4 gets a slight change of character.
+One continuous take, roughly 54–58 seconds including pauses. Keep the opening moving so “pours” lands before 6 seconds. No long gaps. No music, effects, processing or other voices. Return a clean mono PCM WAV at native sample rate, ideally named take_en.wav.
+
+PERFORMANCE NOTES — SILENT
+01  Urgent, then baffled. Start immediately. Stress pulls one of his OUT.
+02  Sudden alarm. Hit pours sharply. No pause before this line.
+03  Quick, eager to help. Turn to disbelief on waves you away.
+04  Narrate He laughs, then give the neighbor a dry, teasing smile. Leave a tiny beat after day.
+05  Snap back to panic. Punch OWN and BURSTS. Brief beat.
+06  Fast burst of hope, then drop your pitch on cuts out.
+07  Sound strained, as if pulling something heavy. Stop short on stuck.
+08  Amazed, with a nervous half-laugh in the voice. Lift the pitch on lifts.
+09  Tender on Grandma’s, then rush the catch. A hint of comedy on nose.
+10  Breathless and determined. Take a quick breath after roof.
+11  Slow down in disbelief. Stress TV, then go deadpan on dry as a bone.
+12  Confident, as if the mystery is solved. Brief pause.
+13  Break that certainty. Stress SAME and DOWNSTAIRS. Leave a quarter-second beat.
+14  Quiet, genuinely puzzled. Let the question hang for a quarter second.
+15  Share a secret. Say Maasbommel clearly. Stress hollow concrete boxes.
+16  Build wonder as the house rises. Stretch floats slightly, then land softly on boat.
+17  Quick flash of concern, like a thought just struck you.
+18  Calm and precise. Let the pitch follow up and down.
+19  Surprised smile. Ease back on level with your roof.
+20  Warm, almost laughing. Give tea a soft landing. Pause a quarter second.
+21  Dry comic payoff. Stress ONE CUP, pause at the comma, then lower your voice on WHOLE HOUSE. End cleanly.
+
+BEGIN SPOKEN TEXT
+If you stack sandbags to save your house, your neighbor pulls one of his out.
+The river pours through the gap.
+You run over with your last bag, but he waves you away.
+He laughs, "Saving that one for a rainy day?"
+Then your own wall bursts.
+So you start the pump, but the power cuts out.
+You drag the sofa halfway upstairs before it gets stuck.
+Then the water lifts it right off the steps.
+You grab Grandma's favorite teacup as it floats past your nose.
+So you call for help and climb onto the roof.
+Across the water, your neighbor's watching TV, dry as a bone.
+He must've moved upstairs too.
+Then he waves from that same downstairs window.
+How's his living room still dry?
+Well, in the Dutch town of Maasbommel, some houses sit on hollow concrete boxes.
+As floodwater fills the space underneath, the whole house floats up like a boat.
+What keeps it from drifting away?
+Steel posts guide it straight up and down.
+His kitchen window rises level with your roof.
+He reaches out and fills Grandma's cup with tea.
+You carried one cup upstairs, and the river carried his whole house.
+END SPOKEN TEXT

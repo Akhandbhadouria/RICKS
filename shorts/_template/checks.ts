@@ -12,7 +12,7 @@ const r = filmChecks({ frames: FRAMES, width: WIDTH, height: HEIGHT, camAt, keys
   allowEmpty: [[wordOf(2, "tower"), wordOf(3, "roof,")], [wordOf(3, "sixty"), wordOf(5, "climb") + 10]], openings: [] });
 console.log(r.lines.join("\n"));
 // the story checks (checkers/story_checks.ts): run as soon as the short declares its beats in layout.ts
-const st = STORY.length ? storyChecks({ beats: STORY, secrets: SECRETS, withheld: WITHHELD, opening: OPENING, words: WORDS, sent: SENT, frames: FRAMES, camAt, keys: CAM_KEYS, width: WIDTH, height: HEIGHT })
+const st = STORY.length ? storyChecks({ beats: STORY, secrets: SECRETS, withheld: WITHHELD, opening: OPENING, words: WORDS, sent: SENT, frames: FRAMES, camAt, keys: CAM_KEYS, width: WIDTH, height: HEIGHT, /* hook + twist inside five seconds (owner, 2026-12-28) */ limits: { troubleByS: 5 } })
   : { lines: ["STORY: no beats declared yet (the template's toy story); a real short declares STORY in layout.ts"], pass: true };
 console.log(st.lines.join("\n"));
 // the cast (scripts/cast_short.ts): made for this narration, everybody in role clothes and nobody alike

@@ -1,0 +1,295 @@
+{
+  "standard": "2026-12-28",
+  "category": "vehicles and machines",
+  "title": "Why Blast the Heater in a Heatwave?",
+  "idea": {
+    "personal": "Your car overheating in traffic",
+    "specific": "40°C outside, one lane blocked, gauge climbing toward red"
+  },
+  "first_second": "Rising needle beside the red band, 40°C display and fingers turning the heater dial.",
+  "first_trouble": {
+    "line": 1,
+    "word": "climbs",
+    "what": "Engine temperature rises toward red"
+  },
+  "premise": "You heat the cabin to draw heat out of a struggling engine.",
+  "stakes": {
+    "line": 3,
+    "hero": "you behind the wheel",
+    "at_risk": "engine damage and a breakdown in traffic",
+    "urgency": "needle nearing red before the bus clears"
+  },
+  "big_question": {
+    "question": "How can a heater cool an engine?",
+    "asked": 1,
+    "answered": 14
+  },
+  "head_fake": {
+    "expected": "The full fan will drop the needle immediately",
+    "setup": 11,
+    "actual": "Only your face gets hotter",
+    "turn": 12
+  },
+  "middle_twist": {
+    "line": 7,
+    "what": "A cold cabin hides an overheating SUV",
+    "why_logical": "AC cools the occupants while the engine is still under load."
+  },
+  "final_reveal": {
+    "line": 21,
+    "answers": "The driver who laughed at your heater is roasting in a tow truck."
+  },
+  "visual_actions": [
+    "Gauge climbs",
+    "Bus seals the gap",
+    "Vent lifts hair",
+    "Steam curls over hood",
+    "Windows sink",
+    "Blower spins",
+    "Needle dips",
+    "Flatbed carries SUV"
+  ],
+  "evaluation": {
+    "curiosity": 5,
+    "pacing": 4,
+    "visual": 5,
+    "originality": 3,
+    "logic": 4,
+    "retention": 4
+  },
+  "reasons": {
+    "curiosity": "Heater turned up against rising temperature",
+    "pacing": "Short warning beats offset the longer fan line",
+    "visual": "Two gauges and opposite air blasts",
+    "originality": "Familiar tip with a towing bill gag",
+    "logic": "Two lanes and a temporary assist, cause of SUV fault unknown",
+    "retention": "Bus, steam and stuck needle renew tension"
+  },
+  "turns": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    18,
+    20,
+    21
+  ],
+  "mechanism": {
+    "lines": [
+      14,
+      17
+    ],
+    "simile": "like a hair dryer"
+  },
+  "mocker": {
+    "line": 5,
+    "says": "Forty degrees and you're roasting yourself!"
+  },
+  "dialogue_lines": [
+    5
+  ],
+  "plant_payoff": [
+    "Roasting yourself returns as the friend fans himself with his towing bill."
+  ],
+  "exaggeration": "A huge steam plume startles the friend into an exaggerated backward stumble.",
+  "simplified": "Fictional parallel breakdowns, bus, weather, timing and towing bill. Conventional combustion cars. Coolant still circulates in the lead car. AC alone is not blamed for failure. The slight dip is possible, not guaranteed. The workshop entrance is the first safe pull-off. Hood and bottle stay closed.",
+  "rehooks": [
+    {
+      "line": 2,
+      "closes": "Heater on",
+      "opens": "Bus blocks refuge"
+    },
+    {
+      "line": 7,
+      "closes": "Friend feels cool",
+      "opens": "Steam breaks through"
+    },
+    {
+      "line": 9,
+      "closes": "Water ready",
+      "opens": "Steam drives him back"
+    },
+    {
+      "line": 10,
+      "closes": "Friend clear",
+      "opens": "Your gauge hits red"
+    },
+    {
+      "line": 12,
+      "closes": "Fan at maximum",
+      "opens": "No visible drop"
+    },
+    {
+      "line": 18,
+      "closes": "Gauge dips",
+      "opens": "Can you pull off?"
+    },
+    {
+      "line": 20,
+      "closes": "Engine safely off",
+      "opens": "Who rides up front?"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Steam and a hot gauge indicate possible overheating and risk of damage.",
+      "sources": [
+        "https://mwg.aaa.com/via/car/prevent-overheating",
+        "https://www.firestonecompleteautocare.com/blog/maintenance/when-car-overheats/"
+      ]
+    },
+    {
+      "claim": "When trapped, AC off and heater on may help temporarily. Stop safely and shut down as soon as possible.",
+      "sources": [
+        "https://mwg.aaa.com/via/car/prevent-overheating",
+        "https://www.firestonecompleteautocare.com/blog/maintenance/when-car-overheats/"
+      ]
+    },
+    {
+      "claim": "Hot engine coolant supplies a small heater core behind the dash. A blower moves heat into the cabin.",
+      "sources": [
+        "https://us.haynes.com/blogs/tips-tutorials/what-is-car-heater-matrix",
+        "https://www.autozone.com/cooling-heating-and-climate-control"
+      ]
+    },
+    {
+      "claim": "Running conventional engine-driven AC adds load.",
+      "sources": [
+        "https://mwg.aaa.com/via/car/prevent-overheating",
+        "https://www.autozone.com/cooling-heating-and-climate-control"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "line": 1,
+      "show": "Dial turns as worried eyes track the rising needle",
+      "camera": "tight gauge to hand",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 2,
+      "show": "Bus stops across workshop entrance",
+      "camera": "rise over wheel",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 3,
+      "show": "Driver spots shade beyond bus, gauge near red",
+      "camera": "slide to side glass",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 4,
+      "show": "Friend smirks in adjacent SUV by outer shoulder",
+      "camera": "glide across windows",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 5,
+      "show": "Friend wipes sweat and points",
+      "camera": "push to grin",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 6,
+      "show": "AC lifts hair into a crest",
+      "camera": "follow hand to vent and face",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 7,
+      "show": "Grin collapses as alarm flashes and hood steams",
+      "camera": "swing down to grille",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 8,
+      "show": "SUV stops on shoulder, ignition off, sealed bottle raised",
+      "camera": "track to outer door",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 9,
+      "show": "Startled friend stumbles away from closed hood",
+      "camera": "pull wide with plume",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 10,
+      "show": "Lead flinches at red gauge",
+      "camera": "return through driver window",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 11,
+      "show": "AC lamp dies, glass lowers, fan spins up",
+      "camera": "track switches",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 12,
+      "show": "Cheeks flush, needle stays fixed",
+      "camera": "sweep face to dial",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 13,
+      "show": "Eyes follow air back to vent",
+      "camera": "dive to louvers",
+      "hide": "Core and coolant path"
+    },
+    {
+      "line": 14,
+      "show": "Dash opens on finned core",
+      "camera": "macro cutaway",
+      "hide": "Needle dip"
+    },
+    {
+      "line": 15,
+      "show": "Coolant passes through core and returns",
+      "camera": "trace paired pipes",
+      "hide": "Needle dip"
+    },
+    {
+      "line": 16,
+      "show": "Air crosses fins and flutters red shirt hem",
+      "camera": "follow duct to lap",
+      "hide": "Needle dip"
+    },
+    {
+      "line": 17,
+      "show": "AC compressor clutch disengaged",
+      "camera": "arc to idle clutch hub",
+      "hide": "Needle dip"
+    },
+    {
+      "line": 18,
+      "show": "Gauge eases slightly, bus clears driveway",
+      "camera": "rise to windshield",
+      "hide": "Tow truck passenger and bill"
+    },
+    {
+      "line": 19,
+      "show": "Relieved driver parks under canopy, engine off",
+      "camera": "follow into shade",
+      "hide": "Tow truck passenger and bill"
+    },
+    {
+      "line": 20,
+      "show": "SUV rolls by strapped to flatbed",
+      "camera": "track from rear wheel",
+      "hide": "Tow truck passenger and bill"
+    },
+    {
+      "line": 21,
+      "show": "Sheepish friend fans himself with bill",
+      "camera": "match opening hand framing in truck cab",
+      "hide": "No further scene"
+    }
+  ]
+}

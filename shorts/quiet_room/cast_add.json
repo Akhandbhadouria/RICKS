@@ -1,0 +1,75 @@
+[
+ {
+  "id": "scientist",
+  "role": "scientist",
+  "gender": "girl",
+  "age": "adult",
+  "from": "scientist",
+  "note": "the scientist: white lab coat over a teal blouse, plum skirt, auburn bun, square glasses, name badge",
+  "set": {
+   "name": "scientist",
+   "body": "#f4f6f8",
+   "clothes": "#2f9a94",
+   "hair": "#8a3a22",
+   "look": {
+    "hair": "bun",
+    "top": "labcoat",
+    "bottom": "skirt",
+    "sleeves": "long",
+    "hat": "none",
+    "extras": [
+     "lanyard",
+     "earrings"
+    ],
+    "glasses": "square",
+    "lashes": true,
+    "tie": false,
+    "print": "none",
+    "build": 0.35,
+    "accent": "#2f9a94",
+    "bottomColor": "#6d2f5c",
+    "sleeveColor": "#f4f6f8",
+    "shoes": "#4a2440",
+    "metal": "#f2c14e",
+    "frame": "#3a1f3a"
+   }
+  }
+ },
+ {
+  "id": "man",
+  "role": "casual",
+  "gender": "boy",
+  "age": "old",
+  "from": "man",
+  "note": "the last man who tried: long grey hair, big grey beard, mustard test overall, red headphones",
+  "set": {
+   "name": "man",
+   "body": "#d9a02e",
+   "clothes": "#f6ecd6",
+   "hair": "#7d787c",
+   "look": {
+    "hair": "long",
+    "top": "jumpsuit",
+    "bottom": "trousers",
+    "sleeves": "long",
+    "hat": "none",
+    "extras": [
+     "headphones"
+    ],
+    "beard": true,
+    "moustache": true,
+    "glasses": null,
+    "tie": false,
+    "print": "none",
+    "nose": "line",
+    "build": 0.38,
+    "accent": "#c8402e",
+    "bottomColor": "#d9a02e",
+    "sleeveColor": "#d9a02e",
+    "shoes": "#5a3a26",
+    "metal": "#f2c14e",
+    "band": "#c8402e"
+   }
+  }
+ }
+]

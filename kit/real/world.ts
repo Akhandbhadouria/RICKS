@@ -63,13 +63,42 @@ export const leafTrees = (root: THREE.Object3D, spots: Spot[], o: { far?: boolea
 const WALLS: [Kind, string][] = [["brick", "#ffffff"], ["plaster", "#e9dcc3"], ["plaster", "#cfd6d3"], ["brick", "#d9b8a4"], ["plaster", "#dcb48e"]];
 /** a plain real house for the background: walls, gabled roof, windows with frames and sills, a door, a chimney. The story's own houses are built with more care (shorts/_template/sets.ts) */
 export function house(seed: number, o: { floors?: number; lit?: boolean; snow?: boolean } = {}) {
-  const r = random(seed * 97 + 5), B = new Builder(), fl = o.floors ?? 1 + floor(r() * 2), w = 6.4 + 2.6 * r(), d = 6 + 1.6 * r(), H = fl * 2.75 + 0.35, [kind, tint] = WALLS[seed % WALLS.length], wall = surface(kind, { seed: seed % 3, tint }), roof = o.snow ? pbr("snow") : surface("shingles", { tint: ["#a8604a", "#6d6a70", "#8a5a44"][seed % 3] }), trim = pbr("paint", { color: "#e8e2d4", under: "#8b7f6c", wear: 0.5 }), door = pbr("paint", { color: ["#355a4a", "#7a2f28", "#2f4a6d"][seed % 3], under: "#b59a74", wear: 0.5 }), stone = pbr("stone", { color: "#8d867b" }), dark = pbr("glass", { color: "#1a222c" }), warm = lampGlow("#ffc27a", 0.9);
-  B.box(w, H, d, wall, 0, H / 2, 0, 0.02); B.box(w + 0.16, 0.5, d + 0.16, stone, 0, 0.2, 0, 0.03);
-  const pitch = 0.62 + 0.14 * r(), L = d / 2 / cos(pitch) + 0.45, rise = Math.tan(pitch) * d / 2; for (const s of [-1, 1]) B.at([0, H + rise, 0], [s * pitch, 0, 0], 1, () => { B.box(w + 0.8, 0.14, L, roof, 0, 0.05, s * L / 2, 0.03); B.box(w + 0.84, 0.16, 0.08, trim, 0, 0, s * L, 0.02); });
-  const q = new THREE.Shape(); q.moveTo(-d / 2, 0); q.lineTo(d / 2, 0); q.lineTo(0, rise); for (const s of [-1, 1]) B.put(new THREE.ExtrudeGeometry(q, { depth: 0.1, bevelEnabled: false }).rotateY(PI / 2), wall, [s * (w / 2 - 0.05) - 0.05, H, 0]); B.box(0.7, 1.9, 0.7, surface("brick", { seed: 1 }), w * 0.27, H + rise * 0.9, -d * 0.12, 0.02); B.box(0.86, 0.14, 0.86, stone, w * 0.27, H + rise * 0.9 + 0.98, -d * 0.12, 0.02);
-  const win = (x: number, y: number, z: number, ry: number) => B.at([x, y, z], [0, ry, 0], 1, () => { B.box(1.12, 1.42, 0.08, trim, 0, 0, 0.02, 0.015); B.box(0.94, 1.24, 0.03, o.lit && r() < 0.55 ? warm : dark, 0, 0, 0.055, 0); B.box(0.05, 1.24, 0.05, trim, 0, 0, 0.07, 0.01); B.box(0.94, 0.05, 0.05, trim, 0, 0.18, 0.07, 0.01); B.box(1.3, 0.09, 0.24, stone, 0, -0.76, 0.1, 0.015); });
-  const n = floor(w / 2.1), mid = floor(n / 2); for (let f = 0; f < fl; f++) { for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * (w / n); if (f || i !== mid) win(x, 1.65 + f * 2.75, d / 2, 0); } for (const s of [-1, 1]) win(s * w / 2, 1.65 + f * 2.75, 0, s * PI / 2); }
-  const dx = (mid - (n - 1) / 2) * (w / n); B.box(1.24, 2.3, 0.12, trim, dx, 1.3, d / 2 + 0.02, 0.02); B.box(1.0, 2.1, 0.1, door, dx, 1.22, d / 2 + 0.06, 0.02); B.box(1.5, 0.18, 0.7, stone, dx, 0.09, d / 2 + 0.36, 0.03);
+  const r = random(seed * 97 + 5), B = new Builder(), fl = o.floors ?? 1 + floor(r() * 2), w = 6.4 + 2.6 * r(), d = 6 + 1.6 * r(), H = fl * 2.8 + 0.45;
+  const [kind, tint] = WALLS[seed % WALLS.length], wall = surface(kind, { seed: seed % 3, tint, grime: 0.28 }), roof = o.snow ? pbr("snow") : surface("shingles", { tint: ["#9a523e", "#5b5860", "#7c4e3a"][seed % 3] });
+  const trim = pbr("paint", { color: "#ebe5d7", under: "#8b7f6c", wear: 0.45 }), door = pbr("paint", { color: ["#2e5344", "#722b24", "#284162"][seed % 3], under: "#b59a74", wear: 0.4 }), stone = pbr("stone", { color: "#80796f" }), metal = pbr("iron", { color: "#3d4147", wear: 0.4 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: "#14202b", roughness: 0.06, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.04, transparent: true, opacity: 0.62, envMapIntensity: 1.8 });
+  const darkInt = new THREE.MeshStandardMaterial({ color: "#181512", roughness: 0.95 }), warmInt = lampGlow("#ffbe6b", 0.75);
+  // Stone foundation plinth & corner quoins/pilasters
+  B.box(w, H, d, wall, 0, H / 2, 0, 0.02); B.box(w + 0.24, 0.56, d + 0.24, stone, 0, 0.26, 0, 0.03);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) B.box(0.22, H - 0.1, 0.22, trim, sx * (w / 2 - 0.04), H / 2, sz * (d / 2 - 0.04), 0.015);
+  // Pitched roof with overhang, fascia, ridge cap, gutters and corner downspouts
+  const pitch = 0.60 + 0.14 * r(), L = d / 2 / cos(pitch) + 0.52, rise = Math.tan(pitch) * d / 2;
+  for (const s of [-1, 1]) B.at([0, H + rise, 0], [s * pitch, 0, 0], 1, () => { B.box(w + 0.9, 0.14, L, roof, 0, 0.05, s * L / 2, 0.03); B.box(w + 0.94, 0.16, 0.08, trim, 0, 0, s * L, 0.02); B.cyl(0.055, w + 0.96, metal, 0, -0.07, s * (L + 0.04), [0, 0, PI / 2], 10); });
+  B.box(w + 0.94, 0.12, 0.24, stone, 0, H + rise + 0.06, 0, 0.03);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) B.cyl(0.04, H + 0.1, metal, sx * (w / 2 + 0.06), H / 2, sz * (d / 2 + 0.06), [0, 0, 0], 10);
+  const q = new THREE.Shape(); q.moveTo(-d / 2, 0); q.lineTo(d / 2, 0); q.lineTo(0, rise); for (const s of [-1, 1]) B.put(new THREE.ExtrudeGeometry(q, { depth: 0.1, bevelEnabled: false }).rotateY(PI / 2), wall, [s * (w / 2 - 0.05) - 0.05, H, 0]);
+  B.box(0.74, 2.0, 0.74, surface("brick", { seed: 1, grime: 0.35 }), w * 0.27, H + rise * 0.9, -d * 0.12, 0.02); B.box(0.92, 0.14, 0.92, stone, w * 0.27, H + rise * 0.9 + 1.02, -d * 0.12, 0.02);
+  // Recessed multi-pane windows with interior backing, transparent glass, stone sill & lintel
+  const win = (x: number, y: number, z: number, ry: number) => B.at([x, y, z], [0, ry, 0], 1, () => {
+    const lit = o.lit && r() < 0.45;
+    B.box(1.18, 1.48, 0.12, trim, 0, 0, 0.02, 0.015);
+    B.box(0.96, 1.26, 0.03, lit ? warmInt : darkInt, 0, 0, -0.02, 0);
+    B.box(0.96, 1.26, 0.02, glass, 0, 0, 0.045, 0);
+    B.box(0.05, 1.26, 0.05, trim, 0, 0, 0.075, 0.008);
+    B.box(0.96, 0.05, 0.05, trim, 0, 0.16, 0.075, 0.008);
+    B.box(1.26, 0.12, 0.20, stone, 0, 0.76, 0.07, 0.015);
+    B.box(1.32, 0.10, 0.26, stone, 0, -0.78, 0.10, 0.015);
+  });
+  const n = floor(w / 2.1), mid = floor(n / 2);
+  for (let f = 0; f < fl; f++) { for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * (w / n); if (f || i !== mid) win(x, 1.7 + f * 2.8, d / 2, 0); } for (const s of [-1, 1]) win(s * w / 2, 1.7 + f * 2.8, 0, s * PI / 2); }
+  // Recessed panelled front door, transom, stoop steps & porch awning
+  const dx = (mid - (n - 1) / 2) * (w / n);
+  B.box(1.32, 2.38, 0.16, trim, dx, 1.38, d / 2 + 0.02, 0.02);
+  B.box(1.04, 2.14, 0.10, door, dx, 1.30, d / 2 + 0.06, 0.015);
+  for (const py of [0.85, 1.65]) for (const px of [-0.22, 0.22]) B.box(0.32, 0.54, 0.03, door, dx + px, py, d / 2 + 0.12, 0.008);
+  B.ball(0.04, pbr("brass"), dx + 0.36, 1.25, d / 2 + 0.15);
+  B.box(1.7, 0.24, 0.9, stone, dx, 0.12, d / 2 + 0.45, 0.03);
+  B.box(1.85, 0.10, 0.85, trim, dx, 2.68, d / 2 + 0.42, 0.02, [0.18, 0, 0]);
   const g = new THREE.Group(); g.add(B.done()); return real(g);
 }
 

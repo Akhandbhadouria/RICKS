@@ -1,7 +1,7 @@
 # Idea and script
 
 Purpose: the recipe, structure and countable checklist (G list) for a 55-65 s narrated short, measured on the target style (min-max range and median).
-**First read `references/storytelling.md`**: the four retention techniques (Stakes, the Big Question, the Head Fake, the Re-Hook),
+**First read `references/storytelling.md`, §0A (the story standard) before the rest**: the four retention techniques (Stakes, the Big Question, the Head Fake, the Re-Hook),
 the three story shapes, the visual rules and the checks, measured on six Rick's Clips Shorts. Its §0 (the first seven seconds) comes before everything here. Where the two files disagree,
 storytelling.md wins (it is newer and measured on more videos); this file keeps the idea test, the G list and the writing rules.
 
@@ -27,7 +27,7 @@ storytelling.md wins (it is newer and measured on more videos); this file keeps 
 | I9 | Does the phenomenon have a name you can say? (a plus, not required) |
 | I10 | Does the ending fit in one image or one measurement, with no moral? |
 
-**Before this table, both must be YES** (storytelling.md §0): is it a fear from the viewer's own life, and is the threat specific?
+**Before this table, both must be YES** (storytelling.md §0): is it something from the viewer's own life (home, car, train, job), and is the threat specific?
 
 **Avoid:** mystery without a mechanism; pure explainers ("How X works"); loose trivia; two objects or two actions in the hook; a story with no mocker and no danger.
 
@@ -51,7 +51,7 @@ storytelling.md wins (it is newer and measured on more videos); this file keeps 
 
 ### Skeleton (typical order)
 1. **Hook with a paradox** (0-7 %): "He + past-tense verb + object + absurd detail". No date, place, name or "?". Shows the what, hides the why.
-2. **The first trouble**, in sentence 1 or 2, by about 6 s. Then, if the story needs a rule, **"You see,"** once, from sentence 3 on.
+2. **The first trouble**, in sentence 1 or 2, by 5 s. Then, if the story needs a rule, **"You see,"** once, from sentence 3 on.
 3. **First turn** before 9.4 s (≈ 35 words): "but", "yet", a laugh, rolled eyes.
 4. **Mockery** by a witness before 40 % (median 13 %).
 5. **The hero insists** (in secret, at night).
@@ -91,7 +91,7 @@ Fails if any required item fails.
 | G3 | Hook words | ≤ 15 |
 | G4 | The hook names an object and an action visible within 1.3 s | YES |
 | G5 | The hook is a paradox or a disproportionate consequence | YES |
-| G6 | First trouble | in sentence 1-2, by ~6 s; sentence 2 does not explain |
+| G6 | First trouble | in sentence 1-2, by 5 s; sentence 2 does not explain |
 | G7 | First turn | before ~35 words |
 | G8 | Mocker before 40 % | ≥ 1 |
 | G9 | False alarm or false ending | ≥ 1 |

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "officer",
+  "role": "police",
+  "gender": "boy",
+  "age": "adult",
+  "from": "officer",
+  "note": "police officer: navy uniform with gold buttons, peaked cap, black moustache, broad build",
+  "set": {
+   "name": "officer",
+   "body": "#27468c",
+   "clothes": "#dfe9f5",
+   "hair": "#2b1d1a",
+   "hat": "#1d3268",
+   "look": {
+    "hair": "crew",
+    "top": "uniform",
+    "bottom": "trousers",
+    "sleeves": "long",
+    "hat": "peaked",
+    "extras": [
+     "toolbelt"
+    ],
+    "moustache": true,
+    "beard": false,
+    "tie": true,
+    "print": "none",
+    "nose": "line",
+    "build": 0.46,
+    "accent": "#16234a",
+    "bottomColor": "#1d2f5e",
+    "sleeveColor": "#27468c",
+    "shoes": "#1c1a20",
+    "metal": "#f2c14e",
+    "band": "#f2c14e"
+   }
+  }
+ },
+ {
+  "id": "woman",
+  "role": "casual",
+  "gender": "girl",
+  "age": "old",
+  "from": "woman",
+  "note": "the woman from the closet: silver bun, lavender dressing gown, pink scarf, slippers",
+  "set": {
+   "name": "woman",
+   "body": "#a78bd0",
+   "clothes": "#fbeef2",
+   "hair": "#d2cdd6",
+   "look": {
+    "hair": "bun",
+    "top": "robe",
+    "bottom": "longskirt",
+    "sleeves": "long",
+    "hat": "none",
+    "extras": [
+     "scarf"
+    ],
+    "lashes": true,
+    "tie": false,
+    "print": "none",
+    "nose": "line",
+    "build": 0.4,
+    "accent": "#e58aa8",
+    "bottomColor": "#a78bd0",
+    "sleeveColor": "#a78bd0",
+    "shoes": "#e58aa8",
+    "metal": "#f2c14e",
+    "band": "#e58aa8"
+   }
+  }
+ }
+]
